@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  name         String
+  role         String     @default("ADMIN")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  auditLogs    AuditLog[]
+}
+
+model ProductCategory {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  displayOrder Int      @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Product {
+  id                      String            @id @default(uuid())
+  name                    String
+  slug                    String            @unique
+  shortDescription        String
+  fullDescription         String
+  categoryId              String
+  category                ProductCategory   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  isPublished             Boolean           @default(true)
+  isFeatured              Boolean           @default(false)
+  displayOrder            Int               @default(0)
+  seoTitle                String?
+  seoDescription         String?
+  ogImage                 String?
+  features                String?           // JSON array or newline-separated strings
+  specifications          String?           // JSON or structured text
+  storageInstructions     String?
+  packagingFormatsSummary String?
+  downloadSheetUrl        String?
+  downloadSheetTitle      String?
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+
+  images                  ProductImage[]
+  packagingOptions        PackagingOption[]
+  documents               ProductDocument[]
+  inquiries               Inquiry[]
+}
+
+model PackagingOption {
+  id             String   @id @default(uuid())
+  productId      String
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  formatName     String   // e.g., "Plastic Pouch", "Carton Packaging", "Multi-wall Sack"
+  size           String   // e.g., "100 g", "Bulk Carton"
+  dimensions     String?  // Optional verified dimensions
+  netWeight      String?  // Optional net weight
+  unitsPerCarton String?  // Optional units per carton
+  description    String?  // Clear packaging notes
+  isAvailable    Boolean  @default(true)
+  displayOrder   Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ProductImage {
+  id           String   @id @default(uuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url          String
+  altText      String
+  isPrimary    Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model ProductDocument {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title     String
+  fileUrl   String
+  fileType  String   @default("PDF")
+  fileSize  String?
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id             String        @id @default(uuid())
+  fullName       String
+  company        String?
+  email          String
+  phone          String?
+  inquiryType    String        @default("PRODUCT_INFORMATION") // PRODUCT_INFORMATION, WHOLESALE_ORDER, DISTRIBUTION, GENERAL
+  productId      String?
+  product        Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName    String?       // Fallback snapshot
+  message        String
+  status         String        @default("NEW") // NEW, IN_PROGRESS, RESPONDED, CLOSED, SPAM
+  privacyConsent Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  notes          InquiryNote[]
+}
+
+model InquiryNote {
+  id         String   @id @default(uuid())
+  inquiryId  String
+  inquiry    Inquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  authorName String
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model SiteSetting {
+  id                 String   @id @default("default")
+  companyName        String   @default("Haire Trading PLC")
+  tagline            String   @default("Essential Food Ingredients for Industrial & Commercial Baking")
+  heroHeadline       String   @default("Precision Food Ingredients for Ethiopia's Commercial Bakers & Food Producers")
+  heroSubheadline    String   @default("Supplying premium Baking Soda, Baking Powder, Yeast, and Corn Starch with uncompromising consistency, reliable supply chains, and dedicated B2B service.")
+  aboutExcerpt       String   @default("Haire Trading PLC is a specialized food-ingredients supplier and manufacturer in Ethiopia, dedicated to providing bakeries, food producers, and commercial wholesalers with reliable, high-grade baking solutions.")
+  qualityPhilosophy  String   @default("Our operations prioritize rigorous ingredient sourcing, hygienic packaging standards, and batch consistency to ensure every commercial batch delivers reliable culinary performance.")
+  phone              String   @default("+251 (0) 911 000 000 [Placeholder - Update in Admin]")
+  email              String   @default("inquiries@hairetrading.com [Placeholder - Update in Admin]")
+  address            String   @default("Addis Ababa, Ethiopia [Exact Facility Address Pending Confirmation]")
+  businessHours      String   @default("Monday – Friday: 8:30 AM – 5:30 PM (EAT) | Saturday: 8:30 AM – 1:00 PM")
+  serviceAreas       String   @default("Addis Ababa, Oromia, and national regional commercial distribution hubs across Ethiopia")
+  officialNotice     String?  // Optional banner notice
+  socialLinkedin     String?
+  socialTelegram     String?
+  socialFacebook     String?
+  showWhyWorkWithUs  Boolean  @default(false) // Safe default: hidden until verified claims exist
+  showQualitySection Boolean  @default(true)
+  showLeadership     Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userName   String?
+  action     String   // e.g., "LOGIN", "PRODUCT_CREATED", "STATUS_CHANGED"
+  entityType String   // "PRODUCT", "INQUIRY", "SITE_SETTINGS", "USER"
+  entityId   String?
+  details    String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+}
+
