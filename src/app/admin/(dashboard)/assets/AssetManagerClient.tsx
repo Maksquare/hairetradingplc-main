@@ -1,0 +1,305 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import {
+  Upload,
+  HardDrive,
+  FileText,
+  Trash2,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ExternalLink,
+  ShieldCheck,
+  FolderOpen,
+} from 'lucide-react';
+import { ProductDto } from '@/lib/services/products';
+
+interface ImageRecord {
+  id: string;
+  productId: string;
+  productName: string;
+  filePath: string;
+  publicUrl: string;
+  altText: string;
+  isPrimary: boolean;
+}
+
+interface AssetManagerProps {
+  products: ProductDto[];
+}
+
+export function AssetManagerClient({ products }: AssetManagerProps) {
+  // Extract all existing product images
+  const initialImages: ImageRecord[] = products.flatMap((p) =>
+    p.images.map((img) => ({
+      id: img.id,
+      productId: p.id,
+      productName: p.name,
+      filePath: img.filePath,
+      publicUrl: img.publicUrl,
+      altText: img.altText,
+      isPrimary: img.isPrimary,
+    }))
+  );
+
+  const [images, setImages] = useState<ImageRecord[]>(initialImages);
+  const [selectedProductId, setSelectedProductId] = useState(products[0]?.id || '');
+  const [altText, setAltText] = useState('');
+  const [isPrimary, setIsPrimary] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [notification, setNotification] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setSelectedFile(file);
+      if (!altText) {
+        const prod = products.find((p) => p.id === selectedProductId);
+        setAltText(`${prod ? prod.name : 'Food Ingredient'} packaging`);
+      }
+    }
+  };
+
+  const handleUpload = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedFile || !selectedProductId) {
+      setNotification({ type: 'error', text: 'Please select both a file and target product.' });
+      return;
+    }
+
+    setIsUploading(true);
+    setNotification(null);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('productId', selectedProductId);
+      formData.append('altText', altText);
+      formData.append('isPrimary', isPrimary.toString());
+
+      const res = await fetch('/api/admin/uploads/products', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Upload to cPanel failed');
+
+      const uploaded = data.image;
+      const targetProd = products.find((p) => p.id === selectedProductId);
+
+      const newRecord: ImageRecord = {
+        id: uploaded.id,
+        productId: selectedProductId,
+        productName: targetProd?.name || 'Food Ingredient',
+        filePath: uploaded.filePath,
+        publicUrl: uploaded.publicUrl,
+        altText: uploaded.altText,
+        isPrimary: uploaded.isPrimary,
+      };
+
+      setImages((prev) => [newRecord, ...prev]);
+      setNotification({
+        type: 'success',
+        text: `File physically saved to cPanel (${uploaded.filePath}) and registered in Supabase!`,
+      });
+
+      setSelectedFile(null);
+      setAltText('');
+    } catch (err: unknown) {
+      setNotification({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Upload failed',
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleDelete = async (id: string, filePath: string) => {
+    if (!confirm(`Are you sure you want to delete this asset from cPanel and Supabase?`)) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/admin/uploads/${id}?type=image`, {
+        method: 'DELETE',
+      });
+
+      if (!res.ok) throw new Error('Deletion failed');
+
+      setImages((prev) => prev.filter((img) => img.id !== id));
+      setNotification({
+        type: 'success',
+        text: `Asset deleted from cPanel disk and Supabase records.`,
+      });
+    } catch (err: unknown) {
+      setNotification({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Delete error',
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="font-serif text-3xl font-bold text-[#0B2149]">
+          cPanel Server File Storage &amp; Asset Hub
+        </h1>
+        <p className="text-xs sm:text-sm text-[#475569]">
+          All uploaded files are physically stored on the cPanel hosting server disk. Relative paths are recorded in Supabase PostgreSQL.
+        </p>
+      </div>
+
+      {notification && (
+        <div
+          className={`p-4 rounded-xl text-xs flex items-center gap-3 ${
+            notification.type === 'success'
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+              : 'bg-red-50 border border-red-200 text-red-800'
+          }`}
+        >
+          {notification.type === 'success' ? (
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+          ) : (
+            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+          )}
+          <span>{notification.text}</span>
+        </div>
+      )}
+
+      {/* Upload Box Card */}
+      <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-2xs space-y-6">
+        <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-3">
+          <Upload className="w-4 h-4 text-[#D94E1B]" />
+          <h2 className="font-serif text-lg font-bold text-[#0B2149]">
+            Upload New Product Asset to cPanel Disk
+          </h2>
+        </div>
+
+        <form onSubmit={handleUpload} className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+          <div className="sm:col-span-4">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2149] mb-1.5">
+              Target Product
+            </label>
+            <select
+              value={selectedProductId}
+              onChange={(e) => setSelectedProductId(e.target.value)}
+              className="w-full px-3 py-2 rounded-md border border-[#CBD5E1] text-xs bg-[#F8FAFC] text-[#0F172A]"
+            >
+              {products.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} ({p.slug})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="sm:col-span-5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#0B2149] mb-1.5">
+              Choose File (WebP, PNG, JPEG, SVG)
+            </label>
+            <input
+              type="file"
+              required
+              accept="image/webp,image/png,image/jpeg,image/svg+xml,image/avif"
+              onChange={handleFileChange}
+              className="w-full text-xs text-[#475569] file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#0B2149] file:text-[#F8FAFC] hover:file:bg-[#14356B] cursor-pointer"
+            />
+          </div>
+
+          <div className="sm:col-span-3">
+            <button
+              type="submit"
+              disabled={isUploading || !selectedFile}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] disabled:opacity-50 cursor-pointer shadow-xs"
+            >
+              {isUploading ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FBB040]" />
+                  <span>Saving to cPanel...</span>
+                </>
+              ) : (
+                <>
+                  <Upload className="w-3.5 h-3.5 text-[#FBB040]" />
+                  <span>Upload Asset</span>
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Existing Assets Grid */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h3 className="font-serif text-lg font-bold text-[#0B2149]">
+            Currently Stored cPanel Assets ({images.length})
+          </h3>
+          <span className="text-xs text-[#64748B]">
+            Stored in: <code>assets/uploads/products/</code>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {images.map((img) => (
+            <div
+              key={img.id}
+              className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden shadow-2xs flex flex-col justify-between"
+            >
+              <div className="relative h-44 w-full bg-[#F8FAFC] p-4 flex items-center justify-center">
+                <Image
+                  src={img.publicUrl}
+                  alt={img.altText}
+                  fill
+                  className="object-contain p-2"
+                  sizes="180px"
+                />
+                {img.isPrimary && (
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[9px] font-bold bg-[#0B2149] text-[#FBB040]">
+                    Primary
+                  </span>
+                )}
+              </div>
+
+              <div className="p-4 space-y-2 text-xs border-t border-[#E2E8F0]">
+                <div>
+                  <span className="font-bold text-[#0B2149] block">{img.productName}</span>
+                  <span className="text-[10px] text-[#64748B] font-mono truncate block" title={img.filePath}>
+                    {img.filePath}
+                  </span>
+                </div>
+
+                <div className="pt-2 flex items-center justify-between border-t border-[#E2E8F0]/70">
+                  <a
+                    href={img.publicUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#D94E1B] hover:underline flex items-center gap-1 font-semibold text-[11px]"
+                  >
+                    <span>View</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(img.id, img.filePath)}
+                    className="text-red-600 hover:text-red-800 p-1 rounded"
+                    title="Delete from cPanel & Supabase"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
