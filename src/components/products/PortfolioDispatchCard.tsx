@@ -1,0 +1,149 @@
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight, Phone, PackageCheck, ShieldCheck } from 'lucide-react';
+import type { ProductDto } from '@/lib/services/products';
+
+interface PortfolioDispatchCardProps {
+  products: ProductDto[];
+  phoneString: string;
+}
+
+function getCompactPackLabel(product: ProductDto): string {
+  const valid = product.packagingOptions.filter(
+    (o) => !o.size.toLowerCase().includes('confirm')
+  );
+  if (valid.length === 0) return 'Wholesale Box';
+  if (valid.length > 1) {
+    const parseGrams = (val: string) => {
+      const m = val.match(/\d+/);
+      return m ? Number(m[0]) : 9999;
+    };
+    return [...valid]
+      .sort((a, b) => parseGrams(a.size) - parseGrams(b.size))
+      .map((o) => o.size.replace(' ', ''))
+      .join(' • ');
+  }
+  return valid[0].size;
+}
+
+export function PortfolioDispatchCard({
+  products,
+  phoneString,
+}: PortfolioDispatchCardProps) {
+  const phones = phoneString
+    .split(/[\/,]+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+
+  // Pull up to 4 products with confirmed numeric pack sizes for the glance matrix
+  const packTiles = products
+    .filter((p) =>
+      p.packagingOptions.some((o) => !o.size.toLowerCase().includes('confirm'))
+    )
+    .slice(0, 4);
+
+  return (
+    <div className="relative h-full flex flex-col bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+      {/* Decorative soft corner glow */}
+      <div
+        className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(59,118,246,0.22)_0%,rgba(251,176,64,0.08)_55%,transparent_75%)] blur-xl"
+        aria-hidden="true"
+      />
+
+      {/* Top Bar — matched height to ProductCard */}
+      <div className="px-6 pt-5 pb-3 min-h-[52px] flex items-center justify-between gap-2 relative z-10">
+        <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#FBB040] truncate">
+          Direct Supply Desk
+        </span>
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#14356B] border border-[#1E468A] text-[#93C5FD] shrink-0">
+          <ShieldCheck className="w-3 h-3 text-[#FBB040]" />
+          Addis Ababa • ETH
+        </span>
+      </div>
+
+      {/* Middle Panel (h-60) — Brand Crest + Verified Pack Size Quick-Reference */}
+      <div className="relative h-60 w-full px-6 py-4 flex flex-col justify-between bg-[#071633]/45 border-y border-[#1E468A]/80 overflow-hidden shrink-0 z-10">
+        <div className="flex items-center justify-between gap-2">
+          <div className="bg-white rounded-lg px-2.5 py-1 shadow-xs">
+            <div className="relative h-6 w-9">
+              <Image
+                src="/assets/uploads/company/haire-logo.png"
+                alt="Haire Trading PLC"
+                fill
+                sizes="36px"
+                className="object-contain"
+              />
+            </div>
+          </div>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#CBD5E1]/90 flex items-center gap-1">
+            <PackageCheck className="w-3.5 h-3.5 text-[#FBB040]" />
+            Confirmed Pack Weights
+          </span>
+        </div>
+
+        {/* 2x2 Interactive Pack Reference Grid */}
+        <div className="grid grid-cols-2 gap-2.5 my-auto pt-2">
+          {packTiles.map((item) => (
+            <Link
+              key={item.id}
+              href={`/products/${item.slug}`}
+              className="group/tile rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] p-2.5 transition-all"
+            >
+              <span className="block text-[11px] font-bold text-[#FBB040] group-hover/tile:text-white transition-colors truncate">
+                {getCompactPackLabel(item)}
+              </span>
+              <span className="block text-[10px] text-[#CBD5E1] truncate mt-0.5">
+                {item.name}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Card Content & Direct Sales Action — matched vertical rhythm to ProductCard */}
+      <div className="p-6 flex-1 flex flex-col relative z-10">
+        <div className="space-y-2 mb-5">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#F8FAFC] min-h-[3.5rem]">
+            Wholesale Cartons &amp; Bakery Supply
+          </h3>
+          <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed min-h-[3.75rem]">
+            Direct pricing and nationwide dispatch support from Addis Ababa for bakeries, wholesalers, and retail stores.
+          </p>
+        </div>
+
+        {/* Direct Phone Line Pills — matched height to ProductCard packaging block */}
+        <div className="mt-auto pt-4 border-t border-[#1E468A]/80 space-y-2 min-h-[84px]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
+            <Phone className="w-3.5 h-3.5 text-[#FBB040]" />
+            <span>Commercial Sales Lines:</span>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {phones.map((num) => (
+              <a
+                key={num}
+                href={`tel:${num.replace(/\s+/g, '')}`}
+                className="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] transition-colors"
+              >
+                {num}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Action Link Footer */}
+        <Link
+          href="/contact"
+          className="group/cta pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-[#FBB040] hover:text-white border-t border-[#1E468A]/80 transition-colors"
+        >
+          <span>Request Commercial Quotation</span>
+          <span className="w-7 h-7 rounded-full bg-[#FBB040] text-[#0B2149] flex items-center justify-center group-hover/cta:bg-white transition-colors">
+            <ArrowUpRight className="w-4 h-4" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+}

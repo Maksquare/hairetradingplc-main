@@ -1,0 +1,170 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import gsap from 'gsap';
+import type { ProductDto } from '@/lib/services/products';
+import { HeroProductSlider } from '@/components/home/HeroProductSlider';
+
+interface HeroProps {
+  headline: string;
+  subheadline: string;
+  products: ProductDto[];
+}
+
+export function HeroSection({ headline, subheadline, products }: HeroProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const originRef = useRef<HTMLDivElement>(null);
+  const visualsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+
+      tl.from(originRef.current, {
+        opacity: 0,
+        y: -8,
+        duration: 0.45,
+      })
+        .from(
+          headlineRef.current,
+          {
+            opacity: 0,
+            y: 16,
+            duration: 0.55,
+          },
+          '-=0.3'
+        )
+        .from(
+          textRef.current,
+          {
+            opacity: 0,
+            y: 12,
+            duration: 0.5,
+          },
+          '-=0.35'
+        )
+        .from(
+          ctaRef.current,
+          {
+            opacity: 0,
+            y: 10,
+            duration: 0.45,
+          },
+          '-=0.3'
+        )
+        .from(
+          visualsRef.current,
+          {
+            opacity: 0,
+            y: 18,
+            duration: 0.6,
+          },
+          '-=0.4'
+        );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={containerRef}
+      className="relative overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] text-[#F8FAFC] pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-[#1E468A]"
+    >
+      {/* Subtle Architectural Geometry Echoing the Sun & Wave Brand Mark */}
+      <svg
+        className="pointer-events-none absolute -right-24 -top-24 w-[620px] h-[620px] opacity-[0.07]"
+        viewBox="0 0 600 600"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="300" cy="300" r="260" stroke="#75ABFF" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="190" stroke="#FBB040" strokeWidth="1.5" />
+        <path
+          d="M 40 380 Q 170 320 300 380 T 560 380"
+          stroke="#75ABFF"
+          strokeWidth="2"
+        />
+        <path
+          d="M 40 420 Q 170 360 300 420 T 560 420"
+          stroke="#F25C2A"
+          strokeWidth="2"
+        />
+      </svg>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: High-Contrast Editorial Narrative */}
+          <div className="lg:col-span-6 space-y-6">
+            <div ref={originRef} className="flex items-center gap-3">
+              <span className="h-0.5 w-8 bg-gradient-to-r from-[#F25C2A] to-[#FBB040]" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
+                Manufactured in Addis Ababa, Ethiopia
+              </span>
+            </div>
+
+            <h1
+              ref={headlineRef}
+              className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.02em] text-[#F8FAFC] leading-[1.09] text-balance"
+            >
+              {headline}
+            </h1>
+
+            <p
+              ref={textRef}
+              className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl font-normal"
+            >
+              {subheadline}
+            </p>
+
+            <div ref={ctaRef} className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:bg-[#D97706] transition-all shadow-md focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+              >
+                <span>Explore Full Catalog</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-[#75ABFF]/40 bg-[#14356B]/50 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] hover:border-[#FBB040]/70 transition-all focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+              >
+                <span>Request Wholesale Quote</span>
+              </Link>
+            </div>
+
+            {/* Verified Lineup Trust Anchors */}
+            <div className="pt-6 border-t border-[#1E468A]/90 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#CBD5E1]">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                <span>SUM Baking Powder in 15 g, 100 g &amp; 500 g packs</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#75ABFF] shrink-0 mt-0.5" />
+                <span>Sun-Instant Yeast (10 g) &amp; SUNMIX Improver (500 g)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                <span>Sum Bicarbonate &amp; SUM Pure Corn Starch (400 g)</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Borderless Edge-Peeking Product Carousel */}
+          <div ref={visualsRef} className="lg:col-span-6 relative">
+            <HeroProductSlider products={products} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

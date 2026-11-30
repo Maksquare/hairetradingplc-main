@@ -1,0 +1,158 @@
+import React from 'react';
+import type { Metadata } from 'next';
+import { Navbar } from '@/components/layout/Navbar';
+import { Footer } from '@/components/layout/Footer';
+import { ContactForm } from '@/components/forms/ContactForm';
+import { getPublishedProducts } from '@/lib/services/products';
+import { getSiteSettings } from '@/lib/services/settings';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+} from 'lucide-react';
+
+export const metadata: Metadata = {
+  title: 'Contact Commercial Sales & Submit Inquiries | Haire Trading PLC',
+  description:
+    'Contact Haire Trading PLC (+251 930 12 69 69 / +251 930 33 69 69) in Addis Ababa, Ethiopia for wholesale pricing and distribution of SUM Mandazy Baking Powder, Baking Soda, Sun-Instant Yeast, SUNMIX Bread Improver, and SUM Corn Starch.',
+};
+
+export default async function ContactPage() {
+  const [products, settings] = await Promise.all([
+    getPublishedProducts(),
+    getSiteSettings(),
+  ]);
+
+  const productOptions = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+  }));
+
+  return (
+    <>
+      <Navbar />
+
+      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
+        {/* Page Hero */}
+        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-14 border-b border-[#E2E8F0]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl space-y-4">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+                Commercial Inquiries
+              </span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+                Contact Our Commercial Sales Team
+              </h1>
+              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                Connect directly with Haire Trading PLC for bulk ingredient pricing, custom wholesale carton orders, specification sheets, and supply agreements in Ethiopia.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Form and Contact Details Grid */}
+        <section className="pt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Column: Interactive Contact Form */}
+            <div className="lg:col-span-7">
+              <div className="mb-6 space-y-1">
+                <h2 className="font-serif text-2xl font-bold text-[#0B2149]">
+                  Submit Business Inquiry
+                </h2>
+                <p className="text-xs sm:text-sm text-[#475569]">
+                  Please complete the details below. All inquiries are reviewed by our commercial sales desk.
+                </p>
+              </div>
+
+              <React.Suspense fallback={<div className="p-8 text-center text-sm text-[#64748B]">Loading inquiry form...</div>}>
+                <ContactForm products={productOptions} />
+              </React.Suspense>
+            </div>
+
+            {/* Right Column: Direct Contact Details & Commercial Guidance */}
+            <div className="lg:col-span-5 space-y-8">
+              {/* Direct Channels Card */}
+              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
+                <h3 className="font-serif text-xl font-bold text-[#0B2149] border-b border-[#E2E8F0] pb-3">
+                  Direct Office Channels
+                </h3>
+
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4 text-[#D94E1B]" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#0B2149]">Phone Line</p>
+                      <p className="text-[#475569]">{settings.phone}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4 text-[#2563EB]" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#0B2149]">Commercial Email</p>
+                      <p className="text-[#475569]">{settings.email}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-[#D94E1B]" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#0B2149]">Facility Location</p>
+                      <p className="text-[#475569]">{settings.address}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
+                      <Clock className="w-4 h-4 text-[#2563EB]" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#0B2149]">Operating Hours</p>
+                      <p className="text-[#475569]">{settings.businessHours}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Wholesale Inquiry Guidance */}
+              <div className="bg-[#0B2149] text-[#F8FAFC] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#FBB040]">
+                  Ordering Information
+                </span>
+                <h3 className="font-serif text-xl font-bold text-[#F8FAFC]">
+                  Wholesale &amp; Bakery Orders
+                </h3>
+                <ul className="text-xs text-[#CBD5E1] space-y-2.5">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                    <span><strong>SUM Mandazy Baking Powder:</strong> Confirmed in 15 g sachets, 100 g boxes, and 500 g boxes.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                    <span><strong>Bakery Yeast &amp; Improver:</strong> Sun-Instant Dry Yeast (10 g sachets) &amp; SUNMIX Bread Improver (500 g packs).</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                    <span><strong>Corn Starch &amp; Baking Soda:</strong> SUM 100% Pure Corn Starch (400 g box) &amp; Sum Bicarbonate Baking Soda.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+

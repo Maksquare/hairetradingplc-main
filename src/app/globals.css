@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-navy: #0B2149;
+  --color-brand-navy-dark: #071633;
+  --color-brand-navy-light: #14356B;
+  --color-brand-blue: #2563EB;
+  --color-brand-blue-vibrant: #3B76F6;
+  --color-brand-blue-soft: #EEF4FF;
+  --color-brand-orange: #D94E1B;
+  --color-brand-orange-vibrant: #F25C2A;
+  --color-brand-amber: #FBB040;
+  --color-brand-amber-soft: #FFF4E0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-page: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+
+    --brand-navy: #0B2149;
+    --brand-navy-dark: #071633;
+    --brand-navy-light: #14356B;
+
+    --brand-blue: #2563EB;
+    --brand-blue-vibrant: #3B76F6;
+    --brand-blue-soft: #EEF4FF;
+
+    --brand-orange: #D94E1B;
+    --brand-orange-vibrant: #F25C2A;
+    --brand-amber: #FBB040;
+    --brand-amber-soft: #FFF4E0;
+
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --ring-focus: #2563EB;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible visible focus states */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
