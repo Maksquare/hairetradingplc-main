@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase/client';
+import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 import { ShieldCheck, Lock, Mail, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 
 export default function AdminLoginPage() {
+  const { logoUrl, logoAlt } = useSiteLogo();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,7 +23,7 @@ export default function AdminLoginPage() {
 
     try {
       const supabase = createClient();
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
@@ -30,8 +32,8 @@ export default function AdminLoginPage() {
         throw new Error(error.message || 'Invalid administrator credentials.');
       }
 
-      // Successful login -> route to admin dashboard
-      router.push('/admin');
+      // Navigate cleanly and refresh server components to pick up session cookies
+      router.replace('/admin');
       router.refresh();
     } catch (err: unknown) {
       setErrorMessage(
@@ -49,8 +51,8 @@ export default function AdminLoginPage() {
         <div className="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl border border-[#E2E8F0] shadow-sm mx-auto">
           <div className="relative h-14 w-20">
             <Image
-              src="/assets/uploads/company/haire-logo.png"
-              alt="Haire Trading PLC"
+              src={logoUrl}
+              alt={logoAlt}
               fill
               sizes="80px"
               priority

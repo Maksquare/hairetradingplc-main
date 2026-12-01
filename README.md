@@ -79,8 +79,8 @@ cp .env.example .env
 Set your Supabase project credentials in `.env`:
 ```env
 NEXT_PUBLIC_SUPABASE_URL="https://your-project.supabase.co"
-NEXT_PUBLIC_SUPABASE_ANON_KEY="your-anon-publishable-key"
-SUPABASE_SERVICE_ROLE_KEY="your-service-role-secret-key"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="sb_publishable_your-publishable-key"
+SUPABASE_SECRET_KEY="sb_secret_your-secret-key"
 
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
@@ -132,8 +132,8 @@ Set directory permissions to `755` so Apache can serve public uploads and the No
 ### Step 3: Set cPanel Environment Variables
 In the cPanel Node.js Application interface, add the following environment variables:
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
 - `NEXT_PUBLIC_SITE_URL=https://www.hairetrading.com`
 - `CPANEL_UPLOAD_DIRECTORY=/home/USERNAME/public_html/assets/uploads`
 - `CPANEL_PUBLIC_ASSET_BASE_URL=https://www.hairetrading.com/assets/uploads`
@@ -151,22 +151,13 @@ In the cPanel Node.js Application interface, add the following environment varia
 
 ## Supabase Auth & Administrator Setup
 
-1. In Supabase Dashboard, go to **Authentication** -> **Users**.
-2. Click **Add User** -> **Create User**:
+1. In Supabase Dashboard, go to **Authentication** -> **Sign In / Providers** (User Signups) and **disable "Allow new users to sign up"** so public visitors cannot self-register.
+2. Go to **Authentication** -> **Users**.
+3. Click **Add User** -> **Create User**:
    - Email: `admin@hairetrading.com`
    - Password: Choose a secure password (at least 12 characters).
    - Auto-confirm user: **Enabled**.
-3. In SQL Editor, add the user to the `admin_profiles` table:
-   ```sql
-   INSERT INTO public.admin_profiles (id, email, full_name, role)
-   VALUES (
-     'YOUR-AUTH-USER-UUID-FROM-STEP-2',
-     'admin@hairetrading.com',
-     'Haire Trading General Manager',
-     'ADMIN'
-   );
-   ```
-4. Now sign in at `/admin/login` using these credentials.
+4. Now sign in at `/admin/login` using those credentials. Any authenticated Supabase Auth user is automatically synchronized into `public.admin_profiles` on first sign-in without running manual SQL.
 
 ---
 

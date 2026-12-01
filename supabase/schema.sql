@@ -293,8 +293,12 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
     show_why_work_with_us BOOLEAN NOT NULL DEFAULT false, -- Safe default: hidden until verified claims are confirmed
     show_quality_section BOOLEAN NOT NULL DEFAULT true,
     show_leadership BOOLEAN NOT NULL DEFAULT false,
+    section_media JSONB NOT NULL DEFAULT '{}'::jsonb,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
+
+ALTER TABLE public.site_settings
+ADD COLUMN IF NOT EXISTS section_media JSONB NOT NULL DEFAULT '{}'::jsonb;
 
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 
@@ -336,4 +340,31 @@ CREATE POLICY "Admins and server can insert audit logs"
     ON public.audit_logs FOR INSERT
     TO authenticated
     WITH CHECK (true);
+
+-- ------------------------------------------------------------------------------
+-- 11. EXPLICIT ROLE GRANTS FOR SUPABASE API ROLES (Required alongside RLS)
+-- ------------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+
+GRANT SELECT ON TABLE
+    public.product_categories,
+    public.products,
+    public.packaging_options,
+    public.product_images,
+    public.product_documents,
+    public.site_settings
+TO anon;
+
+GRANT INSERT ON TABLE public.inquiries TO anon;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT ALL ON TABLES TO authenticated, service_role;
+
 

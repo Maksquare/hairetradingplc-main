@@ -23,7 +23,7 @@ INSERT INTO public.products (
     features, specifications, storage_instructions, packaging_formats_summary
 )
 VALUES (
-    'p1111111-1111-1111-1111-111111111111',
+    'a1111111-1111-1111-1111-111111111111',
     'SUM Mandazy Baking Powder',
     'baking-powder',
     'Pure, balanced baking powder manufactured in Ethiopia for making all kinds of cakes, pastries, puddings, biscuits, and mandazis.',
@@ -48,19 +48,19 @@ ON CONFLICT (slug) DO UPDATE SET
     storage_instructions = EXCLUDED.storage_instructions,
     packaging_formats_summary = EXCLUDED.packaging_formats_summary;
 
-DELETE FROM public.packaging_options WHERE product_id = 'p1111111-1111-1111-1111-111111111111';
+DELETE FROM public.packaging_options WHERE product_id = 'a1111111-1111-1111-1111-111111111111';
 INSERT INTO public.packaging_options (product_id, format_name, size, net_weight, description, is_available, display_order)
 VALUES
-    ('p1111111-1111-1111-1111-111111111111', '500 g Box', '500 g', '500 g net', 'Retail and commercial bakery carton box (Net Weight 500 grammes).', true, 1),
-    ('p1111111-1111-1111-1111-111111111111', '100 g Box', '100 g', '100 g net', 'Compact 100 g retail box format (Net Weight 100 grammes).', true, 2),
-    ('p1111111-1111-1111-1111-111111111111', '15 g Sachet', '15 g', '15 g net', 'Single-batch moisture-sealed sachet proportioned for 500 g of flour.', true, 3);
+    ('a1111111-1111-1111-1111-111111111111', '500 g Box', '500 g', '500 g net', 'Retail and commercial bakery carton box (Net Weight 500 grammes).', true, 1),
+    ('a1111111-1111-1111-1111-111111111111', '100 g Box', '100 g', '100 g net', 'Compact 100 g retail box format (Net Weight 100 grammes).', true, 2),
+    ('a1111111-1111-1111-1111-111111111111', '15 g Sachet', '15 g', '15 g net', 'Single-batch moisture-sealed sachet proportioned for 500 g of flour.', true, 3);
 
-DELETE FROM public.product_images WHERE product_id = 'p1111111-1111-1111-1111-111111111111';
+DELETE FROM public.product_images WHERE product_id = 'a1111111-1111-1111-1111-111111111111';
 INSERT INTO public.product_images (product_id, file_path, alt_text, is_primary, display_order)
 VALUES
-    ('p1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-500g-box.png', 'SUM Mandazy Baking Powder 500g Box by Haire Trading PLC', true, 1),
-    ('p1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-100g-box.png', 'SUM Mandazy Baking Powder 100g Box Packaging', false, 2),
-    ('p1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-15g-sachet.png', 'SUM Mandazy Baking Powder 15g Sachet for 500g Flour', false, 3);
+    ('a1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-500g-box.png', 'SUM Mandazy Baking Powder 500g Box by Haire Trading PLC', true, 1),
+    ('a1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-100g-box.png', 'SUM Mandazy Baking Powder 100g Box Packaging', false, 2),
+    ('a1111111-1111-1111-1111-111111111111', 'assets/uploads/products/sum-mandazy-baking-powder-15g-sachet.png', 'SUM Mandazy Baking Powder 15g Sachet for 500g Flour', false, 3);
 
 -- Product 2: Sum Bicarbonate Baking Soda
 INSERT INTO public.products (
@@ -69,7 +69,7 @@ INSERT INTO public.products (
     features, specifications, storage_instructions, packaging_formats_summary
 )
 VALUES (
-    'p2222222-2222-2222-2222-222222222222',
+    'a2222222-2222-2222-2222-222222222222',
     'Sum Bicarbonate Baking Soda',
     'baking-soda',
     'Pure food-grade Sodium Bicarbonate (Sum Bicarbonate) packaged under the Haire brand for baking and culinary applications.',
@@ -91,15 +91,15 @@ ON CONFLICT (slug) DO UPDATE SET
     specifications = EXCLUDED.specifications,
     packaging_formats_summary = EXCLUDED.packaging_formats_summary;
 
-DELETE FROM public.packaging_options WHERE product_id = 'p2222222-2222-2222-2222-222222222222';
+DELETE FROM public.packaging_options WHERE product_id = 'a2222222-2222-2222-2222-222222222222';
 INSERT INTO public.packaging_options (product_id, format_name, size, description, is_available, display_order)
 VALUES
-    ('p2222222-2222-2222-2222-222222222222', 'Sum Bicarbonate Box', 'Pack weight to be confirmed', 'Official Haire Sum Bicarbonate boxed packaging; contact sales for case/carton quantities.', true, 1);
+    ('a2222222-2222-2222-2222-222222222222', 'Sum Bicarbonate Box', 'Pack weight to be confirmed', 'Official Haire Sum Bicarbonate boxed packaging; contact sales for case/carton quantities.', true, 1);
 
-DELETE FROM public.product_images WHERE product_id = 'p2222222-2222-2222-2222-222222222222';
+DELETE FROM public.product_images WHERE product_id = 'a2222222-2222-2222-2222-222222222222';
 INSERT INTO public.product_images (product_id, file_path, alt_text, is_primary, display_order)
 VALUES
-    ('p2222222-2222-2222-2222-222222222222', 'assets/uploads/products/sum-bicarbonate-baking-soda-box.png', 'Sum Bicarbonate Baking Soda Box by Haire Trading PLC', true, 1);
+    ('a2222222-2222-2222-2222-222222222222', 'assets/uploads/products/sum-bicarbonate-baking-soda-box.png', 'Sum Bicarbonate Baking Soda Box by Haire Trading PLC', true, 1);
 
 -- Product 3: Sun-Instant Baker's Dry Yeast (10g Sachet)
 INSERT INTO public.products (
@@ -108,7 +108,7 @@ INSERT INTO public.products (
     features, specifications, storage_instructions, packaging_formats_summary
 )
 VALUES (
-    'p3333333-3333-3333-3333-333333333333',
+    'a3333333-3333-3333-3333-333333333333',
     'Sun-Instant Baker’s Dry Yeast',
     'yeast',
     'Fast-acting Baker’s Dry Yeast (10 g sachet) packaged in a protective atmosphere; mix directly with 1.5 to 2 kg of flour.',
@@ -130,15 +130,15 @@ ON CONFLICT (slug) DO UPDATE SET
     specifications = EXCLUDED.specifications,
     packaging_formats_summary = EXCLUDED.packaging_formats_summary;
 
-DELETE FROM public.packaging_options WHERE product_id = 'p3333333-3333-3333-3333-333333333333';
+DELETE FROM public.packaging_options WHERE product_id = 'a3333333-3333-3333-3333-333333333333';
 INSERT INTO public.packaging_options (product_id, format_name, size, net_weight, description, is_available, display_order)
 VALUES
-    ('p3333333-3333-3333-3333-333333333333', 'Protective Atmosphere Sachet', '10 g', '10 g net', 'Confirmed 10 g sachet (10g/ግ); doses 1.5 to 2 kg flour.', true, 1);
+    ('a3333333-3333-3333-3333-333333333333', 'Protective Atmosphere Sachet', '10 g', '10 g net', 'Confirmed 10 g sachet (10g/ግ); doses 1.5 to 2 kg flour.', true, 1);
 
-DELETE FROM public.product_images WHERE product_id = 'p3333333-3333-3333-3333-333333333333';
+DELETE FROM public.product_images WHERE product_id = 'a3333333-3333-3333-3333-333333333333';
 INSERT INTO public.product_images (product_id, file_path, alt_text, is_primary, display_order)
 VALUES
-    ('p3333333-3333-3333-3333-333333333333', 'assets/uploads/products/sun-instant-yeast-10g-sachet.png', 'Sun-Instant Baker’s Dry Yeast 10g Sachet by Haire Trading', true, 1);
+    ('a3333333-3333-3333-3333-333333333333', 'assets/uploads/products/sun-instant-yeast-10g-sachet.png', 'Sun-Instant Baker’s Dry Yeast 10g Sachet by Haire Trading', true, 1);
 
 -- Product 4: SUNMIX Bread Improver (500g Pouch)
 INSERT INTO public.products (
@@ -147,7 +147,7 @@ INSERT INTO public.products (
     features, specifications, storage_instructions, packaging_formats_summary
 )
 VALUES (
-    'p5555555-5555-5555-5555-555555555555',
+    'a5555555-5555-5555-5555-555555555555',
     'SUNMIX Bread Improver',
     'bread-improver',
     'All-purpose 500 g Bread Improver made in Ethiopia, specially designed for local bread recipes and baking processes at 0.5% usage.',
@@ -170,15 +170,15 @@ ON CONFLICT (slug) DO UPDATE SET
     specifications = EXCLUDED.specifications,
     packaging_formats_summary = EXCLUDED.packaging_formats_summary;
 
-DELETE FROM public.packaging_options WHERE product_id = 'p5555555-5555-5555-5555-555555555555';
+DELETE FROM public.packaging_options WHERE product_id = 'a5555555-5555-5555-5555-555555555555';
 INSERT INTO public.packaging_options (product_id, format_name, size, net_weight, description, is_available, display_order)
 VALUES
-    ('p5555555-5555-5555-5555-555555555555', 'Commercial Pouch', '500 g', '500 g net', 'Sealed 500 g pouch (የተጣራ ክብደት 500 ግ); treats 100 kg of flour at 0.5%.', true, 1);
+    ('a5555555-5555-5555-5555-555555555555', 'Commercial Pouch', '500 g', '500 g net', 'Sealed 500 g pouch (የተጣራ ክብደት 500 ግ); treats 100 kg of flour at 0.5%.', true, 1);
 
-DELETE FROM public.product_images WHERE product_id = 'p5555555-5555-5555-5555-555555555555';
+DELETE FROM public.product_images WHERE product_id = 'a5555555-5555-5555-5555-555555555555';
 INSERT INTO public.product_images (product_id, file_path, alt_text, is_primary, display_order)
 VALUES
-    ('p5555555-5555-5555-5555-555555555555', 'assets/uploads/products/sunmix-bread-improver-500g.png', 'SUNMIX Bread Improver 500g Package by Haire Trading PLC', true, 1);
+    ('a5555555-5555-5555-5555-555555555555', 'assets/uploads/products/sunmix-bread-improver-500g.png', 'SUNMIX Bread Improver 500g Package by Haire Trading PLC', true, 1);
 
 -- Product 5: SUM Corn Starch 100% Pure (400g Box)
 INSERT INTO public.products (
@@ -187,7 +187,7 @@ INSERT INTO public.products (
     features, specifications, storage_instructions, packaging_formats_summary
 )
 VALUES (
-    'p4444444-4444-4444-4444-444444444444',
+    'a4444444-4444-4444-4444-444444444444',
     'SUM Corn Starch',
     'corn-starch',
     '100% Pure edible Corn Starch (Net: 400 g) packed in Ethiopia; 1 tablespoon delivers the thickening power of 2 tablespoons of flour.',
@@ -210,17 +210,20 @@ ON CONFLICT (slug) DO UPDATE SET
     specifications = EXCLUDED.specifications,
     packaging_formats_summary = EXCLUDED.packaging_formats_summary;
 
-DELETE FROM public.packaging_options WHERE product_id = 'p4444444-4444-4444-4444-444444444444';
+DELETE FROM public.packaging_options WHERE product_id = 'a4444444-4444-4444-4444-444444444444';
 INSERT INTO public.packaging_options (product_id, format_name, size, net_weight, description, is_available, display_order)
 VALUES
-    ('p4444444-4444-4444-4444-444444444444', '400 g Box', '400 g', '400 g net', 'Confirmed 400 g box format (Net: 400g) with nutrition facts and culinary guide.', true, 1);
+    ('a4444444-4444-4444-4444-444444444444', '400 g Box', '400 g', '400 g net', 'Confirmed 400 g box format (Net: 400g) with nutrition facts and culinary guide.', true, 1);
 
-DELETE FROM public.product_images WHERE product_id = 'p4444444-4444-4444-4444-444444444444';
+DELETE FROM public.product_images WHERE product_id = 'a4444444-4444-4444-4444-444444444444';
 INSERT INTO public.product_images (product_id, file_path, alt_text, is_primary, display_order)
 VALUES
-    ('p4444444-4444-4444-4444-444444444444', 'assets/uploads/products/sum-corn-starch-400g-box.png', 'SUM 100% Pure Corn Starch 400g Box by Haire Trading PLC', true, 1);
+    ('a4444444-4444-4444-4444-444444444444', 'assets/uploads/products/sum-corn-starch-400g-box.png', 'SUM 100% Pure Corn Starch 400g Box by Haire Trading PLC', true, 1);
 
 -- 3. Site Settings (Verified company details extracted from packaging)
+ALTER TABLE public.site_settings
+ADD COLUMN IF NOT EXISTS section_media JSONB NOT NULL DEFAULT '{}'::jsonb;
+
 INSERT INTO public.site_settings (
     id, company_name, tagline, hero_headline, hero_subheadline, about_excerpt,
     quality_philosophy, phone, email, address, business_hours, service_areas,
@@ -258,13 +261,13 @@ INSERT INTO public.inquiries (
     id, full_name, company, email, phone, inquiry_type, product_id, product_name, message, status, privacy_consent
 )
 VALUES (
-    'i1111111-1111-1111-1111-111111111111',
+    'e1111111-1111-1111-1111-111111111111',
     'Dawit Mengistu',
     'Addis Sunrise Bakery & Confectionery',
     'procurement@addissunrise.com',
     '+251 91 123 4567',
     'WHOLESALE_ORDER',
-    'p1111111-1111-1111-1111-111111111111',
+    'a1111111-1111-1111-1111-111111111111',
     'SUM Mandazy Baking Powder',
     'We operate 4 commercial bakery branches across Addis Ababa. We are requesting price tiers and delivery schedules for 500 g and 100 g boxes of SUM Mandazy Baking Powder per month.',
     'NEW',
@@ -272,10 +275,32 @@ VALUES (
 )
 ON CONFLICT (id) DO NOTHING;
 
+DELETE FROM public.inquiry_notes WHERE inquiry_id = 'e1111111-1111-1111-1111-111111111111';
 INSERT INTO public.inquiry_notes (inquiry_id, author_name, content)
 VALUES (
-    'i1111111-1111-1111-1111-111111111111',
+    'e1111111-1111-1111-1111-111111111111',
     'System Administrator',
     'Wholesale commercial inquiry received for SUM Mandazy Baking Powder.'
-)
-ON CONFLICT DO NOTHING;
+);
+
+-- 5. Ensure explicit Supabase API role grants are applied cleanly alongside RLS
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+
+GRANT SELECT ON TABLE
+    public.product_categories,
+    public.products,
+    public.packaging_options,
+    public.product_images,
+    public.product_documents,
+    public.site_settings
+TO anon;
+
+GRANT INSERT ON TABLE public.inquiries TO anon;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon;
+

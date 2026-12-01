@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthenticatedAdmin } from '@/lib/supabase/auth-guard';
+import { requireAdminApiAccess } from '@/lib/supabase/auth-guard';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export async function GET(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
 
     const { searchParams } = new URL(req.url);
     const status = searchParams.get('status');
@@ -35,10 +33,9 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
 
     const body = await req.json();
     const { id, status } = body;
@@ -56,8 +53,8 @@ export async function PATCH(req: NextRequest) {
 
     // Audit log
     await supabaseAdmin.from('audit_logs').insert({
-      user_id: admin?.id || null,
-      user_name: admin?.fullName || 'Administrator',
+      user_id: admin.id === 'local-dev-admin' ? null : admin.id,
+      user_name: admin.fullName,
       action: 'INQUIRY_STATUS_UPDATED',
       entity_type: 'INQUIRY',
       entity_id: id,
@@ -75,10 +72,9 @@ export async function PATCH(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
 
     const body = await req.json();
     const { inquiryId, content } = body;
@@ -91,7 +87,7 @@ export async function POST(req: NextRequest) {
       .from('inquiry_notes')
       .insert({
         inquiry_id: inquiryId,
-        author_name: admin?.fullName || 'Administrator',
+        author_name: admin.fullName,
         content,
       })
       .select()
@@ -107,4 +103,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-

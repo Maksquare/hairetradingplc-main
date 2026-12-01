@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthenticatedAdmin } from '@/lib/supabase/auth-guard';
+import { requireAdminApiAccess } from '@/lib/supabase/auth-guard';
 import { supabaseAdmin } from '@/lib/supabase/admin';
 
 export async function POST(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
 
     const body = await req.json();
 
@@ -36,8 +35,8 @@ export async function POST(req: NextRequest) {
 
     // Audit log
     await supabaseAdmin.from('audit_logs').insert({
-      user_id: admin?.id || null,
-      user_name: admin?.fullName || 'Administrator',
+      user_id: admin.id === 'local-dev-admin' ? null : admin.id,
+      user_name: admin.fullName,
       action: 'SITE_SETTINGS_UPDATED',
       entity_type: 'SITE_SETTINGS',
       entity_id: 'default',
@@ -52,4 +51,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-

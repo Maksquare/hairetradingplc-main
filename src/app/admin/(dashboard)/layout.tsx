@@ -1,6 +1,7 @@
 import React from 'react';
 import { redirect } from 'next/navigation';
 import { getAuthenticatedAdmin } from '@/lib/supabase/auth-guard';
+import { isSupabaseConfigured } from '@/lib/supabase/admin';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 
 export const dynamic = 'force-dynamic';
@@ -12,11 +13,11 @@ export default async function AdminDashboardLayout({
 }) {
   const admin = await getAuthenticatedAdmin();
 
-  // If unauthenticated or role is not admin, redirect to login
-  // Allow developer preview fallback in local development before Supabase credentials are wired
-  const isDev = process.env.NODE_ENV === 'development';
+  // Only bypass login in local development when Supabase credentials are not yet configured
+  const allowLocalPreviewFallback =
+    !isSupabaseConfigured && process.env.NODE_ENV === 'development';
 
-  if (!admin && !isDev) {
+  if (!admin && !allowLocalPreviewFallback) {
     redirect('/admin/login');
   }
 
