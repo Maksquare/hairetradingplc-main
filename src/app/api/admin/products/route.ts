@@ -1,13 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthenticatedAdmin } from '@/lib/supabase/auth-guard';
+import { revalidatePath } from 'next/cache';
+import { requireAdminApiAccess } from '@/lib/supabase/auth-guard';
 import { supabaseAdmin } from '@/lib/supabase/admin';
+import { deleteFileFromCpanelStorage } from '@/lib/cpanel-storage';
+import { getProductByIdForAdmin } from '@/lib/services/products';
+
+interface PackagingOptionInput {
+  format_name: string;
+  size: string;
+  net_weight?: string | null;
+  description?: string | null;
+  is_available?: boolean;
+  display_order?: number;
+}
+
+function revalidateCatalogPaths(slug?: string | null) {
+  revalidatePath('/', 'layout');
+  revalidatePath('/products');
+  if (slug) {
+    revalidatePath(`/products/${slug}`);
+  }
+}
 
 export async function GET() {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
 
     const { data: products, error } = await supabaseAdmin
       .from('products')
@@ -33,57 +51,127 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin && process.env.NODE_ENV !== 'development') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
 
     const body = await req.json();
-    const { id, name, slug, short_description, full_description, category_id, is_published, is_featured, display_order, seo_title, seo_description, packaging_options } = body;
+    const {
+      id,
+      name,
+      slug,
+      short_description,
+      full_description,
+      category_id,
+      is_published,
+      is_featured,
+      display_order,
+      seo_title,
+      seo_description,
+      storage_instructions,
+      packaging_formats_summary,
+      features,
+      specifications,
+      packaging_options,
+    } = body;
 
-    if (!name || !slug) {
-      return NextResponse.json({ error: 'Product name and slug are required' }, { status: 400 });
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const cleanSlug =
+      typeof slug === 'string'
+        ? slug
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+        : '';
+
+    if (!cleanName || !cleanSlug) {
+      return NextResponse.json(
+        { error: 'Product name and valid URL slug are required.' },
+        { status: 400 }
+      );
     }
 
-    let productId = id;
+    const normalizedFeatures = Array.isArray(features)
+      ? features.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+      : undefined;
+
+    const normalizedSpecs =
+      specifications && typeof specifications === 'object' && !Array.isArray(specifications)
+        ? (specifications as Record<string, string>)
+        : undefined;
+
+    let productId = typeof id === 'string' && id.trim().length > 0 ? id.trim() : undefined;
 
     if (productId) {
-      // Update existing product
+      const updatePayload: Record<string, unknown> = {
+        name: cleanName,
+        slug: cleanSlug,
+        short_description: short_description ?? '',
+        full_description: full_description ?? short_description ?? '',
+        is_published,
+        is_featured,
+        display_order,
+        seo_title: seo_title ?? null,
+        seo_description: seo_description ?? null,
+        storage_instructions: storage_instructions ?? null,
+        packaging_formats_summary: packaging_formats_summary ?? null,
+        updated_at: new Date().toISOString(),
+      };
+
+      if (category_id) {
+        updatePayload.category_id = category_id;
+      }
+      if (normalizedFeatures !== undefined) {
+        updatePayload.features = normalizedFeatures;
+      }
+      if (normalizedSpecs !== undefined) {
+        updatePayload.specifications = normalizedSpecs;
+      }
+
       const { error: updateError } = await supabaseAdmin
         .from('products')
-        .update({
-          name,
-          slug,
-          short_description,
-          full_description,
-          category_id,
-          is_published,
-          is_featured,
-          display_order,
-          seo_title,
-          seo_description,
-          updated_at: new Date().toISOString(),
-        })
+        .update(updatePayload)
         .eq('id', productId);
 
       if (updateError) throw updateError;
     } else {
-      // Create new product
+      if (!category_id || typeof category_id !== 'string') {
+        return NextResponse.json(
+          { error: 'Please select a product category before creating the product.' },
+          { status: 400 }
+        );
+      }
+
+      const cleanShortDesc =
+        typeof short_description === 'string' && short_description.trim().length > 0
+          ? short_description.trim()
+          : `${cleanName} supplied by Haire Trading PLC in Addis Ababa, Ethiopia.`;
+
+      const cleanFullDesc =
+        typeof full_description === 'string' && full_description.trim().length > 0
+          ? full_description.trim()
+          : cleanShortDesc;
+
       const { data: created, error: insertError } = await supabaseAdmin
         .from('products')
         .insert({
-          name,
-          slug,
-          short_description,
-          full_description,
+          name: cleanName,
+          slug: cleanSlug,
+          short_description: cleanShortDesc,
+          full_description: cleanFullDesc,
           category_id,
           is_published: is_published ?? true,
           is_featured: is_featured ?? false,
-          display_order: display_order ?? 0,
-          seo_title,
-          seo_description,
+          display_order: typeof display_order === 'number' ? display_order : 0,
+          seo_title: seo_title ?? null,
+          seo_description: seo_description ?? null,
+          storage_instructions: storage_instructions ?? null,
+          packaging_formats_summary: packaging_formats_summary ?? null,
+          features: normalizedFeatures ?? [],
+          specifications: normalizedSpecs ?? {},
         })
-        .select()
+        .select('id')
         .single();
 
       if (insertError) throw insertError;
@@ -92,35 +180,44 @@ export async function POST(req: NextRequest) {
 
     // Update packaging options if provided
     if (Array.isArray(packaging_options)) {
-      // Delete old packaging options
       await supabaseAdmin.from('packaging_options').delete().eq('product_id', productId);
 
-      // Insert updated packaging options
-      if (packaging_options.length > 0) {
-        const rows = packaging_options.map((pk: { format_name: string; size: string; net_weight?: string; description?: string; is_available?: boolean; display_order?: number }, idx: number) => ({
+      const validOptions = (packaging_options as PackagingOptionInput[]).filter(
+        (pk) => pk.format_name?.trim() && pk.size?.trim()
+      );
+
+      if (validOptions.length > 0) {
+        const rows = validOptions.map((pk, idx) => ({
           product_id: productId,
-          format_name: pk.format_name,
-          size: pk.size,
-          net_weight: pk.net_weight || null,
-          description: pk.description || null,
+          format_name: pk.format_name.trim(),
+          size: pk.size.trim(),
+          net_weight: pk.net_weight?.trim() || null,
+          description: pk.description?.trim() || null,
           is_available: pk.is_available ?? true,
           display_order: pk.display_order ?? idx + 1,
         }));
-        await supabaseAdmin.from('packaging_options').insert(rows);
+        const { error: pkError } = await supabaseAdmin.from('packaging_options').insert(rows);
+        if (pkError) throw pkError;
       }
     }
 
-    // Audit log
     await supabaseAdmin.from('audit_logs').insert({
-      user_id: admin?.id || null,
-      user_name: admin?.fullName || 'Administrator',
+      user_id: admin.id === 'local-dev-admin' ? null : admin.id,
+      user_name: admin.fullName,
       action: id ? 'PRODUCT_UPDATED' : 'PRODUCT_CREATED',
       entity_type: 'PRODUCT',
       entity_id: productId,
-      details: `Product ${name} (${slug}) saved to Supabase PostgreSQL`,
+      details: `Product ${cleanName} (${cleanSlug}) saved to Supabase PostgreSQL`,
     });
 
-    return NextResponse.json({ success: true, productId });
+    revalidateCatalogPaths(cleanSlug);
+    const savedProduct = productId ? await getProductByIdForAdmin(productId) : null;
+
+    return NextResponse.json({
+      success: true,
+      productId,
+      product: savedProduct,
+    });
   } catch (err: unknown) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Save failed' },
@@ -129,3 +226,75 @@ export async function POST(req: NextRequest) {
   }
 }
 
+export async function DELETE(req: NextRequest) {
+  try {
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
+
+    const id = new URL(req.url).searchParams.get('id');
+    if (!id) {
+      return NextResponse.json({ error: 'Product ID is required.' }, { status: 400 });
+    }
+
+    const { data: existing, error: fetchErr } = await supabaseAdmin
+      .from('products')
+      .select(
+        'id, name, slug, cpanel_download_sheet_path, product_images(id, file_path), product_documents(id, file_path)'
+      )
+      .eq('id', id)
+      .single();
+
+    if (fetchErr || !existing) {
+      return NextResponse.json({ error: 'Product not found.' }, { status: 404 });
+    }
+
+    const imageFiles: Array<{ id: string; file_path: string }> = Array.isArray(existing.product_images)
+      ? existing.product_images
+      : [];
+    const docFiles: Array<{ id: string; file_path: string }> = Array.isArray(existing.product_documents)
+      ? existing.product_documents
+      : [];
+
+    const { error: deleteErr } = await supabaseAdmin.from('products').delete().eq('id', id);
+    if (deleteErr) throw deleteErr;
+
+    // Safely delete unreferenced cPanel image/document files
+    for (const img of imageFiles) {
+      const { data: siblings } = await supabaseAdmin
+        .from('product_images')
+        .select('id')
+        .eq('file_path', img.file_path);
+
+      if (!siblings || siblings.length === 0) {
+        await deleteFileFromCpanelStorage(img.file_path);
+      }
+    }
+
+    for (const doc of docFiles) {
+      await deleteFileFromCpanelStorage(doc.file_path);
+    }
+
+    if (existing.cpanel_download_sheet_path) {
+      await deleteFileFromCpanelStorage(existing.cpanel_download_sheet_path);
+    }
+
+    await supabaseAdmin.from('audit_logs').insert({
+      user_id: admin.id === 'local-dev-admin' ? null : admin.id,
+      user_name: admin.fullName,
+      action: 'PRODUCT_DELETED',
+      entity_type: 'PRODUCT',
+      entity_id: id,
+      details: `Deleted product ${existing.name} (${existing.slug})`,
+    });
+
+    revalidateCatalogPaths(existing.slug);
+
+    return NextResponse.json({ success: true, message: 'Product deleted successfully.' });
+  } catch (err: unknown) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Delete failed' },
+      { status: 500 }
+    );
+  }
+}

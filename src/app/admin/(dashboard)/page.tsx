@@ -236,6 +236,13 @@ export default async function AdminDashboardPage() {
                 <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
               </Link>
               <Link
+                href="/admin/sections"
+                className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
+              >
+                <span>Upload Website Section Images</span>
+                <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
+              </Link>
+              <Link
                 href="/admin/assets"
                 className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
               >

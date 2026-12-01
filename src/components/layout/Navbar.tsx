@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar() {
+  const { logoUrl, logoAlt } = useSiteLogo();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -64,8 +66,8 @@ export function Navbar() {
           >
             <div className="relative h-12 w-[68px] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
               <Image
-                src="/assets/uploads/company/haire-logo.png"
-                alt="Haire Trading PLC Logo"
+                src={logoUrl}
+                alt={logoAlt}
                 fill
                 sizes="68px"
                 priority

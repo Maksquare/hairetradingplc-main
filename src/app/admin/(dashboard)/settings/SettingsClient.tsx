@@ -1,18 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { SiteSettingsDto } from '@/lib/services/settings';
 import {
   Save,
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Building2,
-  Phone,
-  Mail,
-  MapPin,
-  Eye,
-  ShieldCheck,
+  ImagePlus,
+  ArrowRight,
 } from 'lucide-react';
 
 interface SettingsClientProps {
@@ -74,6 +71,26 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           Update confirmed corporate phone numbers, facility addresses, service regions, and homepage section visibility.
         </p>
       </div>
+
+      <Link
+        href="/admin/sections"
+        className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] hover:border-[#2563EB] transition-colors"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-[#0B2149] text-[#FBB040] flex items-center justify-center shrink-0">
+            <ImagePlus className="w-4 h-4" />
+          </div>
+          <div className="text-xs">
+            <span className="font-bold text-[#0B2149] block">
+              Upload Homepage Packaging Spotlight &amp; Website Section Images
+            </span>
+            <span className="text-[#475569]">
+              Change the 15 g / 100 g / 500 g spotlight photos, site logo, hero backdrop, overview showcase, and page banners.
+            </span>
+          </div>
+        </div>
+        <ArrowRight className="w-4 h-4 text-[#D94E1B] shrink-0" />
+      </Link>
 
       {feedback && (
         <div

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -9,35 +9,30 @@ import type { EmblaCarouselType } from 'embla-carousel';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import type { ProductDto } from '@/lib/services/products';
+import {
+  buildHeroSliderItems,
+  HeroSliderSlide,
+  SectionMediaMap,
+} from '@/lib/section-media';
 
 interface HeroProductSliderProps {
   products: ProductDto[];
+  customSlides?: HeroSliderSlide[];
+  sectionMedia?: SectionMediaMap;
 }
 
 const AUTOPLAY_DELAY_MS = 4500;
 
-function formatPackBadge(product: ProductDto): string {
-  if (!product.packagingOptions || product.packagingOptions.length === 0) {
-    return 'Haire Trading PLC';
-  }
-  if (product.packagingOptions.length > 1) {
-    const parseGrams = (val: string) => {
-      const m = val.match(/\d+/);
-      return m ? Number(m[0]) : 9999;
-    };
-    return [...product.packagingOptions]
-      .sort((a, b) => parseGrams(a.size) - parseGrams(b.size))
-      .map((o) => o.size)
-      .join(' • ');
-  }
-  const single = product.packagingOptions[0];
-  if (single.size.toLowerCase().includes('confirm')) {
-    return single.formatName;
-  }
-  return single.size;
-}
+export function HeroProductSlider({
+  products,
+  customSlides = [],
+  sectionMedia,
+}: HeroProductSliderProps) {
+  const slides = useMemo(
+    () => buildHeroSliderItems(products, customSlides, sectionMedia),
+    [products, customSlides, sectionMedia]
+  );
 
-export function HeroProductSlider({ products }: HeroProductSliderProps) {
   const [autoplayPlugin] = useState(() =>
     Autoplay({
       delay: AUTOPLAY_DELAY_MS,
@@ -48,7 +43,7 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
-      loop: products.length > 2,
+      loop: slides.length > 2,
       align: 'center',
       duration: 32,
       skipSnaps: false,
@@ -134,7 +129,7 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
       emblaApi.off('autoplay:play', onTimerSet);
       emblaApi.off('autoplay:stop', onTimerStopped);
     };
-  }, [emblaApi, applySlideTween, autoplayPlugin]);
+  }, [emblaApi, applySlideTween, autoplayPlugin, slides.length]);
 
   const resetIfPlaying = useCallback(() => {
     if (autoplayPlugin.isPlaying()) {
@@ -181,13 +176,13 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
     }
   };
 
-  if (!products || products.length === 0) {
+  if (slides.length === 0) {
     return null;
   }
 
-  const safeIndex = selectedIndex < products.length ? selectedIndex : 0;
-  const activeProduct = products[safeIndex];
-  const slideCounter = `${String(safeIndex + 1).padStart(2, '0')} / ${String(products.length).padStart(2, '0')}`;
+  const safeIndex = selectedIndex < slides.length ? selectedIndex : 0;
+  const activeSlide = slides[safeIndex];
+  const slideCounter = `${String(safeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -214,17 +209,17 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
             aria-hidden="true"
           />
 
-          {/* Embla Viewport: direct child[0] MUST be the flex track */}
+          {/* Embla Viewport */}
           <div
             ref={emblaRef}
             className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
           >
             <div className="flex touch-pan-y items-center">
-              {products.map((product, idx) => {
+              {slides.map((slide, idx) => {
                 const isActive = idx === safeIndex;
                 return (
                   <div
-                    key={product.id}
+                    key={slide.key}
                     className="flex-[0_0_72%] sm:flex-[0_0_68%] min-w-0 px-2 flex items-center justify-center"
                   >
                     <div
@@ -235,14 +230,14 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                     >
                       {isActive ? (
                         <Link
-                          href={`/products/${product.slug}`}
+                          href={slide.linkUrl}
                           className="block relative w-full h-full group focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-2xl"
-                          aria-label={`Inspect ${product.name}`}
+                          aria-label={`Inspect ${slide.title}`}
                           draggable={false}
                         >
                           <Image
-                            src={product.primaryImage}
-                            alt={product.images[0]?.altText || `${product.name} packaging`}
+                            src={slide.imageUrl}
+                            alt={slide.alt}
                             fill
                             priority={idx === 0}
                             loading="eager"
@@ -256,11 +251,11 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                           type="button"
                           onClick={() => scrollTo(idx)}
                           className="block relative w-full h-full cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-[#FBB040]"
-                          aria-label={`Select ${product.name}`}
+                          aria-label={`Select ${slide.alt}`}
                         >
                           <Image
-                            src={product.primaryImage}
-                            alt={product.name}
+                            src={slide.imageUrl}
+                            alt={slide.alt}
                             fill
                             loading="eager"
                             sizes="(max-width: 640px) 240px, (max-width: 1024px) 288px, 320px"
@@ -282,7 +277,7 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
           <div className="flex items-end justify-between gap-4">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeProduct.id}
+                key={activeSlide.key}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -291,31 +286,37 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FBB040]">
-                    {activeProduct.categoryName}
+                    {activeSlide.categoryLabel}
                   </span>
                   <span className="text-[#75ABFF]/50">•</span>
                   <span className="inline-block px-2 py-0.5 rounded bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] text-[10px] font-semibold">
-                    {formatPackBadge(activeProduct)}
+                    {activeSlide.badge}
                   </span>
                 </div>
 
                 <div className="flex items-baseline gap-3 flex-wrap">
                   <h2 className="font-serif text-2xl sm:text-[1.65rem] font-bold text-[#F8FAFC] leading-tight">
                     <Link
-                      href={`/products/${activeProduct.slug}`}
+                      href={activeSlide.linkUrl}
                       className="hover:text-[#FBB040] transition-colors"
                     >
-                      {activeProduct.name}
+                      {activeSlide.title}
                     </Link>
                   </h2>
                   <Link
-                    href={`/products/${activeProduct.slug}`}
+                    href={activeSlide.linkUrl}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0"
                   >
                     <span>Specs</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+
+                {activeSlide.subtitle && (
+                  <p className="text-xs text-[#CBD5E1]/90 truncate max-w-md">
+                    {activeSlide.subtitle}
+                  </p>
+                )}
               </motion.div>
             </AnimatePresence>
 
@@ -339,7 +340,7 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                 type="button"
                 onClick={scrollPrev}
                 className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Previous product"
+                aria-label="Previous slide"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -348,29 +349,29 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                 type="button"
                 onClick={scrollNext}
                 className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Next product"
+                aria-label="Next slide"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Interactive Progress Indicators across All Products */}
+          {/* Interactive Progress Indicators across ALL Slider Images */}
           <div
-            className="flex items-center gap-2"
+            className="flex items-center gap-1.5"
             role="tablist"
-            aria-label="Featured products pagination"
+            aria-label="Hero slider images pagination"
           >
-            {products.map((product, idx) => {
+            {slides.map((slide, idx) => {
               const isActive = idx === safeIndex;
               return (
                 <button
-                  key={product.id}
+                  key={slide.key}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Show ${product.name}`}
-                  title={product.name}
+                  aria-label={`Show ${slide.alt}`}
+                  title={slide.subtitle || slide.title}
                   onClick={() => scrollTo(idx)}
                   className="group relative flex-1 min-h-[28px] py-2.5 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-sm"
                 >
@@ -381,8 +382,8 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                         : 'bg-[#1E468A]/70 group-hover:bg-[#3B76F6] group-hover:h-2'
                     }`}
                   >
-                    {isActive && (
-                      isPaused ? (
+                    {isActive &&
+                      (isPaused ? (
                         <span className="block h-full w-full bg-[#FBB040]" />
                       ) : (
                         <motion.span
@@ -392,8 +393,7 @@ export function HeroProductSlider({ products }: HeroProductSliderProps) {
                           transition={{ duration: AUTOPLAY_DELAY_MS / 1000, ease: 'linear' }}
                           className="block h-full w-full origin-left bg-gradient-to-r from-[#3B76F6] via-[#F25C2A] to-[#FBB040]"
                         />
-                      )
-                    )}
+                      ))}
                   </span>
                 </button>
               );

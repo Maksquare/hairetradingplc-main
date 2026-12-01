@@ -2,18 +2,32 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import type { ProductDto } from '@/lib/services/products';
+import type { HeroSliderSlide, SectionMediaMap } from '@/lib/section-media';
 import { HeroProductSlider } from '@/components/home/HeroProductSlider';
 
 interface HeroProps {
   headline: string;
   subheadline: string;
   products: ProductDto[];
+  heroBannerImage?: string;
+  heroBannerAlt?: string;
+  customSlides?: HeroSliderSlide[];
+  sectionMedia?: SectionMediaMap;
 }
 
-export function HeroSection({ headline, subheadline, products }: HeroProps) {
+export function HeroSection({
+  headline,
+  subheadline,
+  products,
+  heroBannerImage,
+  heroBannerAlt,
+  customSlides,
+  sectionMedia,
+}: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -79,6 +93,18 @@ export function HeroSection({ headline, subheadline, products }: HeroProps) {
       ref={containerRef}
       className="relative overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] text-[#F8FAFC] pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-[#1E468A]"
     >
+      {heroBannerImage && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Image
+            src={heroBannerImage}
+            alt={heroBannerAlt || ''}
+            fill
+            sizes="100vw"
+            className="object-cover opacity-[0.18] mix-blend-luminosity"
+          />
+        </div>
+      )}
+
       {/* Subtle Architectural Geometry Echoing the Sun & Wave Brand Mark */}
       <svg
         className="pointer-events-none absolute -right-24 -top-24 w-[620px] h-[620px] opacity-[0.07]"
@@ -161,7 +187,11 @@ export function HeroSection({ headline, subheadline, products }: HeroProps) {
 
           {/* Right Column: Borderless Edge-Peeking Product Carousel */}
           <div ref={visualsRef} className="lg:col-span-6 relative">
-            <HeroProductSlider products={products} />
+            <HeroProductSlider
+              products={products}
+              customSlides={customSlides}
+              sectionMedia={sectionMedia}
+            />
           </div>
         </div>
       </div>

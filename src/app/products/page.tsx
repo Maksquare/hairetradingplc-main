@@ -1,13 +1,17 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProductCard } from '@/components/products/ProductCard';
 import { SingleCategoryShowcase } from '@/components/products/SingleCategoryShowcase';
 import { getPublishedProducts } from '@/lib/services/products';
+import { getSiteSettings } from '@/lib/services/settings';
 import { ArrowUpRight } from 'lucide-react';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Product Catalog | Haire Trading PLC',
@@ -16,7 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductsPage() {
-  const products = await getPublishedProducts();
+  const [products, settings] = await Promise.all([
+    getPublishedProducts(),
+    getSiteSettings(),
+  ]);
+  const catalogBanner = settings.sectionMedia.catalog_banner_image;
 
   // Group products by category preserving display order
   const categoriesMap = new Map<string, { name: string; slug: string; items: typeof products }>();
@@ -52,33 +60,55 @@ export default async function ProductsPage() {
       <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
         <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-14 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
-                Product Catalog
-              </span>
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
-                Haire Trading PLC Ingredients &amp; Packaging Range
-              </h1>
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-                Manufactured and packed in Addis Ababa, Ethiopia for commercial bakeries, food producers, wholesale distributors, and everyday culinary kitchens.
-              </p>
+            <div
+              className={
+                catalogBanner.imageUrl
+                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                  : ''
+              }
+            >
+              <div className={catalogBanner.imageUrl ? 'lg:col-span-7 space-y-4' : 'max-w-3xl space-y-4'}>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+                  Product Catalog
+                </span>
+                <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+                  Haire Trading PLC Ingredients &amp; Packaging Range
+                </h1>
+                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                  Manufactured and packed in Addis Ababa, Ethiopia for commercial bakeries, food producers, wholesale distributors, and everyday culinary kitchens.
+                </p>
 
-              {/* Category Quick-Jump Navigation */}
-              {categories.length > 1 && (
-                <div className="pt-3 flex flex-wrap items-center gap-2.5">
-                  {categories.map((cat, idx) => (
-                    <a
-                      key={cat.slug}
-                      href={`#${cat.slug}`}
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] transition-colors shadow-2xs"
-                    >
-                      <span className="text-[#D94E1B] font-bold">0{idx + 1}</span>
-                      <span>{cat.name}</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#2563EB] font-bold">
-                        {cat.items.length}
-                      </span>
-                    </a>
-                  ))}
+                {/* Category Quick-Jump Navigation */}
+                {categories.length > 1 && (
+                  <div className="pt-3 flex flex-wrap items-center gap-2.5">
+                    {categories.map((cat, idx) => (
+                      <a
+                        key={cat.slug}
+                        href={`#${cat.slug}`}
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] transition-colors shadow-2xs"
+                      >
+                        <span className="text-[#D94E1B] font-bold">0{idx + 1}</span>
+                        <span>{cat.name}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#EEF4FF] text-[#2563EB] font-bold">
+                          {cat.items.length}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {catalogBanner.imageUrl && (
+                <div className="lg:col-span-5">
+                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-white border border-[#E2E8F0] shadow-md">
+                    <Image
+                      src={catalogBanner.imageUrl}
+                      alt={catalogBanner.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               )}
             </div>

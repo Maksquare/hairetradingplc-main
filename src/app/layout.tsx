@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { getSiteSettings } from "@/lib/services/settings";
+import { SiteBrandProvider } from "@/components/providers/SiteBrandProvider";
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -53,15 +55,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const settings = await getSiteSettings();
+  const logoSlot = settings.sectionMedia.company_logo;
+
   return (
     <html lang="en" className={`${sansFont.variable} ${serifFont.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col font-sans bg-[#F8FAFC] text-[#0F172A] selection:bg-[#FDE68A] selection:text-[#0B2149]">
-        {children}
+        <SiteBrandProvider logoUrl={logoSlot.imageUrl} logoAlt={logoSlot.alt}>
+          {children}
+        </SiteBrandProvider>
       </body>
     </html>
   );

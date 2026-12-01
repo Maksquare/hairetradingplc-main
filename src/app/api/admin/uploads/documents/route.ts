@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuthenticatedAdmin } from '@/lib/supabase/auth-guard';
+import { revalidatePath } from 'next/cache';
+import { requireAdminApiAccess } from '@/lib/supabase/auth-guard';
 import { supabaseAdmin } from '@/lib/supabase/admin';
-import { saveFileToCpanelStorage } from '@/lib/cpanel-storage';
+import { deleteFileFromCpanelStorage, saveFileToCpanelStorage } from '@/lib/cpanel-storage';
 
 export async function POST(req: NextRequest) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ error: 'Unauthorized: Administrator access required.' }, { status: 401 });
-    }
+    const auth = await requireAdminApiAccess({ requireDatabase: true });
+    if (!auth.ok) return auth.response;
+    const { admin } = auth;
 
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
-    const productId = formData.get('productId') as string | null;
-    const title = (formData.get('title') as string | null) || 'Technical Product Specification Sheet';
+    const productId = (formData.get('productId') as string | null)?.trim() || '';
+    const title = (formData.get('title') as string | null)?.trim() || 'Technical Product Specification Sheet';
 
     if (!file) {
       return NextResponse.json({ error: 'No document file provided.' }, { status: 400 });
@@ -23,10 +23,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Product ID is required.' }, { status: 400 });
     }
 
+    const { data: targetProduct, error: prodErr } = await supabaseAdmin
+      .from('products')
+      .select('id, slug')
+      .eq('id', productId)
+      .single();
+
+    if (prodErr || !targetProduct) {
+      return NextResponse.json({ error: 'Target product not found in Supabase.' }, { status: 404 });
+    }
+
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // Save to cPanel server storage disk
+    // Save to cPanel server storage (local disk or remote iconfurnituree.com PHP bridge)
     const saved = await saveFileToCpanelStorage(buffer, file.name, file.type, 'documents');
 
     // Record in Supabase PostgreSQL
@@ -42,12 +52,13 @@ export async function POST(req: NextRequest) {
       .select()
       .single();
 
-    if (dbError) {
+    if (dbError || !docRecord) {
+      await deleteFileFromCpanelStorage(saved.relativePath);
       console.error('Supabase DB Error for document:', dbError);
       return NextResponse.json({ error: 'Failed to record document metadata in Supabase.' }, { status: 500 });
     }
 
-    // Also update product download sheet path shortcut if needed
+    // Also update product download sheet path shortcut
     await supabaseAdmin
       .from('products')
       .update({
@@ -55,6 +66,18 @@ export async function POST(req: NextRequest) {
         download_sheet_title: title,
       })
       .eq('id', productId);
+
+    await supabaseAdmin.from('audit_logs').insert({
+      user_id: admin.id === 'local-dev-admin' ? null : admin.id,
+      user_name: admin.fullName,
+      action: 'PRODUCT_DOCUMENT_UPLOADED',
+      entity_type: 'PRODUCT_DOCUMENT',
+      entity_id: docRecord.id,
+      details: `Saved document ${saved.relativePath} for Product: ${productId}`,
+    });
+
+    revalidatePath('/products');
+    revalidatePath(`/products/${targetProduct.slug}`);
 
     return NextResponse.json({
       success: true,
@@ -75,4 +98,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-

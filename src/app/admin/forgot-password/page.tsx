@@ -4,9 +4,11 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase/client';
+import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 import { Mail, CheckCircle2, AlertCircle, Loader2, ArrowLeft } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
+  const { logoUrl, logoAlt } = useSiteLogo();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSent, setIsSent] = useState(false);
@@ -43,8 +45,8 @@ export default function ForgotPasswordPage() {
         <div className="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl border border-[#E2E8F0] shadow-sm mx-auto">
           <div className="relative h-12 w-17">
             <Image
-              src="/assets/uploads/company/haire-logo.png"
-              alt="Haire Trading PLC"
+              src={logoUrl}
+              alt={logoAlt}
               fill
               sizes="68px"
               priority

@@ -13,6 +13,14 @@ export interface PackagingOptionDto {
   displayOrder: number;
 }
 
+export interface CategoryDto {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string | null;
+  displayOrder: number;
+}
+
 export interface ProductImageDto {
   id: string;
   filePath: string;
@@ -24,6 +32,7 @@ export interface ProductImageDto {
 
 export interface ProductDto {
   id: string;
+  categoryId?: string;
   name: string;
   slug: string;
   shortDescription: string;
@@ -46,10 +55,38 @@ export interface ProductDto {
   primaryImage: string;
 }
 
+export const DEFAULT_CATEGORIES: CategoryDto[] = [
+  {
+    id: 'c1111111-1111-1111-1111-111111111111',
+    name: 'Leavening & Raising Agents',
+    slug: 'leavening-agents',
+    description: 'Baking powder, baking soda, and instant dry yeast for bakeries and retail markets.',
+    displayOrder: 1,
+  },
+  {
+    id: 'c3333333-3333-3333-3333-333333333333',
+    name: 'Bread Improvers & Conditioners',
+    slug: 'bread-improvers',
+    description: 'All-purpose bread improvers formulated for Ethiopian local bread recipes.',
+    displayOrder: 2,
+  },
+  {
+    id: 'c2222222-2222-2222-2222-222222222222',
+    name: 'Starches & Binders',
+    slug: 'starches-thickeners',
+    description: '100% pure edible corn starch for culinary thickening and commercial preparation.',
+    displayOrder: 3,
+  },
+];
+
+const DEFAULT_CATEGORY_ID_BY_SLUG: Record<string, string> = Object.fromEntries(
+  DEFAULT_CATEGORIES.map((c) => [c.slug, c.id])
+);
+
 // Verified Haire Trading PLC product catalog extracted from actual product packaging
 export const DEFAULT_PRODUCTS: ProductDto[] = [
   {
-    id: 'p1111111-1111-1111-1111-111111111111',
+    id: 'a1111111-1111-1111-1111-111111111111',
     name: 'SUM Mandazy Baking Powder',
     slug: 'baking-powder',
     shortDescription:
@@ -141,7 +178,7 @@ export const DEFAULT_PRODUCTS: ProductDto[] = [
     primaryImage: '/assets/uploads/products/sum-mandazy-baking-powder-500g-box.png',
   },
   {
-    id: 'p2222222-2222-2222-2222-222222222222',
+    id: 'a2222222-2222-2222-2222-222222222222',
     name: 'Sum Bicarbonate Baking Soda',
     slug: 'baking-soda',
     shortDescription:
@@ -193,7 +230,7 @@ export const DEFAULT_PRODUCTS: ProductDto[] = [
     primaryImage: '/assets/uploads/products/sum-bicarbonate-baking-soda-box.png',
   },
   {
-    id: 'p3333333-3333-3333-3333-333333333333',
+    id: 'a3333333-3333-3333-3333-333333333333',
     name: 'Sun-Instant Baker’s Dry Yeast',
     slug: 'yeast',
     shortDescription:
@@ -249,7 +286,7 @@ export const DEFAULT_PRODUCTS: ProductDto[] = [
     primaryImage: '/assets/uploads/products/sun-instant-yeast-10g-sachet.png',
   },
   {
-    id: 'p5555555-5555-5555-5555-555555555555',
+    id: 'a5555555-5555-5555-5555-555555555555',
     name: 'SUNMIX Bread Improver',
     slug: 'bread-improver',
     shortDescription:
@@ -306,7 +343,7 @@ export const DEFAULT_PRODUCTS: ProductDto[] = [
     primaryImage: '/assets/uploads/products/sunmix-bread-improver-500g.png',
   },
   {
-    id: 'p4444444-4444-4444-4444-444444444444',
+    id: 'a4444444-4444-4444-4444-444444444444',
     name: 'SUM Corn Starch',
     slug: 'corn-starch',
     shortDescription:
@@ -364,85 +401,223 @@ export const DEFAULT_PRODUCTS: ProductDto[] = [
   },
 ];
 
+interface RawProductRow {
+  id: string;
+  category_id?: string | null;
+  name: string;
+  slug: string;
+  short_description: string;
+  full_description: string;
+  is_published: boolean;
+  is_featured: boolean;
+  display_order: number;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  features?: unknown;
+  specifications?: unknown;
+  storage_instructions?: string | null;
+  packaging_formats_summary?: string | null;
+  cpanel_download_sheet_path?: string | null;
+  download_sheet_title?: string | null;
+  product_categories?:
+    | { id?: string; name?: string; slug?: string }
+    | Array<{ id?: string; name?: string; slug?: string }>
+    | null;
+  packaging_options?: Array<{
+    id: string;
+    format_name: string;
+    size: string;
+    dimensions?: string | null;
+    net_weight?: string | null;
+    units_per_carton?: string | null;
+    description?: string | null;
+    is_available: boolean;
+    display_order: number;
+  }> | null;
+  product_images?: Array<{
+    id: string;
+    file_path: string;
+    alt_text: string;
+    is_primary: boolean;
+    display_order: number;
+  }> | null;
+}
+
+const PRODUCT_SELECT_FIELDS = `
+  id, category_id, name, slug, short_description, full_description, is_published, is_featured, display_order,
+  seo_title, seo_description, features, specifications, storage_instructions, packaging_formats_summary,
+  cpanel_download_sheet_path, download_sheet_title,
+  product_categories ( id, name, slug ),
+  packaging_options ( id, format_name, size, dimensions, net_weight, units_per_carton, description, is_available, display_order ),
+  product_images ( id, file_path, alt_text, is_primary, display_order )
+`;
+
+function withResolvedFallbackCategories(): ProductDto[] {
+  return DEFAULT_PRODUCTS.map((p) => ({
+    ...p,
+    categoryId: p.categoryId || DEFAULT_CATEGORY_ID_BY_SLUG[p.categorySlug] || DEFAULT_CATEGORIES[0]?.id,
+  }));
+}
+
+export function mapSupabaseProduct(p: RawProductRow): ProductDto {
+  const rawCat = Array.isArray(p.product_categories) ? p.product_categories[0] : p.product_categories;
+  const cat = rawCat as { id?: string; name?: string; slug?: string } | null;
+
+  const images: ProductImageDto[] = (p.product_images || [])
+    .map((img) => ({
+      id: img.id,
+      filePath: img.file_path,
+      publicUrl: resolveAssetUrl(img.file_path),
+      altText: img.alt_text,
+      isPrimary: img.is_primary,
+      displayOrder: img.display_order,
+    }))
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const primaryImg =
+    images.find((i) => i.isPrimary)?.publicUrl ||
+    images[0]?.publicUrl ||
+    resolveAssetUrl(null);
+
+  const packagingOptions: PackagingOptionDto[] = (p.packaging_options || [])
+    .map((pk) => ({
+      id: pk.id,
+      formatName: pk.format_name,
+      size: pk.size,
+      dimensions: pk.dimensions,
+      netWeight: pk.net_weight,
+      unitsPerCarton: pk.units_per_carton,
+      description: pk.description,
+      isAvailable: pk.is_available,
+      displayOrder: pk.display_order,
+    }))
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
+  const categorySlug = cat?.slug || 'food-ingredients';
+
+  return {
+    id: p.id,
+    categoryId: p.category_id || cat?.id || DEFAULT_CATEGORY_ID_BY_SLUG[categorySlug],
+    name: p.name,
+    slug: p.slug,
+    shortDescription: p.short_description,
+    fullDescription: p.full_description,
+    categoryName: cat?.name || 'Food Ingredients',
+    categorySlug,
+    isPublished: p.is_published,
+    isFeatured: p.is_featured,
+    displayOrder: p.display_order,
+    seoTitle: p.seo_title,
+    seoDescription: p.seo_description,
+    features: Array.isArray(p.features) ? p.features.filter((f): f is string => typeof f === 'string') : [],
+    specifications:
+      typeof p.specifications === 'object' && p.specifications !== null
+        ? (p.specifications as Record<string, string>)
+        : {},
+    storageInstructions: p.storage_instructions,
+    packagingFormatsSummary: p.packaging_formats_summary,
+    downloadSheetUrl: p.cpanel_download_sheet_path ? resolveAssetUrl(p.cpanel_download_sheet_path) : null,
+    downloadSheetTitle: p.download_sheet_title,
+    packagingOptions,
+    images,
+    primaryImage: primaryImg,
+  };
+}
+
+async function fetchProductsFromDatabase(publishedOnly: boolean): Promise<ProductDto[]> {
+  if (!isSupabaseConfigured) {
+    return withResolvedFallbackCategories();
+  }
+  try {
+    let query = supabaseAdmin
+      .from('products')
+      .select(PRODUCT_SELECT_FIELDS)
+      .order('display_order', { ascending: true });
+
+    if (publishedOnly) {
+      query = query.eq('is_published', true);
+    }
+
+    const { data: products, error } = await query;
+
+    if (error || !products) {
+      return withResolvedFallbackCategories();
+    }
+
+    if (products.length === 0 && publishedOnly) {
+      return withResolvedFallbackCategories();
+    }
+
+    return (products as unknown as RawProductRow[]).map(mapSupabaseProduct);
+  } catch (err) {
+    console.warn('Supabase fetch failed, falling back to verified baseline products:', err);
+    return withResolvedFallbackCategories();
+  }
+}
+
+/**
+ * Fetch all active product categories from Supabase PostgreSQL, with fallback
+ */
+export async function getAllCategories(): Promise<CategoryDto[]> {
+  if (!isSupabaseConfigured) {
+    return DEFAULT_CATEGORIES;
+  }
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('product_categories')
+      .select('id, name, slug, description, display_order')
+      .order('display_order', { ascending: true });
+
+    if (error || !data || data.length === 0) {
+      return DEFAULT_CATEGORIES;
+    }
+
+    return data.map((c) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      description: c.description,
+      displayOrder: c.display_order,
+    }));
+  } catch {
+    return DEFAULT_CATEGORIES;
+  }
+}
+
 /**
  * Fetch all published products from Supabase PostgreSQL, with automatic fallback
  */
 export async function getPublishedProducts(): Promise<ProductDto[]> {
-  if (!isSupabaseConfigured) {
-    return DEFAULT_PRODUCTS;
-  }
-  try {
-    const { data: products, error } = await supabaseAdmin
-      .from('products')
-      .select(`
-        id, name, slug, short_description, full_description, is_published, is_featured, display_order,
-        seo_title, seo_description, features, specifications, storage_instructions, packaging_formats_summary,
-        cpanel_download_sheet_path, download_sheet_title,
-        product_categories ( name, slug ),
-        packaging_options ( id, format_name, size, dimensions, net_weight, units_per_carton, description, is_available, display_order ),
-        product_images ( id, file_path, alt_text, is_primary, display_order )
-      `)
-      .eq('is_published', true)
-      .order('display_order', { ascending: true });
+  return fetchProductsFromDatabase(true);
+}
 
-    if (error || !products || products.length === 0) {
-      return DEFAULT_PRODUCTS;
-    }
+/**
+ * Fetch full product catalog (including drafts) and categories for the Admin Dashboard
+ */
+export async function getAdminCatalogData(): Promise<{
+  products: ProductDto[];
+  categories: CategoryDto[];
+}> {
+  const [products, categories] = await Promise.all([
+    fetchProductsFromDatabase(false),
+    getAllCategories(),
+  ]);
+  return { products, categories };
+}
 
-    return products.map((p) => {
-      const rawCat = Array.isArray(p.product_categories) ? p.product_categories[0] : p.product_categories;
-      const cat = rawCat as { name?: string; slug?: string } | null;
-      const images: ProductImageDto[] = (p.product_images || []).map((img: { id: string; file_path: string; alt_text: string; is_primary: boolean; display_order: number }) => ({
-        id: img.id,
-        filePath: img.file_path,
-        publicUrl: resolveAssetUrl(img.file_path),
-        altText: img.alt_text,
-        isPrimary: img.is_primary,
-        displayOrder: img.display_order,
-      }));
+/**
+ * Fetch a single normalized product by ID for immediate admin UI state synchronization
+ */
+export async function getProductByIdForAdmin(productId: string): Promise<ProductDto | null> {
+  if (!isSupabaseConfigured) return null;
+  const { data, error } = await supabaseAdmin
+    .from('products')
+    .select(PRODUCT_SELECT_FIELDS)
+    .eq('id', productId)
+    .single();
 
-      const primaryImg = images.find((i) => i.isPrimary)?.publicUrl || images[0]?.publicUrl || resolveAssetUrl(null);
-
-      const packagingOptions: PackagingOptionDto[] = (p.packaging_options || []).map((pk: { id: string; format_name: string; size: string; dimensions?: string | null; net_weight?: string | null; units_per_carton?: string | null; description?: string | null; is_available: boolean; display_order: number }) => ({
-        id: pk.id,
-        formatName: pk.format_name,
-        size: pk.size,
-        dimensions: pk.dimensions,
-        netWeight: pk.net_weight,
-        unitsPerCarton: pk.units_per_carton,
-        description: pk.description,
-        isAvailable: pk.is_available,
-        displayOrder: pk.display_order,
-      }));
-
-      return {
-        id: p.id,
-        name: p.name,
-        slug: p.slug,
-        shortDescription: p.short_description,
-        fullDescription: p.full_description,
-        categoryName: cat?.name || 'Food Ingredients',
-        categorySlug: cat?.slug || 'food-ingredients',
-        isPublished: p.is_published,
-        isFeatured: p.is_featured,
-        displayOrder: p.display_order,
-        seoTitle: p.seo_title,
-        seoDescription: p.seo_description,
-        features: Array.isArray(p.features) ? p.features : [],
-        specifications: typeof p.specifications === 'object' && p.specifications !== null ? (p.specifications as Record<string, string>) : {},
-        storageInstructions: p.storage_instructions,
-        packagingFormatsSummary: p.packaging_formats_summary,
-        downloadSheetUrl: p.cpanel_download_sheet_path ? resolveAssetUrl(p.cpanel_download_sheet_path) : null,
-        downloadSheetTitle: p.download_sheet_title,
-        packagingOptions,
-        images,
-        primaryImage: primaryImg,
-      };
-    });
-  } catch (err) {
-    console.warn('Supabase fetch failed, falling back to verified baseline products:', err);
-    return DEFAULT_PRODUCTS;
-  }
+  if (error || !data) return null;
+  return mapSupabaseProduct(data as unknown as RawProductRow);
 }
 
 /**

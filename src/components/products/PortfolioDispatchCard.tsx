@@ -7,6 +7,8 @@ import type { ProductDto } from '@/lib/services/products';
 interface PortfolioDispatchCardProps {
   products: ProductDto[];
   phoneString: string;
+  logoUrl?: string;
+  logoAlt?: string;
 }
 
 function getCompactPackLabel(product: ProductDto): string {
@@ -30,6 +32,8 @@ function getCompactPackLabel(product: ProductDto): string {
 export function PortfolioDispatchCard({
   products,
   phoneString,
+  logoUrl = '/assets/uploads/company/haire-logo.png',
+  logoAlt = 'Haire Trading PLC',
 }: PortfolioDispatchCardProps) {
   const phones = phoneString
     .split(/[\/,]+/)
@@ -69,8 +73,8 @@ export function PortfolioDispatchCard({
           <div className="bg-white rounded-lg px-2.5 py-1 shadow-xs">
             <div className="relative h-6 w-9">
               <Image
-                src="/assets/uploads/company/haire-logo.png"
-                alt="Haire Trading PLC"
+                src={logoUrl}
+                alt={logoAlt}
                 fill
                 sizes="36px"
                 className="object-contain"

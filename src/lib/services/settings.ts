@@ -1,4 +1,11 @@
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase/admin';
+import {
+  DEFAULT_SECTION_MEDIA,
+  extractHeroSliderSlides,
+  HeroSliderSlide,
+  mergeSectionMedia,
+  SectionMediaMap,
+} from '@/lib/section-media';
 
 export interface SiteSettingsDto {
   companyName: string;
@@ -19,6 +26,8 @@ export interface SiteSettingsDto {
   showWhyWorkWithUs: boolean;
   showQualitySection: boolean;
   showLeadership: boolean;
+  sectionMedia: SectionMediaMap;
+  heroSliderSlides: HeroSliderSlide[];
 }
 
 export const DEFAULT_SETTINGS: SiteSettingsDto = {
@@ -40,6 +49,8 @@ export const DEFAULT_SETTINGS: SiteSettingsDto = {
   showWhyWorkWithUs: false, // Hidden until verified claims are confirmed
   showQualitySection: true,
   showLeadership: false,
+  sectionMedia: DEFAULT_SECTION_MEDIA,
+  heroSliderSlides: [],
 };
 
 export async function getSiteSettings(): Promise<SiteSettingsDto> {
@@ -76,9 +87,10 @@ export async function getSiteSettings(): Promise<SiteSettingsDto> {
       showWhyWorkWithUs: data.show_why_work_with_us ?? false,
       showQualitySection: data.show_quality_section ?? true,
       showLeadership: data.show_leadership ?? false,
+      sectionMedia: mergeSectionMedia(data.section_media),
+      heroSliderSlides: extractHeroSliderSlides(data.section_media),
     };
   } catch {
     return DEFAULT_SETTINGS;
   }
 }
-

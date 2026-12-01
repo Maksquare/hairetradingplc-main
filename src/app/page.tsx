@@ -17,11 +17,20 @@ import {
   Clock,
 } from 'lucide-react';
 
+export const revalidate = 60;
+
 export default async function HomePage() {
   const [products, settings] = await Promise.all([
     getPublishedProducts(),
     getSiteSettings(),
   ]);
+
+  const { sectionMedia } = settings;
+  const spotlightCards = [
+    sectionMedia.packaging_spotlight_1,
+    sectionMedia.packaging_spotlight_2,
+    sectionMedia.packaging_spotlight_3,
+  ];
 
   return (
     <>
@@ -33,6 +42,10 @@ export default async function HomePage() {
           headline={settings.heroHeadline}
           subheadline={settings.heroSubheadline}
           products={products}
+          heroBannerImage={sectionMedia.hero_banner_image.imageUrl}
+          heroBannerAlt={sectionMedia.hero_banner_image.alt}
+          customSlides={settings.heroSliderSlides}
+          sectionMedia={sectionMedia}
         />
 
         {/* 2. Core Products Range (Uniform Card Grid) */}
@@ -74,6 +87,8 @@ export default async function HomePage() {
                 <PortfolioDispatchCard
                   products={products}
                   phoneString={settings.phone}
+                  logoUrl={sectionMedia.company_logo.imageUrl}
+                  logoAlt={sectionMedia.company_logo.alt}
                 />
               )}
             </div>
@@ -103,73 +118,41 @@ export default async function HomePage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              {/* Left Column: 3 Real Confirmed Packaging Photos */}
+              {/* Left Column: 3 Admin-Configurable Spotlight Packaging Photos */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
-                {/* 15 g Sachet */}
-                <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-5 text-center space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between">
-                  <div className="relative h-44 w-44 mx-auto">
-                    <Image
-                      src="/assets/uploads/products/sum-mandazy-baking-powder-15g-sachet.png"
-                      alt="SUM Mandazy Baking Powder 15g Sachet"
-                      fill
-                      className="object-contain"
-                      sizes="176px"
-                    />
+                {spotlightCards.map((card, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-5 text-center space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between"
+                  >
+                    <div className="relative h-44 w-44 mx-auto flex items-center justify-center">
+                      {card.imageUrl ? (
+                        <Image
+                          src={card.imageUrl}
+                          alt={card.alt}
+                          fill
+                          className="object-contain"
+                          sizes="176px"
+                        />
+                      ) : (
+                        <Package className="w-12 h-12 text-[#FBB040]/50" />
+                      )}
+                    </div>
+                    <div className="pt-3 border-t border-[#1E468A]">
+                      {card.badge && (
+                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#071633] text-[#FBB040] mb-1">
+                          {card.badge}
+                        </span>
+                      )}
+                      <h4 className="font-serif text-lg font-bold text-[#F8FAFC]">
+                        {card.title}
+                      </h4>
+                      <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
+                        {card.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="pt-3 border-t border-[#1E468A]">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#071633] text-[#FBB040] mb-1">
-                      Single-Use Sachet
-                    </span>
-                    <h4 className="font-serif text-lg font-bold text-[#F8FAFC]">15 g Pack</h4>
-                    <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
-                      Portioned for 500 g of flour across retail &amp; daily home baking.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 100 g Box */}
-                <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-5 text-center space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between">
-                  <div className="relative h-44 w-44 mx-auto">
-                    <Image
-                      src="/assets/uploads/products/sum-mandazy-baking-powder-100g-box.png"
-                      alt="SUM Mandazy Baking Powder 100g Box"
-                      fill
-                      className="object-contain"
-                      sizes="176px"
-                    />
-                  </div>
-                  <div className="pt-3 border-t border-[#1E468A]">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#071633] text-[#FBB040] mb-1">
-                      Retail Carton Box
-                    </span>
-                    <h4 className="font-serif text-lg font-bold text-[#F8FAFC]">100 g Box</h4>
-                    <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
-                      Compact 100 grammes carton for pastries, cakes, and mandazis.
-                    </p>
-                  </div>
-                </div>
-
-                {/* 500 g Box */}
-                <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-5 text-center space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between">
-                  <div className="relative h-44 w-44 mx-auto">
-                    <Image
-                      src="/assets/uploads/products/sum-mandazy-baking-powder-500g-box.png"
-                      alt="SUM Mandazy Baking Powder 500g Box"
-                      fill
-                      className="object-contain"
-                      sizes="176px"
-                    />
-                  </div>
-                  <div className="pt-3 border-t border-[#1E468A]">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#071633] text-[#FBB040] mb-1">
-                      Bakery Value Size
-                    </span>
-                    <h4 className="font-serif text-lg font-bold text-[#F8FAFC]">500 g Box</h4>
-                    <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
-                      500 grammes box built for commercial kitchens, pastry shops &amp; bulk buyers.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
 
               {/* Right Column: Architectural Narrative */}
@@ -274,8 +257,20 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              {/* Right Side: Verified Product Usage Highlights */}
+              {/* Right Side: Optional Uploaded Overview Visual + Verified Product Usage Highlights */}
               <div className="lg:col-span-6 space-y-4">
+                {sectionMedia.overview_image.imageUrl && (
+                  <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-white border border-[#E2E8F0] shadow-xs">
+                    <Image
+                      src={sectionMedia.overview_image.imageUrl}
+                      alt={sectionMedia.overview_image.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
                 <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#D94E1B]">
                     01 • SUNMIX Bread Improver (500 g)
@@ -325,35 +320,61 @@ export default async function HomePage() {
                 aria-hidden="true"
               />
 
-              <div className="max-w-2xl space-y-6 relative z-10">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#14356B] text-[#FBB040] border border-[#1E468A]">
-                  B2B Commercial Procurement
-                </span>
+              <div
+                className={`relative z-10 ${
+                  sectionMedia.cta_banner_image.imageUrl
+                    ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                    : ''
+                }`}
+              >
+                <div
+                  className={`space-y-6 ${
+                    sectionMedia.cta_banner_image.imageUrl ? 'lg:col-span-7' : 'max-w-2xl'
+                  }`}
+                >
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#14356B] text-[#FBB040] border border-[#1E468A]">
+                    B2B Commercial Procurement
+                  </span>
 
-                <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
-                  Partner with Haire Trading PLC for Wholesale Supply
-                </h2>
+                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
+                    Partner with Haire Trading PLC for Wholesale Supply
+                  </h2>
 
-                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                  Request wholesale pricing and dispatch availability for SUM Mandazy Baking Powder (15 g / 100 g / 500 g), Sum Bicarbonate Baking Soda, Sun-Instant Yeast (10 g), SUNMIX Bread Improver (500 g), or SUM Corn Starch (400 g).
-                </p>
+                  <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+                    Request wholesale pricing and dispatch availability for SUM Mandazy Baking Powder (15 g / 100 g / 500 g), Sum Bicarbonate Baking Soda, Sun-Instant Yeast (10 g), SUNMIX Bread Improver (500 g), or SUM Corn Starch (400 g).
+                  </p>
 
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] transition-all shadow-md"
-                  >
-                    <span>Submit Business Inquiry</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] transition-all shadow-md"
+                    >
+                      <span>Submit Business Inquiry</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
 
-                  <Link
-                    href="/products"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] transition-all"
-                  >
-                    <span>Review Product Specs</span>
-                  </Link>
+                    <Link
+                      href="/products"
+                      className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] transition-all"
+                    >
+                      <span>Review Product Specs</span>
+                    </Link>
+                  </div>
                 </div>
+
+                {sectionMedia.cta_banner_image.imageUrl && (
+                  <div className="lg:col-span-5">
+                    <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#14356B] border border-[#1E468A] shadow-xl">
+                      <Image
+                        src={sectionMedia.cta_banner_image.imageUrl}
+                        alt={sectionMedia.cta_banner_image.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

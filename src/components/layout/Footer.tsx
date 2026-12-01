@@ -4,10 +4,12 @@ import React, { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, ShieldCheck, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 
 const emptySubscribe = () => () => {};
 
 export function Footer() {
+  const { logoUrl, logoAlt } = useSiteLogo();
   const currentYear = useSyncExternalStore(
     emptySubscribe,
     () => new Date().getFullYear(),
@@ -24,8 +26,8 @@ export function Footer() {
               <div className="bg-white rounded-xl px-3 py-1.5 shadow-sm border border-[#E2E8F0] shrink-0">
                 <div className="relative h-10 w-[58px]">
                   <Image
-                    src="/assets/uploads/company/haire-logo.png"
-                    alt="Haire Trading PLC Logo"
+                    src={logoUrl}
+                    alt={logoAlt}
                     fill
                     sizes="58px"
                     className="object-contain"

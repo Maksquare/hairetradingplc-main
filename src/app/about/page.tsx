@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -18,8 +19,11 @@ export const metadata: Metadata = {
     'Learn about Haire Trading PLC (Addis Ababa, Ethiopia), manufacturer and packer of SUM Mandazy Baking Powder, Sum Bicarbonate Baking Soda, Sun-Instant Baker’s Dry Yeast, SUNMIX Bread Improver, and SUM Corn Starch.',
 };
 
+export const revalidate = 60;
+
 export default async function AboutPage() {
   const settings = await getSiteSettings();
+  const aboutHeroImage = settings.sectionMedia.about_hero_image;
 
   return (
     <>
@@ -29,16 +33,38 @@ export default async function AboutPage() {
         {/* Page Hero */}
         <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-16 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
-                Corporate Profile
-              </span>
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
-                Supplying Consistent Food Ingredients to Ethiopia’s Baking Sector
-              </h1>
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-                Haire Trading PLC operates as a specialized supplier and manufacturer of food ingredients, focusing on leavening formulations and pure functional starches that commercial food businesses rely on every single day.
-              </p>
+            <div
+              className={
+                aboutHeroImage.imageUrl
+                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                  : ''
+              }
+            >
+              <div className={aboutHeroImage.imageUrl ? 'lg:col-span-7 space-y-4' : 'max-w-3xl space-y-4'}>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+                  Corporate Profile
+                </span>
+                <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+                  Supplying Consistent Food Ingredients to Ethiopia’s Baking Sector
+                </h1>
+                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                  Haire Trading PLC operates as a specialized supplier and manufacturer of food ingredients, focusing on leavening formulations and pure functional starches that commercial food businesses rely on every single day.
+                </p>
+              </div>
+
+              {aboutHeroImage.imageUrl && (
+                <div className="lg:col-span-5">
+                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-white border border-[#E2E8F0] shadow-md">
+                    <Image
+                      src={aboutHeroImage.imageUrl}
+                      alt={aboutHeroImage.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>

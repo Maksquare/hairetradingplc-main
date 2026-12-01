@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 import {
   LayoutDashboard,
   Package,
@@ -12,6 +13,7 @@ import {
   Settings,
   HardDrive,
   FileClock,
+  ImagePlus,
   LogOut,
   ExternalLink,
   Menu,
@@ -27,6 +29,7 @@ interface AdminSidebarProps {
 }
 
 export function AdminSidebar({ admin }: AdminSidebarProps) {
+  const { logoUrl, logoAlt } = useSiteLogo();
   const pathname = usePathname();
   const router = useRouter();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -34,6 +37,7 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
   const navLinks = [
     { label: 'Overview', href: '/admin', icon: LayoutDashboard },
     { label: 'Products & Packaging', href: '/admin/products', icon: Package },
+    { label: 'Section Images', href: '/admin/sections', icon: ImagePlus },
     { label: 'Customer Inquiries', href: '/admin/inquiries', icon: Inbox },
     { label: 'cPanel Uploads & Files', href: '/admin/assets', icon: HardDrive },
     { label: 'Website Settings', href: '/admin/settings', icon: Settings },
@@ -85,8 +89,8 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
               <div className="bg-white rounded-lg px-2 py-1 shadow-xs shrink-0">
                 <div className="relative h-7 w-10">
                   <Image
-                    src="/assets/uploads/company/haire-logo.png"
-                    alt="Haire Trading PLC"
+                    src={logoUrl}
+                    alt={logoAlt}
                     fill
                     sizes="40px"
                     className="object-contain"
