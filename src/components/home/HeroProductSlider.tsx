@@ -28,6 +28,7 @@ interface HeroProductSliderProps {
 }
 
 const AUTOPLAY_DELAY_MS = 4500;
+const CAPTION_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function HeroProductSlider({
   products,
@@ -51,7 +52,7 @@ export function HeroProductSlider({
     {
       loop: slides.length > 2,
       align: 'center',
-      duration: 32,
+      duration: 36,
       skipSnaps: false,
     },
     [autoplayPlugin]
@@ -68,29 +69,22 @@ export function HeroProductSlider({
     const stepFactor = Math.max(snapList.length * 0.85, 2.2);
 
     snapList.forEach((scrollSnap, snapIndex) => {
-      let diffToTarget = scrollSnap - scrollProgress;
       const slidesInSnap = engine.slideRegistry[snapIndex];
-
       slidesInSnap.forEach((slideIndex) => {
+        let diffToTarget = scrollSnap - scrollProgress;
         if (engine.options.loop) {
-          engine.slideLooper.loopPoints.forEach((loopItem) => {
-            const target = loopItem.target();
-            if (slideIndex === loopItem.index && target !== 0) {
-              const sign = Math.sign(target);
-              if (sign === -1) diffToTarget = scrollSnap - (1 + scrollProgress);
-              if (sign === 1) diffToTarget = scrollSnap + (1 - scrollProgress);
-            }
-          });
+          if (diffToTarget > 0.5) diffToTarget -= 1;
+          if (diffToTarget < -0.5) diffToTarget += 1;
         }
 
         const absDiff = Math.min(Math.abs(diffToTarget) * stepFactor, 1);
         const scale = Math.max(0.76, 1 - absDiff * 0.24);
-        const opacity = Math.max(0.32, 1 - absDiff * 0.68);
+        const opacity = Math.max(0.34, 1 - absDiff * 0.66);
         const translateY = absDiff * 12;
 
         const node = slideContentRefs.current[slideIndex];
         if (node) {
-          node.style.transform = `scale(${scale.toFixed(3)}) translateY(${translateY.toFixed(1)}px)`;
+          node.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
           node.style.opacity = opacity.toFixed(3);
         }
       });
@@ -233,42 +227,35 @@ export function HeroProductSlider({
                       }}
                       className="relative w-48 h-48 sm:w-72 sm:h-72 lg:w-80 lg:h-80 will-change-transform"
                     >
-                      {isActive ? (
-                        <Link
-                          href={slide.linkUrl}
-                          className="block relative w-full h-full group focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-2xl"
-                          aria-label={`Inspect ${slide.title}`}
+                      {/* Single persistent interactive Link prevents Image unmount/flicker across active transitions */}
+                      <Link
+                        href={slide.linkUrl}
+                        onClick={(e) => {
+                          if (!isActive) {
+                            e.preventDefault();
+                            scrollTo(idx);
+                          }
+                        }}
+                        className="block relative w-full h-full group focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-2xl"
+                        aria-label={isActive ? `Inspect ${slide.title}` : `Focus ${slide.title}`}
+                        draggable={false}
+                      >
+                        <Image
+                          src={slide.imageUrl}
+                          alt={slide.alt}
+                          fill
+                          priority={idx === 0}
+                          loading="eager"
+                          decoding="async"
+                          sizes="(max-width: 640px) 240px, (max-width: 1024px) 288px, 320px"
+                          className={`object-contain transition-[filter] duration-300 ${
+                            isActive
+                              ? 'drop-shadow-[0_22px_28px_rgba(3,10,28,0.6)]'
+                              : 'drop-shadow-[0_14px_20px_rgba(3,10,28,0.45)]'
+                          }`}
                           draggable={false}
-                        >
-                          <Image
-                            src={slide.imageUrl}
-                            alt={slide.alt}
-                            fill
-                            priority={idx === 0}
-                            loading="eager"
-                            sizes="(max-width: 640px) 240px, (max-width: 1024px) 288px, 320px"
-                            className="object-contain drop-shadow-[0_22px_28px_rgba(3,10,28,0.6)] transition-transform duration-500 group-hover:scale-[1.03]"
-                            draggable={false}
-                          />
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => scrollTo(idx)}
-                          className="block relative w-full h-full cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-[#FBB040]"
-                          aria-label={`Select ${slide.alt}`}
-                        >
-                          <Image
-                            src={slide.imageUrl}
-                            alt={slide.alt}
-                            fill
-                            loading="eager"
-                            sizes="(max-width: 640px) 240px, (max-width: 1024px) 288px, 320px"
-                            className="object-contain drop-shadow-[0_14px_20px_rgba(3,10,28,0.45)]"
-                            draggable={false}
-                          />
-                        </button>
-                      )}
+                        />
+                      </Link>
                     </div>
                   </div>
                 );
@@ -280,50 +267,50 @@ export function HeroProductSlider({
         {/* Integrated Caption & Interactive Track */}
         <div className="mt-1 sm:mt-2 pt-4 sm:pt-5 border-t border-[#1E468A]/80 space-y-3 sm:space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.key}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.24, ease: 'easeOut' }}
-                className="min-w-0 space-y-1.5"
-              >
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FBB040]">
-                    {activeSlide.categoryLabel}
-                  </span>
-                  <span className="text-[#75ABFF]/50">•</span>
-                  <span className="inline-block px-2 py-0.5 rounded bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] text-[10px] font-semibold">
-                    {activeSlide.badge}
-                  </span>
-                </div>
+            <div className="relative min-w-0 flex-1 min-h-[5.25rem] sm:min-h-[5.5rem] flex items-center overflow-hidden">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={activeSlide.key}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: CAPTION_EASE }}
+                  className="w-full min-w-0 space-y-1.5"
+                >
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FBB040]">
+                      {activeSlide.categoryLabel}
+                    </span>
+                    <span className="text-[#75ABFF]/50">•</span>
+                    <span className="inline-block px-2 py-0.5 rounded bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] text-[10px] font-semibold">
+                      {activeSlide.badge}
+                    </span>
+                  </div>
 
-                <div className="flex items-baseline gap-3 flex-wrap">
-                  <h2 className="font-serif text-xl sm:text-[1.65rem] font-bold text-[#F8FAFC] leading-tight">
+                  <div className="flex items-baseline gap-3 flex-wrap">
+                    <h2 className="font-serif text-xl sm:text-[1.6rem] font-bold text-[#F8FAFC] leading-tight line-clamp-2">
+                      <Link
+                        href={activeSlide.linkUrl}
+                        className="hover:text-[#FBB040] transition-colors"
+                      >
+                        {activeSlide.title}
+                      </Link>
+                    </h2>
                     <Link
                       href={activeSlide.linkUrl}
-                      className="hover:text-[#FBB040] transition-colors"
+                      className="group inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0 py-0.5"
                     >
-                      {activeSlide.title}
+                      <span>Specs</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
                     </Link>
-                  </h2>
-                  <Link
-                    href={activeSlide.linkUrl}
-                    className="group inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0 py-1"
-                  >
-                    <span>Specs</span>
-                    <ArrowRightIcon className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                  </div>
 
-                {activeSlide.subtitle && (
-                  <p className="text-xs text-[#CBD5E1]/90 truncate max-w-md">
-                    {activeSlide.subtitle}
+                  <p className="text-xs text-[#CBD5E1]/90 truncate max-w-md min-h-[1rem]">
+                    {activeSlide.subtitle || ''}
                   </p>
-                )}
-              </motion.div>
-            </AnimatePresence>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
             {/* Navigation Controls (44x44 touch targets on mobile) */}
             <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-1.5 shrink-0 pb-0.5">
@@ -335,7 +322,7 @@ export function HeroProductSlider({
                 <button
                   type="button"
                   onClick={toggleAutoplay}
-                  className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer"
                   aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
                   title={isPaused ? 'Play' : 'Pause'}
                 >
@@ -345,7 +332,7 @@ export function HeroProductSlider({
                 <button
                   type="button"
                   onClick={scrollPrev}
-                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer"
                   aria-label="Previous slide"
                 >
                   <CaretLeftIcon className="w-4 h-4" />
@@ -354,7 +341,7 @@ export function HeroProductSlider({
                 <button
                   type="button"
                   onClick={scrollNext}
-                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer"
                   aria-label="Next slide"
                 >
                   <CaretRightIcon className="w-4 h-4" />
@@ -383,7 +370,7 @@ export function HeroProductSlider({
                   className="group relative flex-1 min-h-[44px] sm:min-h-[28px] py-4 sm:py-2.5 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-sm"
                 >
                   <span
-                    className={`block w-full h-1.5 rounded-full overflow-hidden transition-all ${
+                    className={`block w-full h-1.5 rounded-full overflow-hidden transition-all duration-200 ${
                       isActive
                         ? 'bg-[#1E468A]'
                         : 'bg-[#1E468A]/70 group-hover:bg-[#3B76F6] group-hover:h-2'
