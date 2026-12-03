@@ -7,7 +7,13 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import type { EmblaCarouselType } from 'embla-carousel';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import {
+  ArrowRightIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from '@/components/icons/AppIcons';
 import type { ProductDto } from '@/lib/services/products';
 import {
   buildHeroSliderItems,
@@ -305,10 +311,10 @@ export function HeroProductSlider({
                   </h2>
                   <Link
                     href={activeSlide.linkUrl}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0"
+                    className="group inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0"
                   >
                     <span>Specs</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRightIcon className="w-3.5 h-3.5" />
                   </Link>
                 </div>
 
@@ -329,29 +335,29 @@ export function HeroProductSlider({
               <button
                 type="button"
                 onClick={toggleAutoplay}
-                className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                 aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
                 title={isPaused ? 'Play' : 'Pause'}
               >
-                {isPaused ? <Play className="w-3.5 h-3.5 fill-current" /> : <Pause className="w-3.5 h-3.5" />}
+                {isPaused ? <PlayIcon className="w-3.5 h-3.5" /> : <PauseIcon className="w-3.5 h-3.5" />}
               </button>
 
               <button
                 type="button"
                 onClick={scrollPrev}
-                className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] flex items-center justify-center transition-colors cursor-pointer"
+                className="group w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <CaretLeftIcon className="w-4 h-4" />
               </button>
 
               <button
                 type="button"
                 onClick={scrollNext}
-                className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] flex items-center justify-center transition-colors cursor-pointer"
+                className="group w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Next slide"
               >
-                <ChevronRight className="w-4 h-4" />
+                <CaretRightIcon className="w-4 h-4" />
               </button>
             </div>
           </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Loader2, CheckCircle2 } from 'lucide-react';
+import { CheckCircleIcon, SpinnerIcon } from '@/components/icons/AppIcons';
 
 interface UploadProgressBarProps {
   percent: number;
@@ -37,9 +37,9 @@ export function UploadProgressBar({
       <div className="flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           {isDone ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0 animate-check-pop" />
           ) : (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2563EB] shrink-0" />
+            <SpinnerIcon className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
           )}
           <span className="font-bold text-[#0B2149] truncate">{label}</span>
         </div>
@@ -57,10 +57,10 @@ export function UploadProgressBar({
 
       <div className="w-full h-2.5 rounded-full bg-[#DCE6F7] overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all duration-200 ease-out ${
+          className={`relative h-full rounded-full overflow-hidden transition-all duration-200 ease-out ${
             isDone
               ? 'bg-emerald-500'
-              : 'bg-gradient-to-r from-[#0B2149] via-[#2563EB] to-[#FBB040]'
+              : 'bg-gradient-to-r from-[#0B2149] via-[#2563EB] to-[#FBB040] progress-shimmer'
           }`}
           style={{ width: `${clamped}%` }}
         />

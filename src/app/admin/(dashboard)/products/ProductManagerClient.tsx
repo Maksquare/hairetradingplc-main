@@ -4,17 +4,17 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Plus,
-  Edit2,
-  Trash2,
-  Check,
-  X,
-  ExternalLink,
-  Loader2,
-  AlertCircle,
-  Upload,
-  Info,
-} from 'lucide-react';
+  PlusIcon,
+  EditPencilIcon,
+  TrashIcon,
+  CheckIcon,
+  CloseIcon,
+  ExternalLinkIcon,
+  SpinnerIcon,
+  AlertCircleIcon,
+  UploadCloudIcon,
+  InfoIcon,
+} from '@/components/icons/AppIcons';
 import { CategoryDto, ProductDto, ProductImageDto } from '@/lib/services/products';
 import {
   formatBytesCompact,
@@ -573,17 +573,17 @@ export function ProductManagerClient({
           <button
             type="button"
             onClick={handleCreateNew}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#FBB040] text-xs font-bold hover:bg-[#14356B] transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#FBB040] text-xs font-bold hover:bg-[#14356B] active:scale-[0.985] transition-all shadow-2xs cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
+            <PlusIcon className="w-4 h-4" />
             <span>Add Product</span>
           </button>
 
           <Link
             href="/admin/assets"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FBB040] text-[#0B2149] text-xs font-bold hover:bg-[#F59E0B] transition-colors"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FBB040] text-[#0B2149] text-xs font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
           >
-            <Upload className="w-4 h-4" />
+            <UploadCloudIcon className="w-4 h-4" />
             <span>cPanel Asset Hub</span>
           </Link>
         </div>
@@ -591,7 +591,7 @@ export function ProductManagerClient({
 
       {!isDatabaseConfigured && (
         <div className="p-3.5 rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] text-[#0B2149] text-xs flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+          <InfoIcon className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
           <div>
             <span className="font-bold">Local Fallback Catalog Mode:</span> Supabase database credentials in <code className="font-mono">.env</code> are placeholders right now. You can preview the catalog editor and test image queuing; configure valid Supabase environment variables to persist products and save uploaded files to PostgreSQL + cPanel disk.
           </div>
@@ -600,16 +600,16 @@ export function ProductManagerClient({
 
       {tableNotice && (
         <div
-          className={`p-3.5 rounded-xl text-xs flex items-center gap-2 border ${
+          className={`animate-modal-pop p-3.5 rounded-xl text-xs flex items-center gap-2 border ${
             tableNotice.type === 'success'
               ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : 'bg-red-50 border-red-200 text-red-800'
           }`}
         >
           {tableNotice.type === 'success' ? (
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckIcon className="w-4 h-4 text-emerald-600 shrink-0 animate-check-pop" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+            <AlertCircleIcon className="w-4 h-4 text-red-600 shrink-0" />
           )}
           <span>{tableNotice.text}</span>
         </div>
@@ -714,26 +714,26 @@ export function ProductManagerClient({
                         <Link
                           href={`/products/${prod.slug}`}
                           target="_blank"
-                          className="p-1.5 rounded text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF]"
+                          className="group p-1.5 rounded text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF]"
                           title="View on public site"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <ExternalLinkIcon className="w-4 h-4" />
                         </Link>
                         <button
                           type="button"
                           onClick={() => handleEdit(prod)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#0B2149] text-[#F8FAFC] text-xs font-semibold hover:bg-[#14356B] transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#0B2149] text-[#F8FAFC] text-xs font-semibold hover:bg-[#14356B] active:scale-95 transition-all cursor-pointer"
                         >
-                          <Edit2 className="w-3.5 h-3.5 text-[#FBB040]" />
+                          <EditPencilIcon className="w-3.5 h-3.5 text-[#FBB040]" />
                           <span>Edit</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setProductToDelete(prod)}
-                          className="p-1.5 rounded text-red-600 hover:bg-red-50 transition-colors"
+                          className="p-1.5 rounded text-red-600 hover:bg-red-50 active:scale-95 transition-all cursor-pointer"
                           title="Delete product"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <TrashIcon className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
@@ -748,7 +748,7 @@ export function ProductManagerClient({
       {/* Add / Edit Product Modal */}
       {editingProduct && (
         <div className="fixed inset-0 z-50 bg-[#071633]/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl my-6">
+          <div className="animate-modal-pop bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl my-6">
             <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC] rounded-t-2xl">
               <div>
                 <h3 className="font-serif text-xl font-bold text-[#0B2149]">
@@ -766,9 +766,9 @@ export function ProductManagerClient({
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="Close product modal"
-                className="p-2 rounded-lg text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF]"
+                className="p-2 rounded-lg text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF] active:scale-95 transition-all cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <CloseIcon className="w-5 h-5" />
               </button>
             </div>
 
@@ -778,16 +778,16 @@ export function ProductManagerClient({
             >
               {saveMessage && (
                 <div
-                  className={`p-3.5 rounded-lg text-xs flex items-center gap-2 ${
+                  className={`animate-modal-pop p-3.5 rounded-lg text-xs flex items-center gap-2 ${
                     saveMessage.type === 'success'
                       ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
                       : 'bg-red-50 border border-red-200 text-red-800'
                   }`}
                 >
                   {saveMessage.type === 'success' ? (
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckIcon className="w-4 h-4 text-emerald-600 shrink-0 animate-check-pop" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+                    <AlertCircleIcon className="w-4 h-4 text-red-600 shrink-0" />
                   )}
                   <span>{saveMessage.text}</span>
                 </div>
@@ -933,9 +933,9 @@ export function ProductManagerClient({
                   <button
                     type="button"
                     onClick={handleAddPackagingRow}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#0B2149] text-[#FBB040] text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#0B2149] text-[#FBB040] text-xs font-semibold active:scale-95 transition-transform cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <PlusIcon className="w-3.5 h-3.5" />
                     <span>Add Format</span>
                   </button>
                 </div>
@@ -1013,10 +1013,10 @@ export function ProductManagerClient({
                         <button
                           type="button"
                           onClick={() => handleRemovePackagingRow(idx)}
-                          className="p-1 text-red-600 hover:text-red-800"
+                          className="p-1 text-red-600 hover:text-red-800 active:scale-95 cursor-pointer"
                           title="Remove format"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <TrashIcon className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -1087,9 +1087,9 @@ export function ProductManagerClient({
                   <button
                     type="button"
                     onClick={handleAddSpecRow}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-xs font-semibold hover:bg-[#DBEAFE]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-xs font-semibold hover:bg-[#DBEAFE] active:scale-95 cursor-pointer"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <PlusIcon className="w-3.5 h-3.5" />
                     <span>Add Spec</span>
                   </button>
                 </div>
@@ -1114,10 +1114,10 @@ export function ProductManagerClient({
                       <button
                         type="button"
                         onClick={() => handleRemoveSpecRow(idx)}
-                        className="col-span-1 flex justify-center p-1 text-red-600 hover:text-red-800"
+                        className="col-span-1 flex justify-center p-1 text-red-600 hover:text-red-800 active:scale-95 cursor-pointer"
                         title="Remove specification"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <TrashIcon className="w-4 h-4" />
                       </button>
                     </div>
                   ))}
@@ -1178,10 +1178,10 @@ export function ProductManagerClient({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 px-6 py-2 rounded-md bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-6 py-2 rounded-md bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] active:scale-[0.985] disabled:opacity-60 cursor-pointer transition-all"
                 >
                   {isSaving && (
-                    <Loader2 className="w-4 h-4 animate-spin text-[#FBB040]" />
+                    <SpinnerIcon className="w-4 h-4 text-[#FBB040]" />
                   )}
                   <span>
                     {isCreating
@@ -1198,7 +1198,7 @@ export function ProductManagerClient({
       {/* Delete Confirmation Modal */}
       {productToDelete && (
         <div className="fixed inset-0 z-50 bg-[#071633]/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="animate-modal-pop bg-white border border-[#E2E8F0] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <h3 className="font-serif text-lg font-bold text-[#0B2149]">
               Delete Product?
             </h3>
@@ -1218,9 +1218,9 @@ export function ProductManagerClient({
                 type="button"
                 disabled={isDeletingProduct}
                 onClick={handleConfirmDeleteProduct}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-red-600 text-white text-xs font-bold hover:bg-red-700 disabled:opacity-60"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-red-600 text-white text-xs font-bold hover:bg-red-700 active:scale-[0.985] disabled:opacity-60 cursor-pointer transition-all"
               >
-                {isDeletingProduct && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                {isDeletingProduct && <SpinnerIcon className="w-3.5 h-3.5" />}
                 <span>Delete Permanently</span>
               </button>
             </div>

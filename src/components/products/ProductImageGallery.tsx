@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { CaretLeftIcon, CaretRightIcon, SparkleIcon } from '@/components/icons/AppIcons';
 import type { ProductImageDto } from '@/lib/services/products';
 
 interface ProductImageGalleryProps {
@@ -85,8 +85,8 @@ export function ProductImageGallery({
       {/* Main Interactive Product Frame */}
       <div className="bg-white border border-[#E2E8F0] rounded-2xl relative shadow-sm overflow-hidden">
         {badgeText && (
-          <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#0B2149] text-[#FBB040] pointer-events-none">
-            <Sparkles className="w-3.5 h-3.5 text-[#FBB040]" />
+          <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#0B2149] text-[#FBB040] pointer-events-none shadow-xs">
+            <SparkleIcon className="w-3.5 h-3.5 text-[#FBB040]" />
             <span>{badgeText}</span>
           </div>
         )}
@@ -133,18 +133,18 @@ export function ProductImageGallery({
             <button
               type="button"
               onClick={scrollPrev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+              className="group absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
               aria-label="Previous packaging image"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <CaretLeftIcon className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={scrollNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+              className="group absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
               aria-label="Next packaging image"
             >
-              <ChevronRight className="w-4 h-4" />
+              <CaretRightIcon className="w-4 h-4" />
             </button>
           </>
         )}
@@ -177,7 +177,7 @@ export function ProductImageGallery({
                 aria-selected={isActive}
                 aria-label={`View ${shortLabel}`}
                 onClick={() => scrollTo(idx)}
-                className={`rounded-xl p-3 flex flex-col items-center text-center space-y-2 border transition-all cursor-pointer ${
+                className={`rounded-xl p-3 flex flex-col items-center text-center space-y-2 border transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
                   isActive
                     ? 'bg-[#EEF4FF]/60 border-[#2563EB] ring-2 ring-[#2563EB]/20 shadow-xs'
                     : 'bg-white border-[#E2E8F0] hover:border-[#2563EB]/60 hover:bg-[#F8FAFC]'

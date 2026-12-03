@@ -6,7 +6,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase/client';
 import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
-import { ShieldCheck, Lock, Mail, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
+import {
+  ShieldCheckIcon,
+  LockKeyIcon,
+  MailIcon,
+  AlertCircleIcon,
+  SpinnerIcon,
+  ArrowRightIcon,
+} from '@/components/icons/AppIcons';
 
 export default function AdminLoginPage() {
   const { logoUrl, logoAlt } = useSiteLogo();
@@ -74,8 +81,8 @@ export default function AdminLoginPage() {
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white py-8 px-6 sm:px-10 border border-[#E2E8F0] rounded-2xl shadow-xl space-y-6">
           {errorMessage && (
-            <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+            <div className="animate-modal-pop p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2.5">
+              <AlertCircleIcon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
@@ -95,7 +102,7 @@ export default function AdminLoginPage() {
                   placeholder="admin@hairetrading.com"
                   className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
                 />
-                <Mail className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3" />
+                <MailIcon className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3" />
               </div>
             </div>
 
@@ -121,24 +128,24 @@ export default function AdminLoginPage() {
                   placeholder="••••••••••••"
                   className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
                 />
-                <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3" />
+                <LockKeyIcon className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3" />
               </div>
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:bg-[#071633] transition-all shadow-xs disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="group w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all shadow-xs disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#FBB040]" />
+                  <SpinnerIcon className="w-4 h-4 text-[#FBB040]" />
                   <span>Verifying Credentials...</span>
                 </>
               ) : (
                 <>
                   <span>Sign In to Dashboard</span>
-                  <ArrowRight className="w-4 h-4 text-[#FBB040]" />
+                  <ArrowRightIcon className="w-4 h-4 text-[#FBB040]" />
                 </>
               )}
             </button>
@@ -146,7 +153,7 @@ export default function AdminLoginPage() {
 
           <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
+              <ShieldCheckIcon className="w-4 h-4 text-[#2563EB]" />
               <span>Protected by Supabase Auth</span>
             </div>
             <Link href="/" className="hover:text-[#0B2149] font-medium transition-colors">

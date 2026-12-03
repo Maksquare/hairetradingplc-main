@@ -8,13 +8,13 @@ import { Footer } from '@/components/layout/Footer';
 import { ProductImageGallery } from '@/components/products/ProductImageGallery';
 import { getProductBySlug, getPublishedProducts } from '@/lib/services/products';
 import {
-  Package,
-  ShieldCheck,
-  CheckCircle2,
-  FileText,
-  ArrowRight,
-  ChevronRight,
-} from 'lucide-react';
+  PackageIcon,
+  ShieldCheckIcon,
+  CheckCircleIcon,
+  FileTextIcon,
+  ArrowRightIcon,
+  CaretRightIcon,
+} from '@/components/icons/AppIcons';
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -97,11 +97,11 @@ export default async function ProductDetailPage({
               <Link href="/" className="hover:text-[#0B2149] transition-colors">
                 Home
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
+              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1]" />
               <Link href="/products" className="hover:text-[#0B2149] transition-colors">
                 Products
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1]" />
+              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1]" />
               <span className="font-semibold text-[#0B2149]" aria-current="page">
                 {product.name}
               </span>
@@ -124,9 +124,9 @@ export default async function ProductDetailPage({
 
                 {/* Storage Instructions Card */}
                 {product.storageInstructions && (
-                  <div className="bg-[#EEF4FF]/60 border border-[#CBD5E1] rounded-xl p-5 space-y-2">
+                  <div className="group bg-[#EEF4FF]/60 border border-[#CBD5E1] rounded-xl p-5 space-y-2">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B2149]">
-                      <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
+                      <ShieldCheckIcon className="w-4 h-4 text-[#2563EB]" />
                       <span>Storage Instructions</span>
                     </div>
                     <p className="text-xs text-[#475569] leading-relaxed">
@@ -159,8 +159,8 @@ export default async function ProductDetailPage({
                 {/* Confirmed Packaging Formats */}
                 <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-7 space-y-5 shadow-xs">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-                    <div className="flex items-center gap-2">
-                      <Package className="w-4 h-4 text-[#D94E1B]" />
+                    <div className="group flex items-center gap-2">
+                      <PackageIcon className="w-4 h-4 text-[#D94E1B]" />
                       <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
                         Packaging Formats &amp; Sizes
                       </h3>
@@ -218,8 +218,8 @@ export default async function ProductDetailPage({
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {product.features.map((feat, i) => (
-                        <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
-                          <CheckCircle2 className="w-4 h-4 text-[#D94E1B] shrink-0 mt-0.5" />
+                        <div key={i} className="group flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
+                          <CheckCircleIcon className="w-4 h-4 text-[#D94E1B] shrink-0 mt-0.5 icon-emblem" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -248,10 +248,10 @@ export default async function ProductDetailPage({
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                   <Link
                     href={`/contact?product=${product.slug}`}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] transition-colors shadow-xs"
+                    className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shadow-xs"
                   >
                     <span>Request Quotation for {product.name}</span>
-                    <ArrowRight className="w-4 h-4 text-[#FBB040]" />
+                    <ArrowRightIcon className="w-4 h-4 text-[#FBB040]" />
                   </Link>
 
                   {product.downloadSheetUrl && (
@@ -259,9 +259,9 @@ export default async function ProductDetailPage({
                       href={product.downloadSheetUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-[#EEF4FF] transition-colors"
+                      className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-[#EEF4FF] active:scale-[0.985] transition-all"
                     >
-                      <FileText className="w-4 h-4 text-[#D94E1B]" />
+                      <FileTextIcon className="w-4 h-4 text-[#D94E1B]" />
                       <span>{product.downloadSheetTitle || 'Download Specification Sheet'}</span>
                     </a>
                   )}

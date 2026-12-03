@@ -3,17 +3,17 @@
 import React, { useCallback, useState } from 'react';
 import { useDropzone, FileRejection } from 'react-dropzone';
 import {
-  AlertCircle,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ImagePlus,
-  Loader2,
-  RefreshCw,
-  Star,
-  Trash2,
-  Upload,
-} from 'lucide-react';
+  AlertCircleIcon,
+  CheckIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  ImageAddIcon,
+  SpinnerIcon,
+  RefreshIcon,
+  StarIcon,
+  TrashIcon,
+  UploadCloudIcon,
+} from '@/components/icons/AppIcons';
 import { ProductImageDto } from '@/lib/services/products';
 import {
   formatBytesCompact,
@@ -477,7 +477,7 @@ export function ProductImageGalleryEditor({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B2149] flex items-center gap-2">
-            <ImagePlus className="w-4 h-4 text-[#D94E1B]" />
+            <ImageAddIcon className="w-4 h-4 text-[#D94E1B]" />
             <span>
               Product Images &amp; Gallery ({imageCount})
             </span>
@@ -491,15 +491,15 @@ export function ProductImageGalleryEditor({
       </div>
 
       {galleryError && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+        <div className="animate-modal-pop p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+          <AlertCircleIcon className="w-4 h-4 shrink-0 text-red-600" />
           <span>{galleryError}</span>
         </div>
       )}
 
       {galleryNotice && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-          <Check className="w-4 h-4 shrink-0 text-emerald-600" />
+        <div className="animate-modal-pop p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckIcon className="w-4 h-4 shrink-0 text-emerald-600 animate-check-pop" />
           <span>{galleryNotice}</span>
         </div>
       )}
@@ -507,7 +507,7 @@ export function ProductImageGalleryEditor({
       {/* Drag & Drop Upload Zone (react-dropzone) */}
       <div
         {...getRootProps()}
-        className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
+        className={`group rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
           isDragActive
             ? 'border-[#2563EB] bg-[#EEF4FF]'
             : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#0B2149] hover:bg-[#EEF4FF]/50'
@@ -517,9 +517,9 @@ export function ProductImageGalleryEditor({
         <div className="flex flex-col items-center gap-1.5">
           <div className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center text-[#0B2149] shadow-2xs">
             {busyMessage ? (
-              <Loader2 className="w-5 h-5 animate-spin text-[#D94E1B]" />
+              <SpinnerIcon className="w-5 h-5 text-[#D94E1B]" />
             ) : (
-              <Upload className="w-5 h-5 text-[#2563EB]" />
+              <UploadCloudIcon className="w-5 h-5 text-[#2563EB]" />
             )}
           </div>
           <p className="text-xs font-bold text-[#0B2149]">
@@ -567,8 +567,8 @@ export function ProductImageGalleryEditor({
                   className="max-h-full max-w-full object-contain"
                 />
                 {item.isPrimary && (
-                  <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0B2149] text-[#FBB040] text-[10px] font-bold">
-                    <Star className="w-3 h-3 fill-current" />
+                  <span className="animate-check-pop absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0B2149] text-[#FBB040] text-[10px] font-bold">
+                    <StarIcon weight="fill" className="w-3 h-3" />
                     PRIMARY
                   </span>
                 )}
@@ -610,19 +610,19 @@ export function ProductImageGalleryEditor({
                     type="button"
                     onClick={() => handleMoveQueuedImage(idx, -1)}
                     disabled={idx === 0}
-                    className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                    className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                     title="Move left"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <CaretLeftIcon className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMoveQueuedImage(idx, 1)}
                     disabled={idx === queuedImages.length - 1}
-                    className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                    className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                     title="Move right"
                   >
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <CaretRightIcon className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -631,14 +631,14 @@ export function ProductImageGalleryEditor({
                     <button
                       type="button"
                       onClick={() => handleSetQueuedPrimary(item.tempId)}
-                      className="px-2 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-[10px] font-bold hover:bg-[#DBEAFE]"
+                      className="px-2 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-[10px] font-bold hover:bg-[#DBEAFE] active:scale-95 cursor-pointer"
                     >
                       Set Primary
                     </button>
                   )}
 
-                  <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded border border-[#CBD5E1] text-[10px] font-semibold text-[#0B2149] hover:bg-[#F8FAFC]">
-                    <RefreshCw className="w-3 h-3" />
+                  <label className="group cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded border border-[#CBD5E1] text-[10px] font-semibold text-[#0B2149] hover:bg-[#F8FAFC]">
+                    <RefreshIcon className="w-3 h-3" />
                     <span>Replace</span>
                     <input
                       type="file"
@@ -651,10 +651,10 @@ export function ProductImageGalleryEditor({
                   <button
                     type="button"
                     onClick={() => handleRemoveQueuedImage(item.tempId)}
-                    className="p-1 rounded text-red-600 hover:bg-red-50"
+                    className="p-1 rounded text-red-600 hover:bg-red-50 active:scale-95 cursor-pointer"
                     title="Remove image"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <TrashIcon className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -687,8 +687,8 @@ export function ProductImageGalleryEditor({
                     className="max-h-full max-w-full object-contain"
                   />
                   {img.isPrimary && (
-                    <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0B2149] text-[#FBB040] text-[10px] font-bold">
-                      <Star className="w-3 h-3 fill-current" />
+                    <span className="animate-check-pop absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0B2149] text-[#FBB040] text-[10px] font-bold">
+                      <StarIcon weight="fill" className="w-3 h-3" />
                       PRIMARY
                     </span>
                   )}
@@ -705,7 +705,7 @@ export function ProductImageGalleryEditor({
                           phase={busyImagePercent >= 90 ? 'processing' : 'transferring'}
                         />
                       ) : (
-                        <Loader2 className="w-5 h-5 animate-spin text-[#0B2149]" />
+                        <SpinnerIcon className="w-5 h-5 text-[#0B2149]" />
                       )}
                     </div>
                   )}
@@ -726,19 +726,19 @@ export function ProductImageGalleryEditor({
                       type="button"
                       disabled={idx === 0 || isCardBusy}
                       onClick={() => handleMoveExistingImage(idx, -1)}
-                      className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                      className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                       title="Move left"
                     >
-                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <CaretLeftIcon className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
                       disabled={idx === images.length - 1 || isCardBusy}
                       onClick={() => handleMoveExistingImage(idx, 1)}
-                      className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                      className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                       title="Move right"
                     >
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <CaretRightIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -748,14 +748,14 @@ export function ProductImageGalleryEditor({
                         type="button"
                         disabled={isCardBusy}
                         onClick={() => handleSetExistingPrimary(img.id)}
-                        className="px-2 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-[10px] font-bold hover:bg-[#DBEAFE] disabled:opacity-50"
+                        className="px-2 py-1 rounded bg-[#EEF4FF] text-[#0B2149] text-[10px] font-bold hover:bg-[#DBEAFE] active:scale-95 disabled:opacity-50 cursor-pointer"
                       >
                         Set Primary
                       </button>
                     )}
 
-                    <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded border border-[#CBD5E1] text-[10px] font-semibold text-[#0B2149] hover:bg-[#F8FAFC]">
-                      <RefreshCw className="w-3 h-3" />
+                    <label className="group cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded border border-[#CBD5E1] text-[10px] font-semibold text-[#0B2149] hover:bg-[#F8FAFC]">
+                      <RefreshIcon className="w-3 h-3" />
                       <span>Change</span>
                       <input
                         type="file"
@@ -770,10 +770,10 @@ export function ProductImageGalleryEditor({
                       type="button"
                       disabled={isCardBusy}
                       onClick={() => handleDeleteExistingImage(img.id)}
-                      className="p-1 rounded text-red-600 hover:bg-red-50 disabled:opacity-50"
+                      className="p-1 rounded text-red-600 hover:bg-red-50 active:scale-95 disabled:opacity-50 cursor-pointer"
                       title="Delete image"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <TrashIcon className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>

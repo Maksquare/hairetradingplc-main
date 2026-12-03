@@ -3,7 +3,14 @@
 import React, { useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, ShieldCheck, Mail, Phone, MapPin, Clock } from 'lucide-react';
+import {
+  ArrowUpRightIcon,
+  ShieldCheckIcon,
+  MailIcon,
+  PhoneIcon,
+  MapPinIcon,
+  ClockIcon,
+} from '@/components/icons/AppIcons';
 import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 
 const emptySubscribe = () => () => {};
@@ -48,8 +55,8 @@ export function Footer() {
               Ethiopian food-ingredient manufacturer and packer (ሀይሬ ትሬዲንግ ኃ/የተ/የግ/ማ) based in Addis Ababa, supplying bakeries, distributors, and retail shelves nationwide.
             </p>
 
-            <div className="pt-2 flex items-center gap-2 text-xs text-[#FBB040]">
-              <ShieldCheck className="w-4 h-4 shrink-0" />
+            <div className="pt-2 flex items-center gap-2 text-xs text-[#FBB040] group">
+              <ShieldCheckIcon className="w-4 h-4 shrink-0" />
               <span>Alcohol-Free • No Animal Derivatives • Protective Packaging</span>
             </div>
           </div>
@@ -104,10 +111,10 @@ export function Footer() {
               <li className="pt-2">
                 <Link
                   href="/products"
-                  className="text-xs font-semibold text-[#FBB040] hover:underline flex items-center gap-1"
+                  className="group text-xs font-semibold text-[#FBB040] hover:underline flex items-center gap-1"
                 >
                   <span>View Full Product Catalog</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRightIcon className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>
@@ -158,23 +165,23 @@ export function Footer() {
               Headquarters &amp; Contact
             </h3>
             <div className="space-y-3 text-xs text-[#CBD5E1]">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2.5">
+                <MapPinIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
                 <span>Addis Ababa, Ethiopia<br />[Street address pending confirmation]</span>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2.5">
+                <PhoneIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
                 <span>
                   <a href="tel:+251930126969" className="hover:text-white transition-colors block">+251 930 12 69 69</a>
                   <a href="tel:+251930336969" className="hover:text-white transition-colors block">+251 930 33 69 69</a>
                 </span>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2.5">
+                <MailIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
                 <span>inquiries@hairetrading.com<br />[Company to confirm]</span>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2.5">
+                <ClockIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
                 <span>Mon – Fri: 8:30 AM – 5:30 PM (EAT)</span>
               </div>
             </div>

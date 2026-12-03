@@ -1,7 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Phone, PackageCheck, ShieldCheck } from 'lucide-react';
+import {
+  ArrowUpRightIcon,
+  PhoneIcon,
+  PackageCheckIcon,
+  ShieldCheckIcon,
+} from '@/components/icons/AppIcons';
 import type { ProductDto } from '@/lib/services/products';
 
 interface PortfolioDispatchCardProps {
@@ -61,8 +66,8 @@ export function PortfolioDispatchCard({
         <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#FBB040] truncate">
           Direct Supply Desk
         </span>
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#14356B] border border-[#1E468A] text-[#93C5FD] shrink-0">
-          <ShieldCheck className="w-3 h-3 text-[#FBB040]" />
+        <span className="group/badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#14356B] border border-[#1E468A] text-[#93C5FD] shrink-0">
+          <ShieldCheckIcon className="w-3.5 h-3.5 text-[#FBB040]" />
           Addis Ababa • ETH
         </span>
       </div>
@@ -82,7 +87,7 @@ export function PortfolioDispatchCard({
             </div>
           </div>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#CBD5E1]/90 flex items-center gap-1">
-            <PackageCheck className="w-3.5 h-3.5 text-[#FBB040]" />
+            <PackageCheckIcon className="w-3.5 h-3.5 text-[#FBB040]" />
             Confirmed Pack Weights
           </span>
         </div>
@@ -93,7 +98,7 @@ export function PortfolioDispatchCard({
             <Link
               key={item.id}
               href={`/products/${item.slug}`}
-              className="group/tile rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] p-2.5 transition-all"
+              className="group/tile rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] hover:-translate-y-0.5 active:scale-[0.985] p-2.5 transition-all"
             >
               <span className="block text-[11px] font-bold text-[#FBB040] group-hover/tile:text-white transition-colors truncate">
                 {getCompactPackLabel(item)}
@@ -120,7 +125,7 @@ export function PortfolioDispatchCard({
         {/* Direct Phone Line Pills — matched height to ProductCard packaging block */}
         <div className="mt-auto pt-4 border-t border-[#1E468A]/80 space-y-2 min-h-[84px]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
-            <Phone className="w-3.5 h-3.5 text-[#FBB040]" />
+            <PhoneIcon className="w-3.5 h-3.5 text-[#FBB040]" />
             <span>Commercial Sales Lines:</span>
           </div>
 
@@ -143,8 +148,8 @@ export function PortfolioDispatchCard({
           className="group/cta pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-[#FBB040] hover:text-white border-t border-[#1E468A]/80 transition-colors"
         >
           <span>Request Commercial Quotation</span>
-          <span className="w-7 h-7 rounded-full bg-[#FBB040] text-[#0B2149] flex items-center justify-center group-hover/cta:bg-white transition-colors">
-            <ArrowUpRight className="w-4 h-4" />
+          <span className="w-7 h-7 rounded-full bg-[#FBB040] text-[#0B2149] flex items-center justify-center group-hover/cta:bg-white group-hover/cta:scale-105 transition-all duration-200">
+            <ArrowUpRightIcon className="w-4 h-4" />
           </span>
         </Link>
       </div>

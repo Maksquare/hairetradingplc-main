@@ -4,16 +4,16 @@ import React, { useCallback, useState } from 'react';
 import Link from 'next/link';
 import { useDropzone, FileRejection } from 'react-dropzone';
 import {
-  AlertCircle,
-  Check,
-  ExternalLink,
-  ImageOff,
-  ImagePlus,
-  Loader2,
-  RotateCcw,
-  Save,
-  Upload,
-} from 'lucide-react';
+  AlertCircleIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  ImageBrokenIcon,
+  ImageAddIcon,
+  SpinnerIcon,
+  ResetIcon,
+  SaveDiskIcon,
+  UploadCloudIcon,
+} from '@/components/icons/AppIcons';
 import {
   DEFAULT_SECTION_MEDIA,
   HeroSliderSlide,
@@ -264,9 +264,9 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
             title="Reset section image & copy to default"
           >
             {isResetting ? (
-              <Loader2 className="w-3 h-3 animate-spin" />
+              <SpinnerIcon className="w-3 h-3" />
             ) : (
-              <RotateCcw className="w-3 h-3" />
+              <ResetIcon className="w-3 h-3" />
             )}
             <span>Reset</span>
           </button>
@@ -289,7 +289,7 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
           />
         ) : (
           <div className="flex flex-col items-center text-center gap-1.5 px-4">
-            <ImageOff
+            <ImageBrokenIcon
               className={`w-7 h-7 ${
                 isSpotlight ? 'text-[#FBB040]/70' : 'text-[#94A3B8]'
               }`}
@@ -311,16 +311,16 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
         <div className="space-y-3.5">
           {cardMessage && (
             <div
-              className={`p-2.5 rounded-lg text-[11px] flex items-center gap-2 border ${
+              className={`animate-modal-pop p-2.5 rounded-lg text-[11px] flex items-center gap-2 border ${
                 cardMessage.type === 'success'
                   ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                   : 'bg-red-50 border-red-200 text-red-800'
               }`}
             >
               {cardMessage.type === 'success' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <CheckIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0 animate-check-pop" />
               ) : (
-                <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                <AlertCircleIcon className="w-3.5 h-3.5 text-red-600 shrink-0" />
               )}
               <span>{cardMessage.text}</span>
             </div>
@@ -329,7 +329,7 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
           {/* Dropzone Uploader */}
           <div
             {...getRootProps()}
-            className={`rounded-xl border-2 border-dashed p-3.5 text-center transition-colors cursor-pointer ${
+            className={`group rounded-xl border-2 border-dashed p-3.5 text-center transition-colors cursor-pointer ${
               isDragActive
                 ? 'border-[#2563EB] bg-[#EEF4FF]'
                 : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#0B2149] hover:bg-[#EEF4FF]/40'
@@ -337,7 +337,7 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
           >
             <input {...getInputProps()} aria-label={`Upload image for ${def.label}`} />
             <div className="flex items-center justify-center gap-2 text-xs font-bold text-[#0B2149]">
-              <Upload className="w-4 h-4 text-[#2563EB]" />
+              <UploadCloudIcon className="w-4 h-4 text-[#2563EB]" />
               <span>
                 {isDragActive ? 'Drop image here...' : 'Upload / Replace Image'}
               </span>
@@ -422,12 +422,12 @@ function SectionMediaCard({ def, slot, onUpdated }: SectionMediaCardProps) {
             type="button"
             disabled={!isDirtyText || isSavingText || isUploading}
             onClick={handleSaveCopy}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0B2149] text-[#F8FAFC] text-[11px] font-bold hover:bg-[#14356B] disabled:opacity-40 cursor-pointer shrink-0"
+            className="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#0B2149] text-[#F8FAFC] text-[11px] font-bold hover:bg-[#14356B] active:scale-95 disabled:opacity-40 cursor-pointer shrink-0 transition-all"
           >
             {isSavingText ? (
-              <Loader2 className="w-3 h-3 animate-spin text-[#FBB040]" />
+              <SpinnerIcon className="w-3 h-3 text-[#FBB040]" />
             ) : (
-              <Save className="w-3 h-3 text-[#FBB040]" />
+              <SaveDiskIcon className="w-3 h-3 text-[#FBB040]" />
             )}
             <span>Save Text</span>
           </button>
@@ -472,7 +472,7 @@ export function SectionMediaClient({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold text-[#0B2149] flex items-center gap-2.5">
-            <ImagePlus className="w-7 h-7 text-[#D94E1B]" />
+            <ImageAddIcon className="w-7 h-7 text-[#D94E1B]" />
             <span>Website Section Images &amp; Branding</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-1">
@@ -483,10 +483,10 @@ export function SectionMediaClient({
         <Link
           href="/"
           target="_blank"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#FBB040] text-xs font-bold hover:bg-[#14356B] transition-colors shrink-0"
+          className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#FBB040] text-xs font-bold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0"
         >
           <span>Preview Live Website</span>
-          <ExternalLink className="w-3.5 h-3.5" />
+          <ExternalLinkIcon className="w-3.5 h-3.5" />
         </Link>
       </div>
 
@@ -497,8 +497,8 @@ export function SectionMediaClient({
       )}
 
       {globalNotice && (
-        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="animate-modal-pop p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckIcon className="w-4 h-4 text-emerald-600 shrink-0 animate-check-pop" />
           <span>{globalNotice}</span>
         </div>
       )}

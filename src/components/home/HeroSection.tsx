@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRightIcon, CheckCircleIcon } from '@/components/icons/AppIcons';
 import gsap from 'gsap';
 import type { ProductDto } from '@/lib/services/products';
 import type { HeroSliderSlide, SectionMediaMap } from '@/lib/section-media';
@@ -154,15 +154,15 @@ export function HeroSection({
             <div ref={ctaRef} className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:bg-[#D97706] transition-all shadow-md focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] hover:-translate-y-0.5 active:scale-[0.985] active:bg-[#D97706] transition-all shadow-md hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
               >
                 <span>Explore Full Catalog</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRightIcon className="w-4 h-4" />
               </Link>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-[#75ABFF]/40 bg-[#14356B]/50 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] hover:border-[#FBB040]/70 transition-all focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-[#75ABFF]/40 bg-[#14356B]/50 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] hover:border-[#FBB040]/70 hover:-translate-y-0.5 active:scale-[0.985] transition-all focus-visible:outline-2 focus-visible:outline-[#FBB040]"
               >
                 <span>Request Wholesale Quote</span>
               </Link>
@@ -170,16 +170,16 @@ export function HeroSection({
 
             {/* Verified Lineup Trust Anchors */}
             <div className="pt-6 border-t border-[#1E468A]/90 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#CBD5E1]">
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
+                <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                 <span>SUM Baking Powder in 15 g, 100 g &amp; 500 g packs</span>
               </div>
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#75ABFF] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
+                <CheckCircleIcon className="w-4 h-4 text-[#75ABFF] shrink-0 mt-0.5 icon-emblem" />
                 <span>Sun-Instant Yeast (10 g) &amp; SUNMIX Improver (500 g)</span>
               </div>
-              <div className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+              <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
+                <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                 <span>Sum Bicarbonate &amp; SUM Pure Corn Starch (400 g)</span>
               </div>
             </div>

@@ -10,12 +10,12 @@ import { PortfolioDispatchCard } from '@/components/products/PortfolioDispatchCa
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
 import {
-  CheckCircle2,
-  ArrowRight,
-  Package,
-  Truck,
-  Clock,
-} from 'lucide-react';
+  CheckCircleIcon,
+  ArrowRightIcon,
+  PackageIcon,
+  TruckIcon,
+  ClockIcon,
+} from '@/components/icons/AppIcons';
 
 export const revalidate = 60;
 
@@ -62,7 +62,7 @@ export default async function HomePage() {
                 className="hidden md:inline-flex items-center gap-2 text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors group"
               >
                 <span>Browse All Products</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRightIcon className="w-4 h-4" />
               </Link>
             </div>
 
@@ -96,10 +96,10 @@ export default async function HomePage() {
             <div className="mt-12 text-center md:hidden">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold w-full"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold active:scale-[0.985] transition-all w-full"
               >
                 <span>View Complete Product Catalog</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRightIcon className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default async function HomePage() {
                           sizes="176px"
                         />
                       ) : (
-                        <Package className="w-12 h-12 text-[#FBB040]/50" />
+                        <PackageIcon className="w-12 h-12 text-[#FBB040]/50" />
                       )}
                     </div>
                     <div className="pt-3 border-t border-[#1E468A]">
@@ -157,8 +157,8 @@ export default async function HomePage() {
 
               {/* Right Column: Architectural Narrative */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
-                  <Package className="w-4 h-4 text-[#FBB040]" />
+                <div className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
+                  <PackageIcon className="w-4 h-4 text-[#FBB040]" />
                   <span>SUM Mandazy Packaging Range</span>
                 </div>
 
@@ -171,20 +171,20 @@ export default async function HomePage() {
                 </p>
 
                 <div className="space-y-3 pt-1">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5" />
+                  <div className="group flex items-start gap-3">
+                    <CheckCircleIcon className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span className="text-xs sm:text-sm text-[#F8FAFC]">
                       Confirmed pack sizes: 15 g sachet (for 500 g flour), 100 g box, and 500 g box
                     </span>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5" />
+                  <div className="group flex items-start gap-3">
+                    <CheckCircleIcon className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span className="text-xs sm:text-sm text-[#F8FAFC]">
                       Free from alcohol, animal meat, and animal derivatives
                     </span>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5" />
+                  <div className="group flex items-start gap-3">
+                    <CheckCircleIcon className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span className="text-xs sm:text-sm text-[#F8FAFC]">
                       Manufactured in Addis Ababa, Ethiopia by Haire Trading PLC
                     </span>
@@ -194,10 +194,10 @@ export default async function HomePage() {
                 <div className="pt-2">
                   <Link
                     href="/products/baking-powder"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] transition-colors"
+                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
                   >
                     <span>View Baking Powder Details</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRightIcon className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -221,9 +221,9 @@ export default async function HomePage() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                  <div className="p-4 rounded-xl bg-white border border-[#E2E8F0]">
+                  <div className="group p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 transition-all hover:-translate-y-0.5">
                     <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] text-[#0B2149] flex items-center justify-center mb-2">
-                      <Truck className="w-4 h-4 text-[#2563EB]" />
+                      <TruckIcon className="w-4 h-4 text-[#2563EB]" />
                     </div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B2149] mb-1">
                       Supply Reach
@@ -233,9 +233,9 @@ export default async function HomePage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-[#E2E8F0]">
+                  <div className="group p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#F25C2A]/50 transition-all hover:-translate-y-0.5">
                     <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] text-[#0B2149] flex items-center justify-center mb-2">
-                      <Clock className="w-4 h-4 text-[#D94E1B]" />
+                      <ClockIcon className="w-4 h-4 text-[#D94E1B]" />
                     </div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B2149] mb-1">
                       Business Hours
@@ -249,10 +249,10 @@ export default async function HomePage() {
                 <div className="pt-2">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors"
                   >
                     <span>Read More About Haire Trading PLC</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRightIcon className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -347,10 +347,10 @@ export default async function HomePage() {
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] transition-all shadow-md"
+                      className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-md hover:shadow-lg"
                     >
                       <span>Submit Business Inquiry</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRightIcon className="w-4 h-4" />
                     </Link>
 
                     <Link

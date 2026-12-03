@@ -7,18 +7,18 @@ import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 import {
-  LayoutDashboard,
-  Package,
-  Inbox,
-  Settings,
-  HardDrive,
-  FileClock,
-  ImagePlus,
-  LogOut,
-  ExternalLink,
-  Menu,
-  X,
-} from 'lucide-react';
+  DashboardIcon,
+  PackageIcon,
+  InboxTrayIcon,
+  SettingsGearIcon,
+  HardDrivesIcon,
+  AuditClockIcon,
+  ImageAddIcon,
+  SignOutIcon,
+  ExternalLinkIcon,
+  MenuListIcon,
+  CloseIcon,
+} from '@/components/icons/AppIcons';
 
 interface AdminSidebarProps {
   admin: {
@@ -35,13 +35,13 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const navLinks = [
-    { label: 'Overview', href: '/admin', icon: LayoutDashboard },
-    { label: 'Products & Packaging', href: '/admin/products', icon: Package },
-    { label: 'Section Images', href: '/admin/sections', icon: ImagePlus },
-    { label: 'Customer Inquiries', href: '/admin/inquiries', icon: Inbox },
-    { label: 'cPanel Uploads & Files', href: '/admin/assets', icon: HardDrive },
-    { label: 'Website Settings', href: '/admin/settings', icon: Settings },
-    { label: 'System Audit Logs', href: '/admin/audit', icon: FileClock },
+    { label: 'Overview', href: '/admin', icon: DashboardIcon },
+    { label: 'Products & Packaging', href: '/admin/products', icon: PackageIcon },
+    { label: 'Section Images', href: '/admin/sections', icon: ImageAddIcon },
+    { label: 'Customer Inquiries', href: '/admin/inquiries', icon: InboxTrayIcon },
+    { label: 'cPanel Uploads & Files', href: '/admin/assets', icon: HardDrivesIcon },
+    { label: 'Website Settings', href: '/admin/settings', icon: SettingsGearIcon },
+    { label: 'System Audit Logs', href: '/admin/audit', icon: AuditClockIcon },
   ];
 
   const handleSignOut = async () => {
@@ -61,10 +61,10 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
       <button
         type="button"
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="lg:hidden fixed bottom-5 right-5 z-50 p-3 bg-[#0B2149] text-[#FBB040] rounded-full shadow-lg"
+        className="lg:hidden fixed bottom-5 right-5 z-50 p-3 bg-[#0B2149] text-[#FBB040] rounded-full shadow-lg active:scale-95 transition-transform"
         aria-label="Toggle navigation drawer"
       >
-        {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        {isMobileOpen ? <CloseIcon className="w-5 h-5" /> : <MenuListIcon className="w-5 h-5" />}
       </button>
 
       {/* Backdrop for mobile */}
@@ -140,10 +140,10 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
             <Link
               href="/"
               target="_blank"
-              className="flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-medium text-[#75ABFF] bg-[#071633] hover:bg-[#14356B] transition-colors border border-[#1E468A]"
+              className="group flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-medium text-[#75ABFF] bg-[#071633] hover:bg-[#14356B] transition-colors border border-[#1E468A]"
             >
               <span className="flex items-center gap-2">
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLinkIcon className="w-3.5 h-3.5" />
                 <span>View Live Site</span>
               </span>
               <span className="text-[10px] opacity-75">↗</span>
@@ -165,10 +165,10 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
             <button
               type="button"
               onClick={handleSignOut}
-              className="p-1.5 rounded-md text-[#CBD5E1] hover:text-red-400 hover:bg-[#14356B] transition-colors"
+              className="p-1.5 rounded-md text-[#CBD5E1] hover:text-red-400 hover:bg-[#14356B] active:scale-95 transition-all cursor-pointer"
               title="Sign Out of Admin Portal"
             >
-              <LogOut className="w-4 h-4" />
+              <SignOutIcon className="w-4 h-4" />
             </button>
           </div>
         </div>

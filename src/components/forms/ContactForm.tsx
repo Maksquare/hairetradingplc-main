@@ -2,7 +2,12 @@
 
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, AlertCircle, Send, Loader2 } from 'lucide-react';
+import {
+  CheckCircleIcon,
+  AlertCircleIcon,
+  SendPlaneIcon,
+  SpinnerIcon,
+} from '@/components/icons/AppIcons';
 
 interface ProductOption {
   id: string;
@@ -94,9 +99,9 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
 
   if (status === 'success') {
     return (
-      <div className="bg-[#EEF4FF]/60 border border-[#2563EB]/30 rounded-xl p-8 md:p-10 text-center shadow-sm">
-        <div className="w-16 h-16 bg-[#0B2149] text-[#FBB040] rounded-full flex items-center justify-center mx-auto mb-6">
-          <CheckCircle2 className="w-8 h-8" />
+      <div className="animate-modal-pop bg-[#EEF4FF]/60 border border-[#2563EB]/30 rounded-xl p-8 md:p-10 text-center shadow-sm">
+        <div className="animate-check-pop w-16 h-16 bg-[#0B2149] text-[#FBB040] rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+          <CheckCircleIcon className="w-8 h-8" />
         </div>
         <h3 className="font-serif text-2xl md:text-3xl font-bold text-[#0B2149] mb-3">
           Inquiry Successfully Submitted
@@ -138,8 +143,8 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
   return (
     <form onSubmit={handleSubmit} className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 md:p-10 shadow-sm space-y-6">
       {status === 'error' && (
-        <div className="p-4 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+        <div className="animate-modal-pop p-4 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
+          <AlertCircleIcon className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -290,16 +295,16 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:bg-[#071633] transition-all text-sm font-semibold shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="group w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all text-sm font-semibold shadow-xs hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {status === 'submitting' ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-[#FBB040]" />
+              <SpinnerIcon className="w-4 h-4 text-[#FBB040]" />
               <span>Transmitting Inquiry...</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4 text-[#FBB040]" />
+              <SendPlaneIcon className="w-4 h-4 text-[#FBB040]" />
               <span>Submit Commercial Inquiry</span>
             </>
           )}

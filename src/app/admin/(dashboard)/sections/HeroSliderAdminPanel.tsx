@@ -3,17 +3,17 @@
 import React, { useCallback, useState } from 'react';
 import { useDropzone, FileRejection } from 'react-dropzone';
 import {
-  AlertCircle,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ImageOff,
-  Loader2,
-  Save,
-  Sparkles,
-  Trash2,
-  Upload,
-} from 'lucide-react';
+  AlertCircleIcon,
+  CheckIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  ImageBrokenIcon,
+  SpinnerIcon,
+  SaveDiskIcon,
+  SparkleIcon,
+  TrashIcon,
+  UploadCloudIcon,
+} from '@/components/icons/AppIcons';
 import {
   buildHeroSliderItems,
   HeroSliderSlide,
@@ -263,7 +263,7 @@ export function HeroSliderAdminPanel({
       <div className="border-b border-[#E2E8F0] pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 className="font-serif text-xl font-bold text-[#0B2149] flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#FBB040]" />
+            <SparkleIcon className="w-5 h-5 text-[#FBB040]" />
             <span>Homepage Hero Slider (All Images + Custom Slides)</span>
           </h2>
           <p className="text-xs text-[#64748B] mt-0.5">
@@ -276,15 +276,15 @@ export function HeroSliderAdminPanel({
       </div>
 
       {errorMsg && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+        <div className="animate-modal-pop p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+          <AlertCircleIcon className="w-4 h-4 text-red-600 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {statusMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="animate-modal-pop p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckIcon className="w-4 h-4 text-emerald-600 shrink-0 animate-check-pop" />
           <span>{statusMsg}</span>
         </div>
       )}
@@ -293,7 +293,7 @@ export function HeroSliderAdminPanel({
       <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-4 shadow-2xs">
         <div
           {...getRootProps()}
-          className={`rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
+          className={`group rounded-xl border-2 border-dashed p-5 text-center transition-colors cursor-pointer ${
             isDragActive
               ? 'border-[#2563EB] bg-[#EEF4FF]'
               : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#0B2149] hover:bg-[#EEF4FF]/40'
@@ -302,7 +302,7 @@ export function HeroSliderAdminPanel({
           <input {...getInputProps()} aria-label="Upload Hero Slider images" />
           <div className="flex flex-col items-center gap-1.5">
             <div className="w-10 h-10 rounded-full bg-white border border-[#E2E8F0] flex items-center justify-center shadow-2xs">
-              <Upload className="w-5 h-5 text-[#2563EB]" />
+              <UploadCloudIcon className="w-5 h-5 text-[#2563EB]" />
             </div>
             <p className="text-xs font-bold text-[#0B2149]">
               {isDragActive
@@ -349,14 +349,14 @@ export function HeroSliderAdminPanel({
                         className="max-h-full max-w-full object-contain"
                       />
                     ) : (
-                      <ImageOff className="w-6 h-6 text-[#FBB040]/70" />
+                      <ImageBrokenIcon className="w-6 h-6 text-[#FBB040]/70" />
                     )}
                     <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#071633] text-[#FBB040] text-[10px] font-bold">
                       Custom Slide #{idx + 1}
                     </span>
                     {isBusy && (
                       <div className="absolute inset-0 bg-[#0B2149]/70 flex items-center justify-center">
-                        <Loader2 className="w-5 h-5 animate-spin text-[#FBB040]" />
+                        <SpinnerIcon className="w-5 h-5 text-[#FBB040]" />
                       </div>
                     )}
                   </div>
@@ -399,19 +399,19 @@ export function HeroSliderAdminPanel({
                           type="button"
                           disabled={idx === 0 || isBusy}
                           onClick={() => handleMoveSlide(idx, -1)}
-                          className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                          className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                           title="Move left"
                         >
-                          <ChevronLeft className="w-3.5 h-3.5" />
+                          <CaretLeftIcon className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           disabled={idx === slides.length - 1 || isBusy}
                           onClick={() => handleMoveSlide(idx, 1)}
-                          className="p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] disabled:opacity-35"
+                          className="group p-1 rounded border border-[#E2E8F0] text-[#475569] hover:text-[#0B2149] active:scale-95 disabled:opacity-35 cursor-pointer"
                           title="Move right"
                         >
-                          <ChevronRight className="w-3.5 h-3.5" />
+                          <CaretRightIcon className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
@@ -420,19 +420,19 @@ export function HeroSliderAdminPanel({
                           type="button"
                           disabled={!isDirty || isBusy}
                           onClick={() => handleSaveSlideText(slide)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0B2149] text-[#F8FAFC] text-[10px] font-bold disabled:opacity-40"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#0B2149] text-[#F8FAFC] text-[10px] font-bold active:scale-95 disabled:opacity-40 cursor-pointer"
                         >
-                          <Save className="w-3 h-3 text-[#FBB040]" />
+                          <SaveDiskIcon className="w-3 h-3 text-[#FBB040]" />
                           <span>Save</span>
                         </button>
                         <button
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleDeleteSlide(slide)}
-                          className="p-1 rounded text-red-600 hover:bg-red-50"
+                          className="p-1 rounded text-red-600 hover:bg-red-50 active:scale-95 cursor-pointer"
                           title="Delete custom slide"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <TrashIcon className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
@@ -467,7 +467,7 @@ export function HeroSliderAdminPanel({
                       className="max-h-full max-w-full object-contain"
                     />
                   ) : (
-                    <ImageOff className="w-3.5 h-3.5 text-[#FBB040]/70" />
+                    <ImageBrokenIcon className="w-3.5 h-3.5 text-[#FBB040]/70" />
                   )}
                 </div>
                 <div className="min-w-0">

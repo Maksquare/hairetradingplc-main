@@ -9,7 +9,7 @@ import { ProductCard } from '@/components/products/ProductCard';
 import { SingleCategoryShowcase } from '@/components/products/SingleCategoryShowcase';
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightIcon } from '@/components/icons/AppIcons';
 
 export const revalidate = 60;
 
@@ -128,6 +128,7 @@ export default async function ProductsPage() {
                 eyebrow={`Category 0${idx + 1}`}
                 title={cat.name}
                 description={categoryDescriptions[cat.slug] || ''}
+                tone={cat.slug === 'starches' ? 'harvest' : 'brand'}
               />
             </div>
 
@@ -178,10 +179,10 @@ export default async function ProductsPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] transition-colors shrink-0 shadow-xs"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0 shadow-xs"
             >
               <span>Submit Commercial Inquiry</span>
-              <ArrowUpRight className="w-4 h-4 text-[#FBB040]" />
+              <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />
             </Link>
           </div>
         </section>

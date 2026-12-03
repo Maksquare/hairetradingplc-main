@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { MenuListIcon, CloseIcon, ArrowUpRightIcon } from '@/components/icons/AppIcons';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 
 const NAV_ITEMS = [
@@ -49,6 +49,7 @@ export function Navbar() {
   }, [isOpen]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         scrolled
@@ -119,10 +120,10 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:bg-[#071633] transition-all shadow-xs focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+              className="group inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all shadow-xs hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
               <span>Make an Inquiry</span>
-              <ArrowUpRight className="w-4 h-4 text-[#FBB040]" />
+              <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />
             </Link>
           </div>
 
@@ -131,11 +132,35 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpenPath(isOpen ? null : pathname)}
-              className="p-2.5 rounded-md text-[#0B2149] hover:bg-[#EEF4FF] transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+              className="p-2.5 rounded-md text-[#0B2149] hover:bg-[#EEF4FF] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#2563EB]"
               aria-label={isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={isOpen}
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <AnimatePresence mode="wait" initial={false}>
+                {isOpen ? (
+                  <motion.span
+                    key="close"
+                    initial={{ opacity: 0, rotate: -45, scale: 0.85 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 45, scale: 0.85 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex"
+                  >
+                    <CloseIcon className="w-6 h-6" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu"
+                    initial={{ opacity: 0, rotate: 45, scale: 0.85 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: -45, scale: 0.85 }}
+                    transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex"
+                  >
+                    <MenuListIcon className="w-6 h-6" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </button>
           </div>
         </div>
@@ -157,7 +182,7 @@ export function Navbar() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="absolute top-20 left-0 right-0 bg-white border-b border-[#E2E8F0] shadow-xl z-50 md:hidden px-6 py-6"
             >
               <nav className="flex flex-col space-y-2" aria-label="Mobile Navigation">
@@ -186,10 +211,10 @@ export function Navbar() {
                   <Link
                     href="/contact"
                     onClick={() => setOpenPath(null)}
-                    className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-md bg-[#0B2149] text-[#F8FAFC] font-semibold text-center text-sm shadow-xs"
+                    className="group flex items-center justify-center gap-2 w-full py-3 px-4 rounded-md bg-[#0B2149] text-[#F8FAFC] font-semibold text-center text-sm shadow-xs active:scale-[0.985] transition-transform"
                   >
                     <span>Submit Business Inquiry</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#FBB040]" />
+                    <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />
                   </Link>
                 </div>
               </nav>
@@ -198,6 +223,7 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </header>
+    </MotionConfig>
   );
 }
 

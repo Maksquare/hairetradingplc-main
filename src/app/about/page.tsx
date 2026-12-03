@@ -6,12 +6,12 @@ import { Footer } from '@/components/layout/Footer';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getSiteSettings } from '@/lib/services/settings';
 import {
-  ShieldCheck,
-  CheckCircle2,
-  Truck,
-  Layers,
-  Info,
-} from 'lucide-react';
+  ShieldCheckIcon,
+  CheckCircleIcon,
+  TruckIcon,
+  LayersStackIcon,
+  InfoIcon,
+} from '@/components/icons/AppIcons';
 
 export const metadata: Metadata = {
   title: 'About Our Company & Quality Standards | Haire Trading PLC',
@@ -84,20 +84,20 @@ export default async function AboutPage() {
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3 text-sm text-[#0B2149]">
-                  <CheckCircle2 className="w-5 h-5 text-[#D94E1B] shrink-0 mt-0.5" />
+                <div className="group flex items-start gap-3 text-sm text-[#0B2149]">
+                  <CheckCircleIcon className="w-5 h-5 text-[#D94E1B] shrink-0 mt-0.5 icon-emblem" />
                   <span>
                     Five core product lines: SUM Mandazy Baking Powder, Sum Bicarbonate Baking Soda, Sun-Instant Baker&apos;s Dry Yeast, SUNMIX Bread Improver, and SUM 100% Pure Corn Starch.
                   </span>
                 </div>
-                <div className="flex items-start gap-3 text-sm text-[#0B2149]">
-                  <CheckCircle2 className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+                <div className="group flex items-start gap-3 text-sm text-[#0B2149]">
+                  <CheckCircleIcon className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5 icon-emblem" />
                   <span>
                     Multiple confirmed packaging formats including 15 g sachets, 100 g boxes, and 500 g boxes for Baking Powder, 10 g yeast sachets, 500 g bread improver pouches, and 400 g corn starch boxes.
                   </span>
                 </div>
-                <div className="flex items-start gap-3 text-sm text-[#0B2149]">
-                  <CheckCircle2 className="w-5 h-5 text-[#D94E1B] shrink-0 mt-0.5" />
+                <div className="group flex items-start gap-3 text-sm text-[#0B2149]">
+                  <CheckCircleIcon className="w-5 h-5 text-[#D94E1B] shrink-0 mt-0.5 icon-emblem" />
                   <span>
                     Manufactured and packed in Addis Ababa, Ethiopia — free from alcohol, animal meat, and animal derivatives as printed on packaging.
                   </span>
@@ -161,9 +161,9 @@ export default async function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-6 space-y-3">
+              <div className="group bg-[#14356B] border border-[#1E468A] hover:border-[#FBB040]/50 rounded-2xl p-6 space-y-3 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="w-10 h-10 rounded-lg bg-[#071633] text-[#FBB040] flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
+                  <ShieldCheckIcon className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#F8FAFC]">
                   Chemical &amp; Granular Purity
@@ -173,9 +173,9 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-6 space-y-3">
+              <div className="group bg-[#14356B] border border-[#1E468A] hover:border-[#FBB040]/50 rounded-2xl p-6 space-y-3 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="w-10 h-10 rounded-lg bg-[#071633] text-[#FBB040] flex items-center justify-center">
-                  <Layers className="w-5 h-5" />
+                  <LayersStackIcon className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#F8FAFC]">
                   Moisture-Barrier Protection
@@ -185,9 +185,9 @@ export default async function AboutPage() {
                 </p>
               </div>
 
-              <div className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-6 space-y-3">
+              <div className="group bg-[#14356B] border border-[#1E468A] hover:border-[#FBB040]/50 rounded-2xl p-6 space-y-3 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="w-10 h-10 rounded-lg bg-[#071633] text-[#FBB040] flex items-center justify-center">
-                  <Truck className="w-5 h-5" />
+                  <TruckIcon className="w-5 h-5" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#F8FAFC]">
                   Protected Regional Transit
@@ -202,8 +202,8 @@ export default async function AboutPage() {
 
         {/* Transparent Compliance Notice */}
         <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#EEF4FF] border border-[#CBD5E1] rounded-xl p-6 flex items-start gap-4 text-xs text-[#475569]">
-            <Info className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+          <div className="group bg-[#EEF4FF] border border-[#CBD5E1] rounded-xl p-6 flex items-start gap-4 text-xs text-[#475569]">
+            <InfoIcon className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5 icon-emblem" />
             <p className="leading-relaxed">
               <strong>Corporate Disclosure:</strong> Haire Trading PLC adheres strictly to truthful representation. Laboratory reports, specific batch certificates of analysis (CoA), and official documentation are available upon commercial verification. Direct inquiries can be submitted via our contact page.
             </p>

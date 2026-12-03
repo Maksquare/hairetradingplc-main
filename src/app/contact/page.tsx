@@ -6,12 +6,12 @@ import { ContactForm } from '@/components/forms/ContactForm';
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
 import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  CheckCircle2,
-} from 'lucide-react';
+  MailIcon,
+  PhoneIcon,
+  MapPinIcon,
+  ClockIcon,
+  CheckCircleIcon,
+} from '@/components/icons/AppIcons';
 
 export const metadata: Metadata = {
   title: 'Contact Commercial Sales & Submit Inquiries | Haire Trading PLC',
@@ -81,9 +81,9 @@ export default async function ContactPage() {
                 </h3>
 
                 <div className="space-y-4 text-xs sm:text-sm">
-                  <div className="flex items-start gap-3">
+                  <div className="group flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
-                      <Phone className="w-4 h-4 text-[#D94E1B]" />
+                      <PhoneIcon className="w-4 h-4 text-[#D94E1B]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0B2149]">Phone Line</p>
@@ -91,9 +91,9 @@ export default async function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="group flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4 text-[#2563EB]" />
+                      <MailIcon className="w-4 h-4 text-[#2563EB]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0B2149]">Commercial Email</p>
@@ -101,9 +101,9 @@ export default async function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="group flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
-                      <MapPin className="w-4 h-4 text-[#D94E1B]" />
+                      <MapPinIcon className="w-4 h-4 text-[#D94E1B]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0B2149]">Facility Location</p>
@@ -111,9 +111,9 @@ export default async function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3">
+                  <div className="group flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
-                      <Clock className="w-4 h-4 text-[#2563EB]" />
+                      <ClockIcon className="w-4 h-4 text-[#2563EB]" />
                     </div>
                     <div>
                       <p className="font-bold text-[#0B2149]">Operating Hours</p>
@@ -132,16 +132,16 @@ export default async function ContactPage() {
                   Wholesale &amp; Bakery Orders
                 </h3>
                 <ul className="text-xs text-[#CBD5E1] space-y-2.5">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                  <li className="group flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span><strong>SUM Mandazy Baking Powder:</strong> Confirmed in 15 g sachets, 100 g boxes, and 500 g boxes.</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                  <li className="group flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span><strong>Bakery Yeast &amp; Improver:</strong> Sun-Instant Dry Yeast (10 g sachets) &amp; SUNMIX Bread Improver (500 g packs).</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
+                  <li className="group flex items-start gap-2">
+                    <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span><strong>Corn Starch &amp; Baking Soda:</strong> SUM 100% Pure Corn Starch (400 g box) &amp; Sum Bicarbonate Baking Soda.</span>
                   </li>
                 </ul>

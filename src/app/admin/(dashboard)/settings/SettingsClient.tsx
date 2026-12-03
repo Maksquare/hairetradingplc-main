@@ -4,13 +4,13 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { SiteSettingsDto } from '@/lib/services/settings';
 import {
-  Save,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  ImagePlus,
-  ArrowRight,
-} from 'lucide-react';
+  SaveDiskIcon,
+  CheckCircleIcon,
+  AlertCircleIcon,
+  SpinnerIcon,
+  ImageAddIcon,
+  ArrowRightIcon,
+} from '@/components/icons/AppIcons';
 
 interface SettingsClientProps {
   initialSettings: SiteSettingsDto;
@@ -74,11 +74,11 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
 
       <Link
         href="/admin/sections"
-        className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] hover:border-[#2563EB] transition-colors"
+        className="group flex items-center justify-between gap-4 p-4 rounded-xl bg-[#EEF4FF] border border-[#BFDBFE] hover:border-[#2563EB] transition-colors"
       >
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-[#0B2149] text-[#FBB040] flex items-center justify-center shrink-0">
-            <ImagePlus className="w-4 h-4" />
+            <ImageAddIcon className="w-4 h-4" />
           </div>
           <div className="text-xs">
             <span className="font-bold text-[#0B2149] block">
@@ -89,21 +89,21 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
             </span>
           </div>
         </div>
-        <ArrowRight className="w-4 h-4 text-[#D94E1B] shrink-0" />
+        <ArrowRightIcon className="w-4 h-4 text-[#D94E1B] shrink-0" />
       </Link>
 
       {feedback && (
         <div
-          className={`p-4 rounded-xl text-xs flex items-center gap-3 ${
+          className={`animate-modal-pop p-4 rounded-xl text-xs flex items-center gap-3 ${
             feedback.type === 'success'
               ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
               : 'bg-red-50 border border-red-200 text-red-800'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircleIcon className="w-5 h-5 text-emerald-600 shrink-0 animate-check-pop" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+            <AlertCircleIcon className="w-5 h-5 text-red-600 shrink-0" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -323,16 +323,16 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] active:bg-[#071633] transition-all shadow-xs cursor-pointer"
+            className="group inline-flex items-center gap-2 px-8 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all shadow-xs cursor-pointer"
           >
             {isSaving ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-[#FBB040]" />
+                <SpinnerIcon className="w-4 h-4 text-[#FBB040]" />
                 <span>Saving to Supabase...</span>
               </>
             ) : (
               <>
-                <Save className="w-4 h-4 text-[#FBB040]" />
+                <SaveDiskIcon className="w-4 h-4 text-[#FBB040] icon-emblem" />
                 <span>Save Website Settings</span>
               </>
             )}

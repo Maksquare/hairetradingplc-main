@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Loader2 } from 'lucide-react';
+import { SpinnerIcon } from '@/components/icons/AppIcons';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'accent' | 'outline' | 'ghost' | 'danger';
@@ -22,7 +22,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    'inline-flex items-center justify-center font-medium transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed select-none rounded-md focus-visible:outline-2 focus-visible:outline-offset-2';
+    'group inline-flex items-center justify-center font-medium transition-all duration-200 active:scale-[0.985] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100 select-none rounded-md focus-visible:outline-2 focus-visible:outline-offset-2';
 
   const sizeClasses = {
     sm: 'text-xs px-3 py-1.5 gap-1.5 min-h-[36px]',
@@ -32,9 +32,9 @@ export function Button({
 
   const variantClasses = {
     primary:
-      'bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:bg-[#071633] shadow-sm focus-visible:outline-[#2563EB]',
+      'bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:bg-[#071633] shadow-sm hover:shadow-md focus-visible:outline-[#2563EB]',
     accent:
-      'bg-[#FBB040] text-[#0B2149] hover:bg-[#F59E0B] active:bg-[#D97706] font-semibold shadow-sm focus-visible:outline-[#FBB040]',
+      'bg-[#FBB040] text-[#0B2149] hover:bg-[#F59E0B] active:bg-[#D97706] font-semibold shadow-sm hover:shadow-md focus-visible:outline-[#FBB040]',
     outline:
       'border border-[#CBD5E1] bg-transparent text-[#0B2149] hover:bg-[#EEF4FF] hover:border-[#2563EB] focus-visible:outline-[#2563EB]',
     ghost:
@@ -48,8 +48,8 @@ export function Button({
   if (href) {
     return (
       <Link href={href} className={combined}>
-        {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-        {!isLoading && icon && <span>{icon}</span>}
+        {isLoading && <SpinnerIcon className="w-4 h-4" />}
+        {!isLoading && icon && <span className="inline-flex items-center">{icon}</span>}
         <span>{children}</span>
       </Link>
     );
@@ -57,8 +57,8 @@ export function Button({
 
   return (
     <button className={combined} disabled={disabled || isLoading} {...props}>
-      {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
-      {!isLoading && icon && <span>{icon}</span>}
+      {isLoading && <SpinnerIcon className="w-4 h-4" />}
+      {!isLoading && icon && <span className="inline-flex items-center">{icon}</span>}
       <span>{children}</span>
     </button>
   );

@@ -2,20 +2,12 @@
 
 import React, { useState } from 'react';
 import {
-  Inbox,
-  Search,
-  Filter,
-  CheckCircle2,
-  Clock,
-  Send,
-  MessageSquare,
-  Building2,
-  Phone,
-  Mail,
-  X,
-  Plus,
-  Loader2,
-} from 'lucide-react';
+  SearchGlassIcon,
+  SendPlaneIcon,
+  ChatNotesIcon,
+  CloseIcon,
+  SpinnerIcon,
+} from '@/components/icons/AppIcons';
 
 export interface InquiryRecord {
   id: string;
@@ -88,7 +80,7 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
       );
 
       setSelectedInquiry((prev) => (prev ? { ...prev, status: newStatus as InquiryRecord['status'] } : null));
-    } catch (err) {
+    } catch {
       alert('Failed to update inquiry status');
     } finally {
       setIsUpdatingStatus(false);
@@ -134,7 +126,7 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
       );
 
       setNoteContent('');
-    } catch (err) {
+    } catch {
       alert('Failed to add internal note');
     } finally {
       setIsAddingNote(false);
@@ -181,7 +173,7 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
             placeholder="Search name, company, product..."
             className="w-full pl-9 pr-4 py-1.5 rounded-md border border-[#CBD5E1] text-xs bg-[#F8FAFC] text-[#0F172A] focus:bg-white focus:border-[#2563EB]"
           />
-          <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
+          <SearchGlassIcon className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
         </div>
       </div>
 
@@ -267,7 +259,7 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
       {/* Inquiry Detail & Internal Notes Drawer */}
       {selectedInquiry && (
         <div className="fixed inset-0 z-50 bg-[#071633]/40 backdrop-blur-2xs flex justify-end">
-          <div className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col overflow-y-auto">
+          <div className="animate-drawer-in w-full max-w-xl bg-white h-full shadow-2xl flex flex-col overflow-y-auto">
             {/* Drawer Header */}
             <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between bg-[#F8FAFC]">
               <div>
@@ -281,9 +273,9 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
               <button
                 type="button"
                 onClick={() => setSelectedInquiry(null)}
-                className="p-2 rounded-lg text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF]"
+                className="p-2 rounded-lg text-[#64748B] hover:text-[#0B2149] hover:bg-[#EEF4FF] active:scale-95 transition-all cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <CloseIcon className="w-5 h-5" />
               </button>
             </div>
 
@@ -368,7 +360,7 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
               {/* Internal Notes Timeline */}
               <div className="border-t border-[#E2E8F0] pt-6 space-y-4">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#D94E1B]" />
+                  <ChatNotesIcon className="w-4 h-4 text-[#D94E1B]" />
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
                     Administrative Notes &amp; Audit Trail
                   </h4>
@@ -408,12 +400,12 @@ export function InquiriesClient({ initialInquiries }: InquiriesClientProps) {
                   <button
                     type="submit"
                     disabled={isAddingNote}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B]"
+                    className="group inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0B2149] text-[#F8FAFC] text-xs font-bold hover:bg-[#14356B] active:scale-[0.985] transition-all cursor-pointer"
                   >
                     {isAddingNote ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FBB040]" />
+                      <SpinnerIcon className="w-3.5 h-3.5 text-[#FBB040]" />
                     ) : (
-                      <Send className="w-3.5 h-3.5 text-[#FBB040]" />
+                      <SendPlaneIcon className="w-3.5 h-3.5 text-[#FBB040]" />
                     )}
                     <span>Save Internal Note</span>
                   </button>

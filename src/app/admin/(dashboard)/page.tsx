@@ -3,16 +3,12 @@ import Link from 'next/link';
 import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase/admin';
 import { getPublishedProducts } from '@/lib/services/products';
 import {
-  Package,
-  Inbox,
-  HardDrive,
-  Settings,
-  ArrowRight,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
-  Sparkles,
-} from 'lucide-react';
+  PackageIcon,
+  InboxTrayIcon,
+  HardDrivesIcon,
+  ArrowRightIcon,
+  SparkleIcon,
+} from '@/components/icons/AppIcons';
 
 export default async function AdminDashboardPage() {
   // Query real data from Supabase PostgreSQL when configured
@@ -55,16 +51,16 @@ export default async function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/products"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#F8FAFC] text-xs font-semibold hover:bg-[#14356B] transition-colors"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B2149] text-[#F8FAFC] text-xs font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all"
           >
-            <Package className="w-4 h-4 text-[#FBB040]" />
+            <PackageIcon className="w-4 h-4 text-[#FBB040]" />
             <span>Manage Products</span>
           </Link>
           <Link
             href="/admin/inquiries"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FBB040] text-[#0B2149] text-xs font-bold hover:bg-[#F59E0B] transition-colors"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FBB040] text-[#0B2149] text-xs font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
           >
-            <Inbox className="w-4 h-4" />
+            <InboxTrayIcon className="w-4 h-4" />
             <span>Review Inquiries</span>
           </Link>
         </div>
@@ -73,12 +69,12 @@ export default async function AdminDashboardPage() {
       {/* Real Statistics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Card 1: Core Products */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-2xs space-y-3">
+        <div className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-xl p-5 shadow-2xs space-y-3 transition-all hover:-translate-y-0.5">
           <div className="flex items-center justify-between text-[#64748B]">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
               Active Products
             </span>
-            <Package className="w-5 h-5 text-[#D94E1B]" />
+            <PackageIcon className="w-5 h-5 text-[#D94E1B]" />
           </div>
           <div className="text-3xl font-serif font-bold text-[#0B2149]">
             {products.length}
@@ -89,12 +85,12 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Card 2: Customer Inquiries */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-2xs space-y-3">
+        <div className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-xl p-5 shadow-2xs space-y-3 transition-all hover:-translate-y-0.5">
           <div className="flex items-center justify-between text-[#64748B]">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
               Total Inquiries
             </span>
-            <Inbox className="w-5 h-5 text-[#2563EB]" />
+            <InboxTrayIcon className="w-5 h-5 text-[#2563EB]" />
           </div>
           <div className="text-3xl font-serif font-bold text-[#0B2149]">
             {inquiries.length}
@@ -105,12 +101,12 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Card 3: Confirmed Packaging */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-2xs space-y-3">
+        <div className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-xl p-5 shadow-2xs space-y-3 transition-all hover:-translate-y-0.5">
           <div className="flex items-center justify-between text-[#64748B]">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
               Packaging Formats
             </span>
-            <Sparkles className="w-5 h-5 text-[#D94E1B]" />
+            <SparkleIcon className="w-5 h-5 text-[#D94E1B]" />
           </div>
           <div className="text-3xl font-serif font-bold text-[#0B2149]">
             Confirmed
@@ -121,12 +117,12 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Card 4: Storage Mode */}
-        <div className="bg-white border border-[#E2E8F0] rounded-xl p-5 shadow-2xs space-y-3">
+        <div className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-xl p-5 shadow-2xs space-y-3 transition-all hover:-translate-y-0.5">
           <div className="flex items-center justify-between text-[#64748B]">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
               File Storage
             </span>
-            <HardDrive className="w-5 h-5 text-[#2563EB]" />
+            <HardDrivesIcon className="w-5 h-5 text-[#2563EB]" />
           </div>
           <div className="text-3xl font-serif font-bold text-[#0B2149]">
             cPanel Disk
@@ -152,10 +148,10 @@ export default async function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/inquiries"
-              className="text-xs font-semibold text-[#D94E1B] hover:text-[#0B2149] flex items-center gap-1 transition-colors"
+              className="group text-xs font-semibold text-[#D94E1B] hover:text-[#0B2149] flex items-center gap-1 transition-colors"
             >
               <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRightIcon className="w-3.5 h-3.5" />
             </Link>
           </div>
 
@@ -230,31 +226,31 @@ export default async function AdminDashboardPage() {
             <div className="space-y-2">
               <Link
                 href="/admin/products"
-                className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
+                className="group flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
               >
                 <span>Edit Baking Powder Packaging</span>
-                <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
               </Link>
               <Link
                 href="/admin/sections"
-                className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
+                className="group flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
               >
                 <span>Upload Website Section Images</span>
-                <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
               </Link>
               <Link
                 href="/admin/assets"
-                className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
+                className="group flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
               >
                 <span>Upload Product Images to cPanel</span>
-                <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
               </Link>
               <Link
                 href="/admin/settings"
-                className="flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
+                className="group flex items-center justify-between p-3 rounded-lg border border-[#E2E8F0] hover:border-[#2563EB] hover:bg-[#EEF4FF]/60 transition-colors text-xs font-semibold text-[#0B2149]"
               >
                 <span>Update Contact Phone &amp; Email</span>
-                <ArrowRight className="w-4 h-4 text-[#D94E1B]" />
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
               </Link>
             </div>
           </div>

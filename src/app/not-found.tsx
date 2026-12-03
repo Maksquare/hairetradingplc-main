@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Home, Package } from 'lucide-react';
+import { HomeIcon, PackageIcon } from '@/components/icons/AppIcons';
 
 export default function NotFound() {
   return (
@@ -27,17 +27,17 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] transition-colors w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all w-full sm:w-auto"
             >
-              <Home className="w-4 h-4 text-[#FBB040]" />
+              <HomeIcon className="w-4 h-4 text-[#FBB040] icon-emblem" />
               <span>Return Home</span>
             </Link>
 
             <Link
               href="/products"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-white transition-colors w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-white active:scale-[0.985] transition-all w-full sm:w-auto"
             >
-              <Package className="w-4 h-4 text-[#D94E1B]" />
+              <PackageIcon className="w-4 h-4 text-[#D94E1B]" />
               <span>View Products</span>
             </Link>
           </div>

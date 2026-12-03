@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Package, Sparkles } from 'lucide-react';
+import { ArrowUpRightIcon, PackageIcon, SparkleIcon } from '@/components/icons/AppIcons';
 
 interface PackagingOption {
   formatName: string;
@@ -49,7 +49,7 @@ export function ProductCard({
         </span>
         {isBakingPowder && (
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0B2149] text-[#FBB040] shrink-0">
-            <Sparkles className="w-3 h-3 text-[#FBB040]" />
+            <SparkleIcon className="w-3 h-3 text-[#FBB040]" />
             15g • 100g • 500g
           </span>
         )}
@@ -85,7 +85,7 @@ export function ProductCard({
         {/* Packaging Highlights */}
         <div className="mt-auto pt-4 border-t border-[#E2E8F0] space-y-2 min-h-[84px]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2149]">
-            <Package className="w-3.5 h-3.5 text-[#D94E1B]" />
+            <PackageIcon className="w-3.5 h-3.5 text-[#D94E1B]" />
             <span>Packaging Formats:</span>
           </div>
 
@@ -117,8 +117,8 @@ export function ProductCard({
         {/* Action Link Footer */}
         <div className="pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-[#0B2149] border-t border-[#E2E8F0]/70">
           <span>View Specifications &amp; Inquire</span>
-          <div className="w-7 h-7 rounded-full bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center text-[#0B2149] group-hover:bg-[#0B2149] group-hover:text-[#FBB040] transition-colors">
-            <ArrowUpRight className="w-4 h-4" />
+          <div className="w-7 h-7 rounded-full bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center text-[#0B2149] group-hover:bg-[#0B2149] group-hover:border-[#0B2149] group-hover:text-[#FBB040] group-hover:scale-105 transition-all duration-200">
+            <ArrowUpRightIcon className="w-4 h-4" />
           </div>
         </div>
       </div>
