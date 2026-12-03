@@ -55,17 +55,15 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-4">
         {/* Official Brand Logo */}
-        <div className="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl border border-[#E2E8F0] shadow-sm mx-auto">
-          <div className="relative h-14 w-20">
-            <Image
-              src={logoUrl}
-              alt={logoAlt}
-              fill
-              sizes="80px"
-              priority
-              className="object-contain"
-            />
-          </div>
+        <div className="relative h-20 w-28 mx-auto">
+          <Image
+            src={logoUrl}
+            alt={logoAlt}
+            fill
+            sizes="112px"
+            priority
+            className="object-contain"
+          />
         </div>
 
         <div>

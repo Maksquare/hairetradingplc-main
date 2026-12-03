@@ -16,7 +16,7 @@ import { useSiteLogo } from '@/components/providers/SiteBrandProvider';
 const emptySubscribe = () => () => {};
 
 export function Footer() {
-  const { logoUrl, logoAlt } = useSiteLogo();
+  const { whiteLogoUrl, logoAlt } = useSiteLogo();
   const currentYear = useSyncExternalStore(
     emptySubscribe,
     () => new Date().getFullYear(),
@@ -29,17 +29,15 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-16">
           {/* Col 1: Brand & Identity */}
           <div className="sm:col-span-2 lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3.5">
-              <div className="bg-white rounded-xl px-3 py-1.5 shadow-sm border border-[#E2E8F0] shrink-0">
-                <div className="relative h-10 w-[58px]">
-                  <Image
-                    src={logoUrl}
-                    alt={logoAlt}
-                    fill
-                    sizes="58px"
-                    className="object-contain"
-                  />
-                </div>
+            <div className="flex items-center gap-4">
+              <div className="relative h-14 w-[78px] sm:h-16 sm:w-[90px] shrink-0">
+                <Image
+                  src={whiteLogoUrl}
+                  alt={logoAlt}
+                  fill
+                  sizes="(max-width: 640px) 78px, 90px"
+                  className="object-contain drop-shadow-[0_4px_14px_rgba(3,10,28,0.55)]"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
@@ -69,11 +67,11 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-[#CBD5E1]">
               <li>
                 <Link
-                  href="/products/baking-powder"
+                  href="/products/baking-powder-15g"
                   className="hover:text-white transition-colors flex items-center justify-between group"
                 >
                   <span>SUM Mandazy Baking Powder</span>
-                  <span className="text-[10px] text-[#75ABFF] opacity-85 group-hover:opacity-100 shrink-0 ml-2">15g/100g/500g</span>
+                  <span className="text-[10px] text-[#75ABFF] opacity-85 group-hover:opacity-100 shrink-0 ml-2">15g Special • 100g/500g</span>
                 </Link>
               </li>
               <li>

@@ -105,26 +105,51 @@ export function HeroSection({
         </div>
       )}
 
-      {/* Subtle Architectural Geometry Echoing the Sun & Wave Brand Mark */}
-      <svg
-        className="pointer-events-none absolute -right-24 -top-24 w-[620px] h-[620px] opacity-[0.07]"
-        viewBox="0 0 600 600"
-        fill="none"
+      {/* Brand Sun Emblem & Concentric Orbital Architecture */}
+      <div
+        className="pointer-events-none absolute -right-24 -top-16 w-[380px] h-[380px] sm:-right-20 sm:-top-24 sm:w-[560px] sm:h-[560px] lg:-right-16 lg:-top-24 lg:w-[680px] lg:h-[680px] select-none"
         aria-hidden="true"
       >
-        <circle cx="300" cy="300" r="260" stroke="#75ABFF" strokeWidth="1.5" />
-        <circle cx="300" cy="300" r="190" stroke="#FBB040" strokeWidth="1.5" />
-        <path
-          d="M 40 380 Q 170 320 300 380 T 560 380"
-          stroke="#75ABFF"
-          strokeWidth="2"
-        />
-        <path
-          d="M 40 420 Q 170 360 300 420 T 560 420"
-          stroke="#F25C2A"
-          strokeWidth="2"
-        />
-      </svg>
+        {/* Subtle studio halo centered behind the sun mark */}
+        <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(117,171,255,0.12)_0%,rgba(251,176,64,0.05)_46%,transparent_72%)] blur-2xl" />
+
+        {/* Concentric orbital hairline rings framing the brand crest */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-[0.095]"
+          viewBox="0 0 600 600"
+          fill="none"
+        >
+          <circle cx="300" cy="300" r="286" stroke="#75ABFF" strokeWidth="1.15" />
+          <circle
+            cx="300"
+            cy="300"
+            r="242"
+            stroke="#75ABFF"
+            strokeWidth="1"
+            strokeDasharray="4 9"
+          />
+          <circle cx="300" cy="300" r="196" stroke="#FBB040" strokeWidth="1.25" />
+        </svg>
+
+        {/* Official White Haire Sun & Horizon Icon Etched Into Concentric Space */}
+        <div
+          className="absolute inset-[22%] flex items-center justify-center opacity-[0.055] sm:opacity-[0.065]"
+          style={{
+            maskImage:
+              'radial-gradient(circle, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, transparent 94%)',
+            WebkitMaskImage:
+              'radial-gradient(circle, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, transparent 94%)',
+          }}
+        >
+          <Image
+            src="/logo/hiwhite@4x.png"
+            alt=""
+            fill
+            sizes="(max-width: 640px) 220px, 380px"
+            className="object-contain"
+          />
+        </div>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
@@ -172,7 +197,7 @@ export function HeroSection({
             <div className="pt-4 sm:pt-6 border-t border-[#1E468A]/90 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs text-[#CBD5E1]">
               <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
                 <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
-                <span>SUM Baking Powder in 15 g, 100 g &amp; 500 g packs</span>
+                <span>SUM Baking Powder in 15 g Special, 100 g &amp; 500 g packs</span>
               </div>
               <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
                 <CheckCircleIcon className="w-4 h-4 text-[#75ABFF] shrink-0 mt-0.5 icon-emblem" />

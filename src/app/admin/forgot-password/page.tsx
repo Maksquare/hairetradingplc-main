@@ -48,17 +48,15 @@ export default function ForgotPasswordPage() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-4">
-        <div className="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl border border-[#E2E8F0] shadow-sm mx-auto">
-          <div className="relative h-12 w-17">
-            <Image
-              src={logoUrl}
-              alt={logoAlt}
-              fill
-              sizes="68px"
-              priority
-              className="object-contain"
-            />
-          </div>
+        <div className="relative h-16 w-[90px] mx-auto">
+          <Image
+            src={logoUrl}
+            alt={logoAlt}
+            fill
+            sizes="90px"
+            priority
+            className="object-contain"
+          />
         </div>
         <h1 className="font-serif text-3xl font-bold tracking-tight text-[#0B2149]">
           Reset Administrator Password

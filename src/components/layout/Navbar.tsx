@@ -65,12 +65,12 @@ export function Navbar() {
             className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-md py-1 min-w-0"
             aria-label="Haire Trading PLC Homepage"
           >
-            <div className="relative h-9 w-12 sm:h-12 sm:w-[68px] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
+            <div className="relative h-11 w-[62px] sm:h-14 sm:w-[78px] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
               <Image
                 src={logoUrl}
                 alt={logoAlt}
                 fill
-                sizes="(max-width: 640px) 48px, 68px"
+                sizes="(max-width: 640px) 62px, 78px"
                 priority
                 className="object-contain"
               />

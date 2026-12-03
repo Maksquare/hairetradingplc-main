@@ -29,7 +29,7 @@ interface AdminSidebarProps {
 }
 
 export function AdminSidebar({ admin }: AdminSidebarProps) {
-  const { logoUrl, logoAlt } = useSiteLogo();
+  const { whiteLogoUrl, logoAlt } = useSiteLogo();
   const pathname = usePathname();
   const router = useRouter();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -85,17 +85,15 @@ export function AdminSidebar({ admin }: AdminSidebarProps) {
         <div className="flex flex-col flex-1">
           {/* Header Brand */}
           <div className="h-16 px-5 border-b border-[#1E468A] flex items-center justify-between">
-            <Link href="/admin" className="flex items-center gap-2.5">
-              <div className="bg-white rounded-lg px-2 py-1 shadow-xs shrink-0">
-                <div className="relative h-7 w-10">
-                  <Image
-                    src={logoUrl}
-                    alt={logoAlt}
-                    fill
-                    sizes="40px"
-                    className="object-contain"
-                  />
-                </div>
+            <Link href="/admin" className="flex items-center gap-3">
+              <div className="relative h-10 w-14 shrink-0">
+                <Image
+                  src={whiteLogoUrl}
+                  alt={logoAlt}
+                  fill
+                  sizes="56px"
+                  className="object-contain drop-shadow-[0_2px_8px_rgba(3,10,28,0.5)]"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-serif text-base font-bold tracking-tight text-[#F8FAFC]">

@@ -8,12 +8,14 @@ import {
   ShieldCheckIcon,
 } from '@/components/icons/AppIcons';
 import type { ProductDto } from '@/lib/services/products';
+import { resolveBrandLogoVariant } from '@/lib/section-media';
 
 interface PortfolioDispatchCardProps {
   products: ProductDto[];
   phoneString: string;
   logoUrl?: string;
   logoAlt?: string;
+  isWide?: boolean;
 }
 
 function getCompactPackLabel(product: ProductDto): string {
@@ -37,21 +39,23 @@ function getCompactPackLabel(product: ProductDto): string {
 export function PortfolioDispatchCard({
   products,
   phoneString,
-  logoUrl = '/assets/uploads/company/haire-logo.png',
+  logoUrl = '/logo/hwhite@4x.png',
   logoAlt = 'Haire Trading PLC',
+  isWide = false,
 }: PortfolioDispatchCardProps) {
+  const displayLogoUrl = resolveBrandLogoVariant(logoUrl, 'white');
   const phones = phoneString
     .split(/[\/,]+/)
     .map((p) => p.trim())
     .filter(Boolean)
     .slice(0, 2);
 
-  // Pull up to 4 products with confirmed numeric pack sizes for the glance matrix
+  // Pull up to 6 products when card spans 2 columns (or 4 when single-column)
   const packTiles = products
     .filter((p) =>
       p.packagingOptions.some((o) => !o.size.toLowerCase().includes('confirm'))
     )
-    .slice(0, 4);
+    .slice(0, isWide ? 6 : 4);
 
   return (
     <div className="relative h-full flex flex-col bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
@@ -73,27 +77,31 @@ export function PortfolioDispatchCard({
       </div>
 
       {/* Middle Panel — Brand Crest + Verified Pack Size Quick-Reference */}
-      <div className="relative min-h-[13.5rem] sm:h-60 w-full px-5 sm:px-6 py-4 flex flex-col justify-between gap-3 bg-[#071633]/45 border-y border-[#1E468A]/80 overflow-hidden shrink-0 z-10">
-        <div className="flex items-center justify-between gap-2">
-          <div className="bg-white rounded-lg px-2.5 py-1 shadow-xs">
-            <div className="relative h-6 w-9">
-              <Image
-                src={logoUrl}
-                alt={logoAlt}
-                fill
-                sizes="36px"
-                className="object-contain"
-              />
-            </div>
+      <div className="relative min-h-[14.5rem] sm:min-h-[15rem] w-full px-5 sm:px-6 py-4 sm:py-5 flex flex-col justify-between gap-3.5 bg-[#071633]/45 border-y border-[#1E468A]/80 overflow-hidden shrink-0 z-10">
+        <div className="flex items-center justify-between gap-3">
+          <div
+            className={`relative shrink-0 ${
+              isWide
+                ? 'h-14 w-[78px] sm:h-16 sm:w-[90px]'
+                : 'h-12 w-[68px] sm:h-14 sm:w-[78px]'
+            }`}
+          >
+            <Image
+              src={displayLogoUrl}
+              alt={logoAlt}
+              fill
+              sizes="(max-width: 640px) 78px, 90px"
+              className="object-contain drop-shadow-[0_4px_14px_rgba(3,10,28,0.65)]"
+            />
           </div>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#CBD5E1]/90 flex items-center gap-1">
-            <PackageCheckIcon className="w-3.5 h-3.5 text-[#FBB040]" />
-            Confirmed Pack Weights
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#CBD5E1]/90 flex items-center gap-1.5 text-right">
+            <PackageCheckIcon className="w-3.5 h-3.5 text-[#FBB040] shrink-0" />
+            <span>Confirmed Pack Weights</span>
           </span>
         </div>
 
-        {/* 2x2 Interactive Pack Reference Grid */}
-        <div className="grid grid-cols-2 gap-2.5 my-auto pt-1 sm:pt-2">
+        {/* Interactive Pack Reference Grid */}
+        <div className={`grid ${isWide ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'} gap-2.5 my-auto pt-1 sm:pt-2`}>
           {packTiles.map((item) => (
             <Link
               key={item.id}

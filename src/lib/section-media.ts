@@ -82,7 +82,7 @@ export const SECTION_MEDIA_DEFINITIONS: SectionMediaDefinition[] = [
     label: 'Company Logo (Navbar, Footer & Admin)',
     subtitle: 'Header, footer, portfolio dispatch card, and admin portal logo.',
     uploadCategory: 'company',
-    defaultImageUrl: '/assets/uploads/company/haire-logo.png',
+    defaultImageUrl: '/logo/hmain@4x.png',
     supportsCopy: false,
     aspectHint: 'Transparent PNG or SVG (wide ratio ~1.4:1)',
   },
@@ -138,6 +138,35 @@ export const SECTION_MEDIA_DEFINITIONS: SectionMediaDefinition[] = [
   },
 ];
 
+export const BRAND_LOGO_ASSETS = {
+  main: '/logo/hmain@4x.png',
+  white: '/logo/hwhite@4x.png',
+  black: '/logo/hback@4x.png',
+  iconMain: '/logo/himain@4x.png',
+  iconWhite: '/logo/hiwhite@4x.png',
+  iconBlack: '/logo/hiblack@4x.png',
+} as const;
+
+export function isBuiltInDefaultLogo(url?: string | null): boolean {
+  if (!url) return true;
+  const trimmed = url.trim();
+  return (
+    !trimmed ||
+    trimmed === '/assets/uploads/company/haire-logo.png' ||
+    trimmed.startsWith('/logo/')
+  );
+}
+
+export function resolveBrandLogoVariant(
+  storedUrl: string | null | undefined,
+  variant: 'main' | 'white' | 'black' = 'main'
+): string {
+  if (isBuiltInDefaultLogo(storedUrl)) {
+    return BRAND_LOGO_ASSETS[variant];
+  }
+  return storedUrl!.trim();
+}
+
 export const DEFAULT_SECTION_MEDIA: SectionMediaMap = {
   packaging_spotlight_1: {
     imageUrl: '/assets/uploads/products/sum-mandazy-baking-powder-15g-sachet.png',
@@ -161,7 +190,7 @@ export const DEFAULT_SECTION_MEDIA: SectionMediaMap = {
     description: '500 grammes box built for commercial kitchens, pastry shops & bulk buyers.',
   },
   company_logo: {
-    imageUrl: '/assets/uploads/company/haire-logo.png',
+    imageUrl: '/logo/hmain@4x.png',
     alt: 'Haire Trading PLC Logo',
   },
   hero_banner_image: {
@@ -452,12 +481,12 @@ export function buildHeroSliderItems(
 
   // 3. Only append spotlight visuals when they introduce a genuinely distinct photo/pack
   if (sectionMedia) {
-    const spotlightKeys: SectionImageKey[] = [
-      'packaging_spotlight_1',
-      'packaging_spotlight_2',
-      'packaging_spotlight_3',
+    const spotlightTargets: Array<{ key: SectionImageKey; linkUrl: string }> = [
+      { key: 'packaging_spotlight_1', linkUrl: '/products/baking-powder-15g' },
+      { key: 'packaging_spotlight_2', linkUrl: '/products/baking-powder-100g' },
+      { key: 'packaging_spotlight_3', linkUrl: '/products/baking-powder-500g' },
     ];
-    for (const k of spotlightKeys) {
+    for (const { key: k, linkUrl } of spotlightTargets) {
       const slot = sectionMedia[k];
       if (!slot?.imageUrl) continue;
       pushUnique(
@@ -467,7 +496,7 @@ export function buildHeroSliderItems(
           subtitle: slot.description,
           badge: slot.badge || 'Packaging Spotlight',
           categoryLabel: 'Packaging Range',
-          linkUrl: '/products/baking-powder',
+          linkUrl,
           imageUrl: slot.imageUrl,
           alt: slot.alt || slot.title || 'Packaging Spotlight',
           source: 'spotlight',
