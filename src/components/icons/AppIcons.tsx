@@ -22,7 +22,9 @@ import { EnvelopeSimpleIcon as PhEnvelopeSimple } from '@phosphor-icons/react/di
 import { PhoneCallIcon as PhPhoneCall } from '@phosphor-icons/react/dist/ssr/PhoneCall';
 import { MapPinIcon as PhMapPin } from '@phosphor-icons/react/dist/ssr/MapPin';
 import { HouseLineIcon as PhHouseLine } from '@phosphor-icons/react/dist/ssr/HouseLine';
-import { SparkleIcon as PhSparkle } from '@phosphor-icons/react/dist/ssr/Sparkle';
+import { ScalesIcon as PhScales } from '@phosphor-icons/react/dist/ssr/Scales';
+import { SlideshowIcon as PhSlideshow } from '@phosphor-icons/react/dist/ssr/Slideshow';
+import { MedalIcon as PhMedal } from '@phosphor-icons/react/dist/ssr/Medal';
 import { PaperPlaneTiltIcon as PhPaperPlaneTilt } from '@phosphor-icons/react/dist/ssr/PaperPlaneTilt';
 import { SpinnerGapIcon as PhSpinnerGap } from '@phosphor-icons/react/dist/ssr/SpinnerGap';
 import { WarningCircleIcon as PhWarningCircle } from '@phosphor-icons/react/dist/ssr/WarningCircle';
@@ -108,7 +110,9 @@ export const TruckIcon = createBrandIcon(PhTruck, 'TruckIcon', 'duotone', 'icon-
 export const ClockIcon = createBrandIcon(PhClock, 'ClockIcon', 'duotone', 'icon-motion icon-emblem');
 export const ShieldCheckIcon = createBrandIcon(PhShieldCheck, 'ShieldCheckIcon', 'duotone', 'icon-motion icon-emblem');
 export const LayersStackIcon = createBrandIcon(PhStack, 'LayersStackIcon', 'duotone', 'icon-motion icon-emblem');
-export const SparkleIcon = createBrandIcon(PhSparkle, 'SparkleIcon', 'duotone');
+export const ScalesIcon = createBrandIcon(PhScales, 'ScalesIcon', 'duotone', 'icon-motion icon-emblem');
+export const SlideshowIcon = createBrandIcon(PhSlideshow, 'SlideshowIcon', 'duotone', 'icon-motion icon-emblem');
+export const MedalIcon = createBrandIcon(PhMedal, 'MedalIcon', 'duotone', 'icon-motion icon-emblem');
 export const FileTextIcon = createBrandIcon(PhFileText, 'FileTextIcon', 'duotone');
 
 // Contact & Communication

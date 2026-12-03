@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import useEmblaCarousel from 'embla-carousel-react';
-import { CaretLeftIcon, CaretRightIcon, SparkleIcon } from '@/components/icons/AppIcons';
+import { CaretLeftIcon, CaretRightIcon, ScalesIcon } from '@/components/icons/AppIcons';
 import type { ProductImageDto } from '@/lib/services/products';
 
 interface ProductImageGalleryProps {
@@ -57,7 +57,6 @@ export function ProductImageGallery({
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-  const scrollTo = useCallback((idx: number) => emblaApi?.scrollTo(idx), [emblaApi]);
 
   const safeIndex = selectedIndex < galleryImages.length ? selectedIndex : 0;
   const activeImage = galleryImages[safeIndex];
@@ -86,7 +85,7 @@ export function ProductImageGallery({
       <div className="bg-white border border-[#E2E8F0] rounded-2xl relative shadow-sm overflow-hidden">
         {badgeText && (
           <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#0B2149] text-[#FBB040] pointer-events-none shadow-xs">
-            <SparkleIcon className="w-3.5 h-3.5 text-[#FBB040]" />
+            <ScalesIcon className="w-3.5 h-3.5 text-[#FBB040]" />
             <span>{badgeText}</span>
           </div>
         )}
@@ -158,53 +157,6 @@ export function ProductImageGallery({
           </div>
         )}
       </div>
-
-      {/* Interactive Packaging Thumbnail Rail */}
-      {hasMultiple && (
-        <div
-          className="grid grid-cols-3 gap-2 sm:gap-3"
-          role="tablist"
-          aria-label="Select packaging format photo"
-        >
-          {galleryImages.map((img, idx) => {
-            const isActive = idx === safeIndex;
-            const shortLabel = img.altText.replace(' by Haire Trading PLC', '');
-            return (
-              <button
-                key={img.id || idx}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`View ${shortLabel}`}
-                onClick={() => scrollTo(idx)}
-                className={`rounded-xl p-2 sm:p-3 flex flex-col items-center text-center space-y-1.5 sm:space-y-2 border transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
-                  isActive
-                    ? 'bg-[#EEF4FF]/60 border-[#2563EB] ring-2 ring-[#2563EB]/20 shadow-xs'
-                    : 'bg-white border-[#E2E8F0] hover:border-[#2563EB]/60 hover:bg-[#F8FAFC]'
-                }`}
-              >
-                <div className="relative w-16 h-16 sm:w-24 sm:h-24">
-                  <Image
-                    src={img.publicUrl}
-                    alt={shortLabel}
-                    fill
-                    loading="eager"
-                    className="object-contain"
-                    sizes="(max-width: 640px) 64px, 96px"
-                  />
-                </div>
-                <span
-                  className={`text-[10px] leading-tight ${
-                    isActive ? 'font-bold text-[#0B2149]' : 'font-medium text-[#475569]'
-                  }`}
-                >
-                  {shortLabel}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 }

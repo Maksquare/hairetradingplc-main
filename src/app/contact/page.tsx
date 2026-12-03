@@ -134,7 +134,7 @@ export default async function ContactPage() {
                 <ul className="text-xs text-[#CBD5E1] space-y-2.5">
                   <li className="group flex items-start gap-2">
                     <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
-                    <span><strong>SUM Mandazy Baking Powder:</strong> Confirmed in 15 g sachets, 100 g boxes, and 500 g boxes.</span>
+                    <span><strong>SUM Mandazy Baking Powder:</strong> Confirmed in 15 g Special sachets, 100 g boxes, and 500 g boxes.</span>
                   </li>
                   <li className="group flex items-start gap-2">
                     <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />

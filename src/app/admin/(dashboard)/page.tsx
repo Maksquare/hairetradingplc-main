@@ -7,7 +7,7 @@ import {
   InboxTrayIcon,
   HardDrivesIcon,
   ArrowRightIcon,
-  SparkleIcon,
+  ScalesIcon,
 } from '@/components/icons/AppIcons';
 
 export default async function AdminDashboardPage() {
@@ -106,13 +106,13 @@ export default async function AdminDashboardPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
               Packaging Formats
             </span>
-            <SparkleIcon className="w-5 h-5 text-[#D94E1B]" />
+            <ScalesIcon className="w-5 h-5 text-[#D94E1B]" />
           </div>
           <div className="text-3xl font-serif font-bold text-[#0B2149]">
             Confirmed
           </div>
           <p className="text-xs text-[#475569]">
-            15g, 100g &amp; 500g Baking Powder; 10g Yeast; 400g &amp; 500g Packs
+            15g Special, 100g &amp; 500g Baking Powder; 10g Yeast; 400g &amp; 500g Packs
           </p>
         </div>
 

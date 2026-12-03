@@ -38,7 +38,7 @@ export default function TermsPage() {
             <section className="space-y-2">
               <h2 className="font-serif text-xl font-bold text-[#0B2149]">2. Product Packaging &amp; Integrity</h2>
               <p>
-                Confirmed packaged goods—including SUM Mandazy Baking Powder (15 g sachets, 100 g boxes, and 500 g boxes), Sun-Instant Dry Yeast (10 g sachets), SUNMIX Bread Improver (500 g pouches), and SUM Corn Starch (400 g boxes)—are sealed under protective conditions. Recipients must inspect packaging upon physical handover.
+                Confirmed packaged goods—including SUM Mandazy Baking Powder (15 g Special sachets, 100 g boxes, and 500 g boxes), Sun-Instant Dry Yeast (10 g sachets), SUNMIX Bread Improver (500 g pouches), and SUM Corn Starch (400 g boxes)—are sealed under protective conditions. Recipients must inspect packaging upon physical handover.
               </p>
             </section>
 

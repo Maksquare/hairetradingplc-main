@@ -7,6 +7,7 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ProductCard } from '@/components/products/ProductCard';
 import { PortfolioDispatchCard } from '@/components/products/PortfolioDispatchCard';
+import { BakingPowderSpecialBanner } from '@/components/products/BakingPowderSpecialBanner';
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
 import {
@@ -83,13 +84,16 @@ export default async function HomePage() {
                 />
               ))}
 
-              {products.length % 3 === 2 && (
-                <PortfolioDispatchCard
-                  products={products}
-                  phoneString={settings.phone}
-                  logoUrl={sectionMedia.company_logo.imageUrl}
-                  logoAlt={sectionMedia.company_logo.alt}
-                />
+              {products.length % 3 !== 0 && (
+                <div className={products.length % 3 === 1 ? 'md:col-span-2 lg:col-span-2' : ''}>
+                  <PortfolioDispatchCard
+                    products={products}
+                    phoneString={settings.phone}
+                    logoUrl={sectionMedia.company_logo.imageUrl}
+                    logoAlt={sectionMedia.company_logo.alt}
+                    isWide={products.length % 3 === 1}
+                  />
+                </div>
               )}
             </div>
 
@@ -105,7 +109,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. Confirmed Packaging Spotlight: SUM Mandazy Baking Powder (15g, 100g & 500g) */}
+        {/* 3. Confirmed Packaging Spotlight: SUM Mandazy Baking Powder (15g Special, 100g & 500g) */}
         <section className="py-12 sm:py-20 bg-[#0B2149] text-[#F8FAFC] relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -118,41 +122,61 @@ export default async function HomePage() {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-              {/* Left Column: 3 Admin-Configurable Spotlight Packaging Photos */}
+              {/* Left Column: 3 Individual Baking Powder Spotlight Cards */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-                {spotlightCards.map((card, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-4 sm:p-5 text-center space-y-3 sm:space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between"
-                  >
-                    <div className="relative h-36 w-36 sm:h-44 sm:w-44 mx-auto flex items-center justify-center">
-                      {card.imageUrl ? (
-                        <Image
-                          src={card.imageUrl}
-                          alt={card.alt}
-                          fill
-                          className="object-contain"
-                          sizes="176px"
-                        />
-                      ) : (
-                        <PackageIcon className="w-12 h-12 text-[#FBB040]/50" />
-                      )}
-                    </div>
-                    <div className="pt-3 border-t border-[#1E468A]">
-                      {card.badge && (
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#071633] text-[#FBB040] mb-1">
-                          {card.badge}
-                        </span>
-                      )}
-                      <h4 className="font-serif text-lg font-bold text-[#F8FAFC]">
-                        {card.title}
-                      </h4>
-                      <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
-                        {card.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                {spotlightCards.map((card, idx) => {
+                  const targetSlugs = [
+                    '/products/baking-powder-15g',
+                    '/products/baking-powder-100g',
+                    '/products/baking-powder-500g',
+                  ];
+                  const href = targetSlugs[idx] || '/products/baking-powder-15g';
+                  const isSpecialCard = idx === 0;
+                  return (
+                    <Link
+                      key={idx}
+                      href={href}
+                      className={`group rounded-2xl p-4 sm:p-5 text-center space-y-3 sm:space-y-4 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 ${
+                        isSpecialCard
+                          ? 'bg-gradient-to-b from-[#173D7A] to-[#112E5E] border border-[#FBB040]/70 hover:border-[#FBB040] shadow-lg'
+                          : 'bg-[#14356B] border border-[#1E468A] hover:border-[#FBB040]'
+                      }`}
+                    >
+                      <div className="relative h-36 w-36 sm:h-44 sm:w-44 mx-auto flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        {card.imageUrl ? (
+                          <Image
+                            src={card.imageUrl}
+                            alt={card.alt}
+                            fill
+                            className="object-contain"
+                            sizes="176px"
+                          />
+                        ) : (
+                          <PackageIcon className="w-12 h-12 text-[#FBB040]/50" />
+                        )}
+                      </div>
+                      <div className="pt-3 border-t border-[#1E468A]">
+                        {card.badge && (
+                          <span
+                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider mb-1 ${
+                              isSpecialCard
+                                ? 'bg-[#FBB040] text-[#0B2149]'
+                                : 'bg-[#071633] text-[#FBB040]'
+                            }`}
+                          >
+                            {isSpecialCard ? 'Special Product' : card.badge}
+                          </span>
+                        )}
+                        <h4 className="font-serif text-lg font-bold text-[#F8FAFC] group-hover:text-[#FBB040] transition-colors">
+                          {card.title}
+                        </h4>
+                        <p className="text-[11px] text-[#CBD5E1] leading-relaxed mt-1">
+                          {card.description}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
 
               {/* Right Column: Architectural Narrative */}
@@ -163,7 +187,7 @@ export default async function HomePage() {
                 </div>
 
                 <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F8FAFC] leading-tight">
-                  Sized for Every Scale — From 15 g Sachets to 500 g Bakery Boxes
+                  Sized for Every Scale — From 15 g Special Sachets to 500 g Bakery Boxes
                 </h2>
 
                 <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
@@ -174,7 +198,7 @@ export default async function HomePage() {
                   <div className="group flex items-start gap-3">
                     <CheckCircleIcon className="w-5 h-5 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                     <span className="text-xs sm:text-sm text-[#F8FAFC]">
-                      Confirmed pack sizes: 15 g sachet (for 500 g flour), 100 g box, and 500 g box
+                      Confirmed pack sizes: 15 g Special Sachet (for 500 g flour), 100 g box, and 500 g box
                     </span>
                   </div>
                   <div className="group flex items-start gap-3">
@@ -193,15 +217,18 @@ export default async function HomePage() {
 
                 <div className="pt-2">
                   <Link
-                    href="/products/baking-powder"
+                    href="/products/baking-powder-15g"
                     className="group min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
                   >
-                    <span>View Baking Powder Details</span>
+                    <span>Explore 15 g Special Baking Powder</span>
                     <ArrowRightIcon className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
             </div>
+
+            {/* Signature 15 g Special Edition & Interactive 3-Weight Scale Explorer */}
+            <BakingPowderSpecialBanner />
           </div>
         </section>
 
@@ -316,9 +343,24 @@ export default async function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-[#0B2149] rounded-2xl sm:rounded-3xl p-6 sm:p-12 lg:p-16 text-[#F8FAFC] relative overflow-hidden shadow-2xl">
               <div
-                className="absolute right-0 top-0 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-bl from-[#F25C2A]/20 via-[#3B76F6]/15 to-transparent rounded-full blur-3xl pointer-events-none"
+                className="pointer-events-none absolute right-0 top-0 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-bl from-[#F25C2A]/20 via-[#3B76F6]/15 to-transparent rounded-full blur-3xl"
                 aria-hidden="true"
               />
+
+              {!sectionMedia.cta_banner_image.imageUrl && (
+                <div
+                  className="pointer-events-none absolute -right-12 -bottom-16 w-64 h-64 sm:w-80 sm:h-80 opacity-[0.045] select-none"
+                  aria-hidden="true"
+                >
+                  <Image
+                    src="/logo/hiwhite@4x.png"
+                    alt=""
+                    fill
+                    sizes="320px"
+                    className="object-contain"
+                  />
+                </div>
+              )}
 
               <div
                 className={`relative z-10 ${
@@ -341,7 +383,7 @@ export default async function HomePage() {
                   </h2>
 
                   <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                    Request wholesale pricing and dispatch availability for SUM Mandazy Baking Powder (15 g / 100 g / 500 g), Sum Bicarbonate Baking Soda, Sun-Instant Yeast (10 g), SUNMIX Bread Improver (500 g), or SUM Corn Starch (400 g).
+                    Request wholesale pricing and dispatch availability for SUM Mandazy Baking Powder (15 g Special / 100 g / 500 g), Sum Bicarbonate Baking Soda, Sun-Instant Yeast (10 g), SUNMIX Bread Improver (500 g), or SUM Corn Starch (400 g).
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">

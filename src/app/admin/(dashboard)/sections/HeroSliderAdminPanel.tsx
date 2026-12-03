@@ -10,7 +10,7 @@ import {
   ImageBrokenIcon,
   SpinnerIcon,
   SaveDiskIcon,
-  SparkleIcon,
+  SlideshowIcon,
   TrashIcon,
   UploadCloudIcon,
 } from '@/components/icons/AppIcons';
@@ -263,7 +263,7 @@ export function HeroSliderAdminPanel({
       <div className="border-b border-[#E2E8F0] pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h2 className="font-serif text-xl font-bold text-[#0B2149] flex items-center gap-2">
-            <SparkleIcon className="w-5 h-5 text-[#FBB040]" />
+            <SlideshowIcon className="w-5 h-5 text-[#FBB040]" />
             <span>Homepage Hero Slider (All Images + Custom Slides)</span>
           </h2>
           <p className="text-xs text-[#64748B] mt-0.5">

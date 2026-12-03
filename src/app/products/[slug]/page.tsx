@@ -1,11 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Image from 'next/image';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ProductImageGallery } from '@/components/products/ProductImageGallery';
+import { ProductCard } from '@/components/products/ProductCard';
 import { getProductBySlug, getPublishedProducts } from '@/lib/services/products';
 import {
   PackageIcon,
@@ -14,6 +14,7 @@ import {
   FileTextIcon,
   ArrowRightIcon,
   CaretRightIcon,
+  MedalIcon,
 } from '@/components/icons/AppIcons';
 
 interface ProductDetailPageProps {
@@ -52,18 +53,41 @@ export default async function ProductDetailPage({
   params,
 }: ProductDetailPageProps) {
   const { slug } = await params;
+  if (slug === 'baking-powder') {
+    redirect('/products/baking-powder-15g');
+  }
+
   const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  const allProducts = await getPublishedProducts();
-  const relatedProducts = allProducts
-    .filter((p) => p.slug !== product.slug)
-    .slice(0, 3);
+  const isSpecial15gProduct = product.slug === 'baking-powder-15g';
+  const isBakingPowder = product.slug.startsWith('baking-powder');
+  const packBadgeLabel =
+    product.slug === 'baking-powder-15g'
+      ? '15 g Special • For 500 g Flour'
+      : product.slug === 'baking-powder-100g'
+        ? '100 g Retail Box'
+        : product.slug === 'baking-powder-500g'
+          ? '500 g Bakery Box'
+          : undefined;
 
-  const isBakingPowder = product.slug === 'baking-powder';
+  const allProducts = await getPublishedProducts();
+  const relatedProducts = [...allProducts]
+    .filter((p) => p.slug !== product.slug)
+    .sort((a, b) => {
+      const rank = (p: typeof product) => {
+        if (isBakingPowder && p.slug.startsWith('baking-powder')) return 0;
+        if (p.categorySlug === product.categorySlug) return 1;
+        if (p.slug === 'baking-powder-15g') return 2;
+        return 3;
+      };
+      return rank(a) - rank(b);
+    })
+    .slice(0, 6);
+
   const confirmedSizes = ['15 g', '100 g', '500 g', '10 g', '400 g'];
 
   // Clean Schema.org Product JSON-LD (omits unverified prices/reviews)
@@ -119,7 +143,7 @@ export default async function ProductDetailPage({
                   productName={product.name}
                   images={product.images}
                   fallbackImage={product.primaryImage}
-                  badgeText={isBakingPowder ? '15 g • 100 g • 500 g' : undefined}
+                  badgeText={packBadgeLabel}
                 />
 
                 {/* Storage Instructions Card */}
@@ -170,21 +194,36 @@ export default async function ProductDetailPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {product.packagingOptions.map((opt) => {
+                      const isSpecial15g = isSpecial15gProduct && opt.size.includes('15 g');
                       const isConfirmed = confirmedSizes.some((s) => opt.size.includes(s));
                       return (
                         <div
                           key={opt.id}
                           className={`p-4 rounded-xl border ${
-                            isConfirmed
-                              ? 'border-[#F25C2A]/60 bg-[#FFF4E0]/45'
-                              : 'border-[#E2E8F0] bg-white'
-                          } space-y-1`}
+                            isSpecial15g
+                              ? 'sm:col-span-2 border-[#FBB040] bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7]/60 shadow-xs'
+                              : isConfirmed
+                                ? 'border-[#F25C2A]/60 bg-[#FFF4E0]/45'
+                                : 'border-[#E2E8F0] bg-white'
+                          } space-y-1.5`}
                         >
+                          {isSpecial15g && (
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0B2149] text-[#FBB040] mb-1">
+                              <MedalIcon className="w-3 h-3 text-[#FBB040]" />
+                              <span>Special Product Edition</span>
+                            </div>
+                          )}
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-[#0B2149]">
                               {opt.formatName}
                             </span>
-                            <span className="text-xs font-bold text-[#FBB040] bg-[#0B2149] px-2 py-0.5 rounded text-[10px] shrink-0">
+                            <span
+                              className={`text-xs font-bold px-2 py-0.5 rounded text-[10px] shrink-0 ${
+                                isSpecial15g
+                                  ? 'bg-[#FBB040] text-[#0B2149]'
+                                  : 'bg-[#0B2149] text-[#FBB040]'
+                              }`}
+                            >
                               {opt.size}
                             </span>
                           </div>
@@ -193,11 +232,22 @@ export default async function ProductDetailPage({
                               {opt.description}
                             </p>
                           )}
-                          {opt.netWeight && (
-                            <p className="text-[11px] font-semibold text-[#0B2149]">
-                              Net Weight: {opt.netWeight}
-                            </p>
-                          )}
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                            {opt.netWeight && (
+                              <p className="text-[11px] font-semibold text-[#0B2149]">
+                                Net Weight: {opt.netWeight}
+                              </p>
+                            )}
+                            {isSpecial15g && (
+                              <Link
+                                href={`/contact?product=${product.slug}&pack=15g`}
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#D94E1B] hover:text-[#0B2149] transition-colors"
+                              >
+                                <span>Order / Quote 15 g Special</span>
+                                <ArrowRightIcon className="w-3 h-3" />
+                              </Link>
+                            )}
+                          </div>
                         </div>
                       );
                     })}
@@ -245,7 +295,7 @@ export default async function ProductDetailPage({
                 )}
 
                 {/* Direct Action Buttons */}
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                   <Link
                     href={`/contact?product=${product.slug}`}
                     className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shadow-xs"
@@ -253,6 +303,16 @@ export default async function ProductDetailPage({
                     <span>Request Quotation for {product.name}</span>
                     <ArrowRightIcon className="w-4 h-4 text-[#FBB040] shrink-0" />
                   </Link>
+
+                  {isSpecial15gProduct && (
+                    <Link
+                      href={`/contact?product=${product.slug}&pack=15g`}
+                      className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-[#FBB040] text-[#0B2149] text-sm font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-xs"
+                    >
+                      <MedalIcon className="w-4 h-4 text-[#0B2149] shrink-0" />
+                      <span>Quote 15 g Special Sachet</span>
+                    </Link>
+                  )}
 
                   {product.downloadSheetUrl && (
                     <a
@@ -282,35 +342,41 @@ export default async function ProductDetailPage({
             {/* Related Products Section */}
             {relatedProducts.length > 0 && (
               <div className="mt-12 sm:mt-20 pt-8 sm:pt-12 border-t border-[#E2E8F0]">
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B2149] mb-6 sm:mb-8">
-                  More Products from Haire Trading PLC
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8">
+                  <div className="space-y-1">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+                      {isBakingPowder ? 'Companion Pack Sizes & Range' : 'Related Products'}
+                    </span>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B2149]">
+                      {isBakingPowder
+                        ? 'Related Baking Powder Packs & Haire Products'
+                        : 'Related Products from Haire Trading PLC'}
+                    </h3>
+                  </div>
+                  <Link
+                    href="/products"
+                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors shrink-0"
+                  >
+                    <span>Browse Full Catalog</span>
+                    <ArrowRightIcon className="w-4 h-4" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                   {relatedProducts.map((p) => (
-                    <div
+                    <ProductCard
                       key={p.id}
-                      className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-6 flex items-center gap-4 hover:border-[#2563EB] transition-colors group"
-                    >
-                      <div className="relative w-20 h-20 shrink-0">
-                        <Image
-                          src={p.primaryImage}
-                          alt={p.name}
-                          fill
-                          className="object-contain"
-                          sizes="80px"
-                        />
-                      </div>
-                      <div className="space-y-1">
-                        <h4 className="font-serif text-lg font-bold text-[#0B2149] group-hover:text-[#2563EB] transition-colors">
-                          <Link href={`/products/${p.slug}`}>
-                            {p.name}
-                          </Link>
-                        </h4>
-                        <p className="text-xs text-[#475569] line-clamp-2">
-                          {p.shortDescription}
-                        </p>
-                      </div>
-                    </div>
+                      id={p.id}
+                      name={p.name}
+                      slug={p.slug}
+                      shortDescription={p.shortDescription}
+                      categoryName={p.categoryName}
+                      imageUrl={p.primaryImage}
+                      imageAlt={p.images[0]?.altText}
+                      packagingFormatsSummary={p.packagingFormatsSummary}
+                      packagingOptions={p.packagingOptions}
+                      isFeatured={p.isFeatured}
+                    />
                   ))}
                 </div>
               </div>

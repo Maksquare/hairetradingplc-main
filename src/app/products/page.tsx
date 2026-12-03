@@ -16,7 +16,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Product Catalog | Haire Trading PLC',
   description:
-    'Explore Haire Trading PLC products manufactured and packed in Ethiopia: SUM Mandazy Baking Powder (15g, 100g, 500g), Sum Bicarbonate Baking Soda, Sun-Instant Baker’s Dry Yeast (10g), SUNMIX Bread Improver (500g), and SUM Corn Starch (400g).',
+    'Explore Haire Trading PLC products manufactured and packed in Ethiopia: SUM Mandazy Baking Powder (15g Special, 100g, 500g), Sum Bicarbonate Baking Soda, Sun-Instant Baker’s Dry Yeast (10g), SUNMIX Bread Improver (500g), and SUM Corn Starch (400g).',
 };
 
 export default async function ProductsPage() {
@@ -165,8 +165,20 @@ export default async function ProductsPage() {
 
         {/* Inquiry Callout Card */}
         <section className="pt-6 sm:pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-[#2563EB]/25 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6 shadow-sm">
-            <div className="space-y-2 max-w-2xl">
+          <div className="relative overflow-hidden bg-white border border-[#2563EB]/25 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6 shadow-sm">
+            <div
+              className="pointer-events-none absolute -right-10 -bottom-10 w-56 h-56 opacity-[0.035] select-none"
+              aria-hidden="true"
+            >
+              <Image
+                src="/logo/hiblack@4x.png"
+                alt=""
+                fill
+                sizes="224px"
+                className="object-contain"
+              />
+            </div>
+            <div className="relative z-10 space-y-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-[#D94E1B]">
                 Wholesale &amp; Distribution Inquiries
               </span>
@@ -179,7 +191,7 @@ export default async function ProductsPage() {
             </div>
             <Link
               href="/contact"
-              className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0 shadow-xs"
+              className="relative z-10 group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0 shadow-xs"
             >
               <span>Submit Commercial Inquiry</span>
               <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />

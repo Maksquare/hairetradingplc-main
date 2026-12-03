@@ -630,7 +630,7 @@ export function ProductManagerClient({
             </thead>
             <tbody className="divide-y divide-[#E2E8F0] text-[#475569]">
               {products.map((prod) => {
-                const isBakingPowder = prod.slug === 'baking-powder';
+                const isBakingPowder = prod.slug.startsWith('baking-powder');
 
                 return (
                   <tr key={prod.id} className="hover:bg-[#EEF4FF]/40 transition-colors">
@@ -652,7 +652,13 @@ export function ProductManagerClient({
                             </span>
                             {isBakingPowder && (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold bg-[#0B2149] text-[#FBB040]">
-                                15g • 100g • 500g
+                                {prod.slug === 'baking-powder-15g'
+                                  ? '15g Special'
+                                  : prod.slug === 'baking-powder-100g'
+                                    ? '100g Box'
+                                    : prod.slug === 'baking-powder-500g'
+                                      ? '500g Box'
+                                      : 'Baking Powder'}
                               </span>
                             )}
                           </div>
@@ -953,7 +959,7 @@ export function ProductManagerClient({
                         packagingFormatsSummary: e.target.value,
                       })
                     }
-                    placeholder="e.g. Available in 15 g sachets, 100 g boxes, and 500 g wholesale packs."
+                    placeholder="e.g. Available in 15 g Special sachets, 100 g boxes, and 500 g wholesale packs."
                     className="w-full px-3 py-1.5 rounded border border-[#CBD5E1] text-xs text-[#0F172A]"
                   />
                 </div>

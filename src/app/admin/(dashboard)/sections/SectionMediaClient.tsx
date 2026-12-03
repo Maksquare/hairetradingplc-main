@@ -476,7 +476,7 @@ export function SectionMediaClient({
             <span>Website Section Images &amp; Branding</span>
           </h1>
           <p className="text-xs sm:text-sm text-[#475569] mt-1">
-            Upload or replace images for every section across your website — including the Homepage Packaging Spotlight cards (15 g, 100 g, 500 g), Company Logo, Hero backdrop, Overview showcase, Wholesale banner, About page, and Catalog header.
+            Upload or replace images for every section across your website — including the Homepage Packaging Spotlight cards (15 g Special, 100 g, 500 g), Company Logo, Hero backdrop, Overview showcase, Wholesale banner, About page, and Catalog header.
           </p>
         </div>
 

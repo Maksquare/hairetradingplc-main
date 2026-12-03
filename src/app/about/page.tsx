@@ -93,7 +93,7 @@ export default async function AboutPage() {
                 <div className="group flex items-start gap-3 text-sm text-[#0B2149]">
                   <CheckCircleIcon className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5 icon-emblem" />
                   <span>
-                    Multiple confirmed packaging formats including 15 g sachets, 100 g boxes, and 500 g boxes for Baking Powder, 10 g yeast sachets, 500 g bread improver pouches, and 400 g corn starch boxes.
+                    Multiple confirmed packaging formats including 15 g Special sachets, 100 g boxes, and 500 g boxes for Baking Powder, 10 g yeast sachets, 500 g bread improver pouches, and 400 g corn starch boxes.
                   </span>
                 </div>
                 <div className="group flex items-start gap-3 text-sm text-[#0B2149]">

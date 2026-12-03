@@ -23,8 +23,35 @@ interface ContactFormProps {
 export function ContactForm({ products = [], defaultProductSlug }: ContactFormProps) {
   const searchParams = useSearchParams();
   const initialProductSlug = defaultProductSlug || searchParams.get('product') || '';
+  const requestedPack = searchParams.get('pack') || '';
 
+  return (
+    <ContactFormInner
+      key={`${initialProductSlug}:${requestedPack}`}
+      products={products}
+      initialProductSlug={initialProductSlug}
+      requestedPack={requestedPack}
+    />
+  );
+}
+
+interface ContactFormInnerProps {
+  products: ProductOption[];
+  initialProductSlug: string;
+  requestedPack: string;
+}
+
+function ContactFormInner({
+  products,
+  initialProductSlug,
+  requestedPack,
+}: ContactFormInnerProps) {
   const matchedProduct = products.find((p) => p.slug === initialProductSlug);
+  const initialPackLabel =
+    (matchedProduct?.slug === 'baking-powder-15g' || matchedProduct?.slug === 'baking-powder') &&
+    requestedPack === '15g'
+      ? ' — 15 g Special Edition Sachet (for 500 g flour)'
+      : '';
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -35,7 +62,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
     productId: matchedProduct?.id || '',
     productName: matchedProduct?.name || '',
     message: matchedProduct
-      ? `We would like to request technical specifications, wholesale volume pricing tiers, and delivery terms for ${matchedProduct.name}.`
+      ? `We would like to request technical specifications, wholesale volume pricing tiers, and delivery terms for ${matchedProduct.name}${initialPackLabel}.`
       : '',
     privacyConsent: false,
   });

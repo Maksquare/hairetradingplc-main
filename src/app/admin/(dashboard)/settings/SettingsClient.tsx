@@ -85,7 +85,7 @@ export function SettingsClient({ initialSettings }: SettingsClientProps) {
               Upload Homepage Packaging Spotlight &amp; Website Section Images
             </span>
             <span className="text-[#475569]">
-              Change the 15 g / 100 g / 500 g spotlight photos, site logo, hero backdrop, overview showcase, and page banners.
+              Change the Baking Powder (15 g Special / 100 g / 500 g) spotlight photos, site logo, hero backdrop, overview showcase, and page banners.
             </span>
           </div>
         </div>
