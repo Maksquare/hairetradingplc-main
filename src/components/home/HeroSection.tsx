@@ -110,8 +110,8 @@ export function HeroSection({
         className="pointer-events-none absolute -right-24 -top-16 w-[380px] h-[380px] sm:-right-20 sm:-top-24 sm:w-[560px] sm:h-[560px] lg:-right-16 lg:-top-24 lg:w-[680px] lg:h-[680px] select-none"
         aria-hidden="true"
       >
-        {/* Subtle studio halo centered behind the sun mark */}
-        <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(117,171,255,0.12)_0%,rgba(251,176,64,0.05)_46%,transparent_72%)] blur-2xl" />
+        {/* Subtle studio halo centered behind the sun mark (strictly unclipped fade) */}
+        <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(closest-side,rgba(117,171,255,0.12)_0%,rgba(251,176,64,0.045)_48%,transparent_100%)]" />
 
         {/* Concentric orbital hairline rings framing the brand crest */}
         <svg
@@ -133,12 +133,12 @@ export function HeroSection({
 
         {/* Official White Haire Sun & Horizon Icon Etched Into Concentric Space */}
         <div
-          className="absolute inset-[22%] flex items-center justify-center opacity-[0.055] sm:opacity-[0.065]"
+          className="absolute inset-[20%] flex items-center justify-center opacity-[0.055] sm:opacity-[0.065]"
           style={{
             maskImage:
-              'radial-gradient(circle, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, transparent 94%)',
+              'radial-gradient(closest-side, rgba(0,0,0,1) 45%, rgba(0,0,0,0.45) 75%, transparent 100%)',
             WebkitMaskImage:
-              'radial-gradient(circle, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, transparent 94%)',
+              'radial-gradient(closest-side, rgba(0,0,0,1) 45%, rgba(0,0,0,0.45) 75%, transparent 100%)',
           }}
         >
           <Image

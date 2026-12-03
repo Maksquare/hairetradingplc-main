@@ -201,24 +201,23 @@ export function HeroProductSlider({
         onKeyDown={handleKeyDown}
       >
         {/* Borderless Luminous Stage */}
-        <div
-          className="relative py-2 sm:py-4"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
-          }}
-        >
-          {/* Centered Soft Studio Light Halo behind Active Product (outside emblaRef!) */}
+        <div className="relative py-2 sm:py-4">
+          {/* Unclipped Radial Studio Light Halo behind Active Product */}
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-88 sm:h-88 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(59,118,246,0.18)_44%,rgba(251,176,64,0.08)_65%,transparent_76%)] blur-xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.20)_0%,rgba(59,118,246,0.16)_42%,rgba(251,176,64,0.06)_68%,transparent_100%)]"
             aria-hidden="true"
           />
 
-          {/* Embla Viewport */}
+          {/* Embla Viewport with Horizontal-Only Edge Fade */}
           <div
             ref={emblaRef}
-            className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            className="overflow-hidden cursor-grab active:cursor-grabbing select-none py-8 -my-8"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
+            }}
           >
             <div className="flex touch-pan-y items-center">
               {slides.map((slide, idx) => {
@@ -226,7 +225,7 @@ export function HeroProductSlider({
                 return (
                   <div
                     key={slide.key}
-                    className="flex-[0_0_78%] sm:flex-[0_0_68%] min-w-0 px-2 flex items-center justify-center"
+                    className="flex-[0_0_78%] sm:flex-[0_0_68%] min-w-0 px-2 py-2 flex items-center justify-center"
                   >
                     <div
                       ref={(el) => {
