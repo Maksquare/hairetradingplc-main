@@ -29,8 +29,12 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-16">
           {/* Col 1: Brand & Identity */}
           <div className="sm:col-span-2 lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="relative h-14 w-[78px] sm:h-16 sm:w-[90px] shrink-0">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-4 group rounded-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+              aria-label="Haire Trading PLC Homepage"
+            >
+              <div className="relative h-14 w-[78px] sm:h-16 sm:w-[90px] shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
                 <Image
                   src={whiteLogoUrl}
                   alt={logoAlt}
@@ -40,14 +44,14 @@ export function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
+                <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC] group-hover:text-[#FBB040] transition-colors">
                   HAIRE <span className="font-sans font-semibold text-[#FBB040] text-base sm:text-lg">TRADING PLC</span>
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#CBD5E1]/85">
                   Food Ingredients • Made in Ethiopia
                 </span>
               </div>
-            </div>
+            </Link>
 
             <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-sm">
               Ethiopian food-ingredient manufacturer and packer (ሀይሬ ትሬዲንግ ኃ/የተ/የግ/ማ) based in Addis Ababa, supplying bakeries, distributors, and retail shelves nationwide.

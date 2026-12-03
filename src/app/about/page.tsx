@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Image from 'next/image';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -11,6 +12,8 @@ import {
   TruckIcon,
   LayersStackIcon,
   InfoIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
 } from '@/components/icons/AppIcons';
 
 export const metadata: Metadata = {
@@ -200,13 +203,43 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Transparent Compliance Notice */}
-        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Transparent Compliance Notice & Next Steps */}
+        <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="group bg-[#EEF4FF] border border-[#CBD5E1] rounded-xl p-6 flex items-start gap-4 text-xs text-[#475569]">
             <InfoIcon className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5 icon-emblem" />
             <p className="leading-relaxed">
-              <strong>Corporate Disclosure:</strong> Haire Trading PLC adheres strictly to truthful representation. Laboratory reports, specific batch certificates of analysis (CoA), and official documentation are available upon commercial verification. Direct inquiries can be submitted via our contact page.
+              <strong>Corporate Disclosure:</strong> Haire Trading PLC adheres strictly to truthful representation. Laboratory reports, specific batch certificates of analysis (CoA), and official documentation are available upon commercial verification. Direct inquiries can be submitted via our{' '}
+              <Link href="/contact" className="font-semibold text-[#0B2149] underline decoration-[#D94E1B]/60 hover:text-[#D94E1B] transition-colors">
+                contact page
+              </Link>.
             </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 shadow-xs">
+            <div className="space-y-1">
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0B2149]">
+                Ready to Order or Request Specifications?
+              </h3>
+              <p className="text-xs sm:text-sm text-[#475569]">
+                Explore our baking formulation catalog or contact our Addis Ababa sales team directly.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link
+                href="/products"
+                className="group min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-[#EEF4FF] hover:border-[#2563EB]/50 transition-all"
+              >
+                <span>Browse Products</span>
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
+              </Link>
+              <Link
+                href="/contact"
+                className="btn-luxury group min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] transition-all shadow-xs"
+              >
+                <span>Request Wholesale Quote</span>
+                <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>

@@ -1,7 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { ArrowRightIcon } from '@/components/icons/AppIcons';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Haire Trading PLC',
@@ -68,11 +70,18 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section className="space-y-2">
+            <section className="space-y-3">
               <h2 className="font-serif text-xl font-bold text-[#0B2149]">5. Contact Us</h2>
               <p>
-                For questions regarding your company&apos;s data or to request record removal, please contact our administrative desk at inquiries@hairetrading.com.
+                For questions regarding your company&apos;s data or to request record removal, please reach our administrative desk via our online inquiry portal.
               </p>
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors"
+              >
+                <span>Submit an Inquiry / Contact Us</span>
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
+              </Link>
             </section>
           </div>
         </div>

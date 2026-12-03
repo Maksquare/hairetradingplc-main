@@ -9,6 +9,11 @@ import {
 } from '@/components/icons/AppIcons';
 import type { ProductDto } from '@/lib/services/products';
 import { resolveBrandLogoVariant } from '@/lib/section-media';
+import {
+  formatCompactPackSummary,
+  formatTelHref,
+  parsePhoneNumbers,
+} from '@/lib/formatters';
 
 interface PortfolioDispatchCardProps {
   products: ProductDto[];
@@ -16,24 +21,6 @@ interface PortfolioDispatchCardProps {
   logoUrl?: string;
   logoAlt?: string;
   isWide?: boolean;
-}
-
-function getCompactPackLabel(product: ProductDto): string {
-  const valid = product.packagingOptions.filter(
-    (o) => !o.size.toLowerCase().includes('confirm')
-  );
-  if (valid.length === 0) return 'Wholesale Box';
-  if (valid.length > 1) {
-    const parseGrams = (val: string) => {
-      const m = val.match(/\d+/);
-      return m ? Number(m[0]) : 9999;
-    };
-    return [...valid]
-      .sort((a, b) => parseGrams(a.size) - parseGrams(b.size))
-      .map((o) => o.size.replace(' ', ''))
-      .join(' • ');
-  }
-  return valid[0].size;
 }
 
 export function PortfolioDispatchCard({
@@ -44,11 +31,7 @@ export function PortfolioDispatchCard({
   isWide = false,
 }: PortfolioDispatchCardProps) {
   const displayLogoUrl = resolveBrandLogoVariant(logoUrl, 'white');
-  const phones = phoneString
-    .split(/[\/,]+/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .slice(0, 2);
+  const phones = parsePhoneNumbers(phoneString).slice(0, 2);
 
   // Pull up to 6 products when card spans 2 columns (or 4 when single-column)
   const packTiles = products
@@ -58,7 +41,7 @@ export function PortfolioDispatchCard({
     .slice(0, isWide ? 6 : 4);
 
   return (
-    <div className="relative h-full flex flex-col bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <div className="card-luxury relative h-full flex flex-col bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] rounded-2xl overflow-hidden shadow-lg">
       {/* Decorative soft corner glow */}
       <div
         className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(59,118,246,0.22)_0%,rgba(251,176,64,0.08)_55%,transparent_75%)] blur-xl"
@@ -109,7 +92,7 @@ export function PortfolioDispatchCard({
               className="group/tile min-h-[52px] rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] hover:-translate-y-0.5 active:scale-[0.985] p-2.5 transition-all flex flex-col justify-center"
             >
               <span className="block text-[11px] font-bold text-[#FBB040] group-hover/tile:text-white transition-colors truncate">
-                {getCompactPackLabel(item)}
+                {formatCompactPackSummary(item.packagingOptions)}
               </span>
               <span className="block text-[10px] text-[#CBD5E1] truncate mt-0.5">
                 {item.name}
@@ -141,7 +124,7 @@ export function PortfolioDispatchCard({
             {phones.map((num) => (
               <a
                 key={num}
-                href={`tel:${num.replace(/\s+/g, '')}`}
+                href={formatTelHref(num)}
                 className="inline-flex items-center min-h-[36px] px-3 py-1.5 sm:px-2.5 sm:py-1 rounded text-[11px] font-semibold bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] transition-colors"
               >
                 {num}

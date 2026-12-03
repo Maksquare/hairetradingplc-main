@@ -129,7 +129,7 @@ export function BakingPowderSpecialBanner() {
             <div className="pt-1">
               <Link
                 href="/contact?product=baking-powder-15g&pack=15g"
-                className="group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#FBB040] text-[#0B2149] font-bold text-xs sm:text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-sm"
+                className="btn-luxury group min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#FBB040] text-[#0B2149] font-bold text-xs sm:text-sm hover:bg-[#F59E0B] active:scale-[0.985] shadow-sm"
               >
                 <span>Order / Quote 15 g Special</span>
                 <ArrowUpRightIcon className="w-4 h-4" />

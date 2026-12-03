@@ -248,7 +248,7 @@ export function SingleCategoryShowcase({
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href={`/products/${product.slug}`}
-                  className="group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#FBB040] text-[#0B2149] text-xs sm:text-sm font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-xs"
+                  className="btn-luxury group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#FBB040] text-[#0B2149] text-xs sm:text-sm font-bold hover:bg-[#F59E0B] active:scale-[0.985] shadow-xs"
                 >
                   <span>Full Specifications</span>
                   <ArrowRightIcon className="w-4 h-4" />
@@ -354,7 +354,7 @@ export function SingleCategoryShowcase({
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href={`/products/${product.slug}`}
-                className={`group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold active:scale-[0.985] transition-all shadow-xs ${theme.primaryBtn}`}
+                className={`btn-luxury group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold active:scale-[0.985] shadow-xs ${theme.primaryBtn}`}
               >
                 <span>Inspect Packaging &amp; Specs</span>
                 <ArrowRightIcon className={`w-4 h-4 ${theme.primaryBtnIcon}`} />

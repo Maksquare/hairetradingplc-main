@@ -120,7 +120,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all shadow-xs hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+              className="btn-luxury group inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] shadow-xs hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#2563EB]"
             >
               <span>Make an Inquiry</span>
               <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />

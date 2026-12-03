@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
+import { formatTelHref, getConfirmedEmail, parsePhoneNumbers } from '@/lib/formatters';
 import {
   MailIcon,
   PhoneIcon,
@@ -30,6 +31,8 @@ export default async function ContactPage() {
     name: p.name,
     slug: p.slug,
   }));
+  const phoneNumbers = parsePhoneNumbers(settings.phone);
+  const confirmedEmail = getConfirmedEmail(settings.email);
 
   return (
     <>
@@ -87,7 +90,17 @@ export default async function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Phone Line</p>
-                      <p className="text-[#475569] break-words">{settings.phone}</p>
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">
+                        {phoneNumbers.map((num) => (
+                          <a
+                            key={num}
+                            href={formatTelHref(num)}
+                            className="text-[#0B2149] hover:text-[#D94E1B] underline decoration-[#CBD5E1] hover:decoration-[#D94E1B] transition-colors font-medium py-0.5"
+                          >
+                            {num}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
@@ -97,7 +110,16 @@ export default async function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Commercial Email</p>
-                      <p className="text-[#475569] break-all sm:break-words">{settings.email}</p>
+                      {confirmedEmail ? (
+                        <a
+                          href={`mailto:${confirmedEmail}`}
+                          className="text-[#2563EB] hover:text-[#0B2149] underline break-all sm:break-words transition-colors"
+                        >
+                          {confirmedEmail}
+                        </a>
+                      ) : (
+                        <p className="text-[#475569] break-all sm:break-words">{settings.email}</p>
+                      )}
                     </div>
                   </div>
 

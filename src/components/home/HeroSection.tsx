@@ -40,7 +40,7 @@ export function HeroSection({
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+      const tl = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'transform,opacity' } });
 
       tl.from(originRef.current, {
         opacity: 0,
@@ -127,6 +127,7 @@ export function HeroSection({
             stroke="#75ABFF"
             strokeWidth="1"
             strokeDasharray="4 9"
+            className="hero-orbit-ring"
           />
           <circle cx="300" cy="300" r="196" stroke="#FBB040" strokeWidth="1.25" />
         </svg>
@@ -179,7 +180,7 @@ export function HeroSection({
             <div ref={ctaRef} className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
               <Link
                 href="/products"
-                className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] hover:-translate-y-0.5 active:scale-[0.985] active:bg-[#D97706] transition-all shadow-md hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+                className="btn-luxury group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] hover:-translate-y-0.5 active:scale-[0.985] active:bg-[#D97706] shadow-md hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
               >
                 <span>Explore Full Catalog</span>
                 <ArrowUpRightIcon className="w-4 h-4" />

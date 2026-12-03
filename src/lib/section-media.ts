@@ -1,3 +1,5 @@
+import { sortPackagingOptionsByWeight } from '@/lib/formatters';
+
 export type SectionImageKey =
   | 'packaging_spotlight_1'
   | 'packaging_spotlight_2'
@@ -341,17 +343,18 @@ export interface SliderSourceProduct {
   primaryImage: string;
 }
 
+export const SPOTLIGHT_CARD_TARGETS = [
+  '/products/baking-powder-15g',
+  '/products/baking-powder-100g',
+  '/products/baking-powder-500g',
+] as const;
+
 function formatSliderPackBadge(product: SliderSourceProduct): string {
   if (!product.packagingOptions || product.packagingOptions.length === 0) {
     return 'Haire Trading PLC';
   }
   if (product.packagingOptions.length > 1) {
-    const parseGrams = (val: string) => {
-      const m = val.match(/\d+/);
-      return m ? Number(m[0]) : 9999;
-    };
-    return [...product.packagingOptions]
-      .sort((a, b) => parseGrams(a.size) - parseGrams(b.size))
+    return sortPackagingOptionsByWeight(product.packagingOptions)
       .map((o) => o.size)
       .join(' • ');
   }
@@ -482,9 +485,9 @@ export function buildHeroSliderItems(
   // 3. Only append spotlight visuals when they introduce a genuinely distinct photo/pack
   if (sectionMedia) {
     const spotlightTargets: Array<{ key: SectionImageKey; linkUrl: string }> = [
-      { key: 'packaging_spotlight_1', linkUrl: '/products/baking-powder-15g' },
-      { key: 'packaging_spotlight_2', linkUrl: '/products/baking-powder-100g' },
-      { key: 'packaging_spotlight_3', linkUrl: '/products/baking-powder-500g' },
+      { key: 'packaging_spotlight_1', linkUrl: SPOTLIGHT_CARD_TARGETS[0] },
+      { key: 'packaging_spotlight_2', linkUrl: SPOTLIGHT_CARD_TARGETS[1] },
+      { key: 'packaging_spotlight_3', linkUrl: SPOTLIGHT_CARD_TARGETS[2] },
     ];
     for (const { key: k, linkUrl } of spotlightTargets) {
       const slot = sectionMedia[k];

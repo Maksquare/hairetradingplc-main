@@ -126,7 +126,14 @@ export default async function ProductDetailPage({
                 Products
               </Link>
               <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
-              <span className="font-semibold text-[#0B2149] truncate max-w-[220px] sm:max-w-none" aria-current="page">
+              <Link
+                href={`/products#${product.categorySlug}`}
+                className="hover:text-[#0B2149] transition-colors py-0.5 truncate max-w-[140px] sm:max-w-none"
+              >
+                {product.categoryName}
+              </Link>
+              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
+              <span className="font-semibold text-[#0B2149] truncate max-w-[200px] sm:max-w-none" aria-current="page">
                 {product.name}
               </span>
             </nav>

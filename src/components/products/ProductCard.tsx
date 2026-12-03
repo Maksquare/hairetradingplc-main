@@ -44,7 +44,7 @@ export function ProductCard({
 
   return (
     <div
-      className={`group relative h-full flex flex-col bg-white border rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+      className={`card-luxury group relative h-full flex flex-col bg-white border rounded-2xl overflow-hidden ${
         isSpecial15gProduct
           ? 'border-[#FBB040] ring-1 ring-[#FBB040]/40'
           : slug.startsWith('baking-powder')
@@ -77,7 +77,7 @@ export function ProductCard({
 
       {/* Uniform Square Product Image Frame */}
       <div className="relative h-52 sm:h-60 w-full px-5 sm:px-6 py-4 flex items-center justify-center bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF]/60 border-y border-[#E2E8F0]/60 overflow-hidden shrink-0">
-        <div className="relative w-40 h-40 sm:w-48 sm:h-48 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg">
+        <div className="relative w-40 h-40 sm:w-48 sm:h-48 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045] group-hover:-translate-y-1 drop-shadow-lg">
           <Image
             src={imageUrl}
             alt={imageAlt || `${name} packaging format from Haire Trading PLC`}

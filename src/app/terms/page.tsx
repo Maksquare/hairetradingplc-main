@@ -1,7 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { ArrowRightIcon } from '@/components/icons/AppIcons';
 
 export const metadata: Metadata = {
   title: 'Terms of Commercial Supply | Haire Trading PLC',
@@ -49,11 +51,18 @@ export default function TermsPage() {
               </p>
             </section>
 
-            <section className="space-y-2">
+            <section className="space-y-3">
               <h2 className="font-serif text-xl font-bold text-[#0B2149]">4. Inquiries &amp; Quotations</h2>
               <p>
                 Quoted volume pricing tiers, carton minimum order quantities (MOQ), and delivery schedules are confirmed by our sales department based on current inventory and dispatch logistics.
               </p>
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2149] hover:text-[#D94E1B] transition-colors"
+              >
+                <span>Request Commercial Terms &amp; Quotation</span>
+                <ArrowRightIcon className="w-4 h-4 text-[#D94E1B]" />
+              </Link>
             </section>
           </div>
         </div>

@@ -105,6 +105,15 @@ body {
   }
 }
 
+@keyframes hero-orbit-drift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes drawer-slide-in {
   from {
     opacity: 0;
@@ -199,6 +208,54 @@ label:hover .icon-lift-up {
   animation: shimmer-sweep 1.5s ease-in-out infinite;
 }
 
+/* Luxury surface interactions & diagonal specular sheen */
+.hero-orbit-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-orbit-drift 90s linear infinite;
+}
+
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.btn-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 85%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-luxury:hover::after {
+  transform: translateX(260%) skewX(-18deg);
+}
+
+.card-luxury {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease;
+}
+
+.card-luxury:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -16px rgba(11, 33, 73, 0.14),
+    0 4px 12px -4px rgba(11, 33, 73, 0.06);
+}
+
 /* Accessible visible focus states */
 a:focus-visible,
 button:focus-visible,
@@ -224,8 +281,14 @@ select:focus-visible {
   .icon-nudge-r,
   .icon-nudge-l,
   .icon-lift-up,
-  .icon-emblem {
+  .icon-emblem,
+  .card-luxury:hover,
+  .btn-luxury::after {
     transform: none !important;
+  }
+
+  .hero-orbit-ring {
+    animation: none !important;
   }
 }
 

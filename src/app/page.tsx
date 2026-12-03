@@ -10,6 +10,7 @@ import { PortfolioDispatchCard } from '@/components/products/PortfolioDispatchCa
 import { BakingPowderSpecialBanner } from '@/components/products/BakingPowderSpecialBanner';
 import { getPublishedProducts } from '@/lib/services/products';
 import { getSiteSettings } from '@/lib/services/settings';
+import { SPOTLIGHT_CARD_TARGETS } from '@/lib/section-media';
 import {
   CheckCircleIcon,
   ArrowRightIcon,
@@ -125,12 +126,7 @@ export default async function HomePage() {
               {/* Left Column: 3 Individual Baking Powder Spotlight Cards */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
                 {spotlightCards.map((card, idx) => {
-                  const targetSlugs = [
-                    '/products/baking-powder-15g',
-                    '/products/baking-powder-100g',
-                    '/products/baking-powder-500g',
-                  ];
-                  const href = targetSlugs[idx] || '/products/baking-powder-15g';
+                  const href = SPOTLIGHT_CARD_TARGETS[idx] || SPOTLIGHT_CARD_TARGETS[0];
                   const isSpecialCard = idx === 0;
                   return (
                     <Link
@@ -218,7 +214,7 @@ export default async function HomePage() {
                 <div className="pt-2">
                   <Link
                     href="/products/baking-powder-15g"
-                    className="group min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
+                    className="btn-luxury group min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985]"
                   >
                     <span>Explore 15 g Special Baking Powder</span>
                     <ArrowRightIcon className="w-4 h-4" />
@@ -389,7 +385,7 @@ export default async function HomePage() {
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                     <Link
                       href="/contact"
-                      className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-md hover:shadow-lg"
+                      className="btn-luxury group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] shadow-md hover:shadow-lg"
                     >
                       <span>Submit Business Inquiry</span>
                       <ArrowRightIcon className="w-4 h-4" />
