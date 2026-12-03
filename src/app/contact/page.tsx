@@ -35,18 +35,18 @@ export default async function ContactPage() {
     <>
       <Navbar />
 
-      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
+      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-16 sm:pb-24">
         {/* Page Hero */}
-        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-14 border-b border-[#E2E8F0]">
+        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-10 pb-10 sm:pt-16 sm:pb-14 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+            <div className="max-w-3xl space-y-3 sm:space-y-4">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
                 Commercial Inquiries
               </span>
-              <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2149] leading-tight">
                 Contact Our Commercial Sales Team
               </h1>
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
                 Connect directly with Haire Trading PLC for bulk ingredient pricing, custom wholesale carton orders, specification sheets, and supply agreements in Ethiopia.
               </p>
             </div>
@@ -54,8 +54,8 @@ export default async function ContactPage() {
         </section>
 
         {/* Form and Contact Details Grid */}
-        <section className="pt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <section className="pt-8 sm:pt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             {/* Left Column: Interactive Contact Form */}
             <div className="lg:col-span-7">
               <div className="mb-6 space-y-1">
@@ -73,10 +73,10 @@ export default async function ContactPage() {
             </div>
 
             {/* Right Column: Direct Contact Details & Commercial Guidance */}
-            <div className="lg:col-span-5 space-y-8">
+            <div className="lg:col-span-5 space-y-6 sm:space-y-8">
               {/* Direct Channels Card */}
-              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 space-y-6 shadow-xs">
-                <h3 className="font-serif text-xl font-bold text-[#0B2149] border-b border-[#E2E8F0] pb-3">
+              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xs">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0B2149] border-b border-[#E2E8F0] pb-3">
                   Direct Office Channels
                 </h3>
 
@@ -85,9 +85,9 @@ export default async function ContactPage() {
                     <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
                       <PhoneIcon className="w-4 h-4 text-[#D94E1B]" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Phone Line</p>
-                      <p className="text-[#475569]">{settings.phone}</p>
+                      <p className="text-[#475569] break-words">{settings.phone}</p>
                     </div>
                   </div>
 
@@ -95,9 +95,9 @@ export default async function ContactPage() {
                     <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
                       <MailIcon className="w-4 h-4 text-[#2563EB]" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Commercial Email</p>
-                      <p className="text-[#475569]">{settings.email}</p>
+                      <p className="text-[#475569] break-all sm:break-words">{settings.email}</p>
                     </div>
                   </div>
 
@@ -105,9 +105,9 @@ export default async function ContactPage() {
                     <div className="w-8 h-8 rounded-lg bg-[#FFF4E0] border border-[#FBB040]/40 flex items-center justify-center shrink-0">
                       <MapPinIcon className="w-4 h-4 text-[#D94E1B]" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Facility Location</p>
-                      <p className="text-[#475569]">{settings.address}</p>
+                      <p className="text-[#475569] break-words">{settings.address}</p>
                     </div>
                   </div>
 
@@ -115,16 +115,16 @@ export default async function ContactPage() {
                     <div className="w-8 h-8 rounded-lg bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center shrink-0">
                       <ClockIcon className="w-4 h-4 text-[#2563EB]" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-bold text-[#0B2149]">Operating Hours</p>
-                      <p className="text-[#475569]">{settings.businessHours}</p>
+                      <p className="text-[#475569] break-words">{settings.businessHours}</p>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Wholesale Inquiry Guidance */}
-              <div className="bg-[#0B2149] text-[#F8FAFC] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+              <div className="bg-[#0B2149] text-[#F8FAFC] rounded-2xl p-5 sm:p-8 space-y-4 shadow-sm">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#FBB040]">
                   Ordering Information
                 </span>

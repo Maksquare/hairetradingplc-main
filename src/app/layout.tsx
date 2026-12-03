@@ -22,6 +22,7 @@ export const viewport: Viewport = {
   themeColor: "#0B2149",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -65,7 +66,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${sansFont.variable} ${serifFont.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col font-sans bg-[#F8FAFC] text-[#0F172A] selection:bg-[#FDE68A] selection:text-[#0B2149]">
+      <body className="min-h-screen flex flex-col font-sans bg-[#F8FAFC] text-[#0F172A] selection:bg-[#FDE68A] selection:text-[#0B2149] overflow-x-clip">
         <SiteBrandProvider logoUrl={logoSlot.imageUrl} logoAlt={logoSlot.alt}>
           {children}
         </SiteBrandProvider>

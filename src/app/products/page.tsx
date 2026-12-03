@@ -57,35 +57,35 @@ export default async function ProductsPage() {
     <>
       <Navbar />
 
-      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
-        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-14 border-b border-[#E2E8F0]">
+      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-16 sm:pb-24">
+        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-10 pb-10 sm:pt-16 sm:pb-14 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
               className={
                 catalogBanner.imageUrl
-                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center'
                   : ''
               }
             >
-              <div className={catalogBanner.imageUrl ? 'lg:col-span-7 space-y-4' : 'max-w-3xl space-y-4'}>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+              <div className={catalogBanner.imageUrl ? 'lg:col-span-7 space-y-3 sm:space-y-4' : 'max-w-3xl space-y-3 sm:space-y-4'}>
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
                   Product Catalog
                 </span>
-                <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2149] leading-tight">
                   Haire Trading PLC Ingredients &amp; Packaging Range
                 </h1>
-                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
                   Manufactured and packed in Addis Ababa, Ethiopia for commercial bakeries, food producers, wholesale distributors, and everyday culinary kitchens.
                 </p>
 
                 {/* Category Quick-Jump Navigation */}
                 {categories.length > 1 && (
-                  <div className="pt-3 flex flex-wrap items-center gap-2.5">
+                  <div className="pt-2 sm:pt-3 flex flex-wrap items-center gap-2 sm:gap-2.5">
                     {categories.map((cat, idx) => (
                       <a
                         key={cat.slug}
                         href={`#${cat.slug}`}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] transition-colors shadow-2xs"
+                        className="min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-[0.98] transition-all shadow-2xs"
                       >
                         <span className="text-[#D94E1B] font-bold">0{idx + 1}</span>
                         <span>{cat.name}</span>
@@ -119,16 +119,16 @@ export default async function ProductsPage() {
           <section
             key={cat.slug}
             id={cat.slug}
-            className={`pt-14 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24 ${
+            className={`pt-10 pb-8 sm:pt-14 sm:pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20 sm:scroll-mt-24 ${
               idx > 0 ? 'border-t border-[#E2E8F0]' : ''
             }`}
           >
-            <div className="mb-10">
+            <div className="mb-6 sm:mb-10">
               <SectionHeading
                 eyebrow={`Category 0${idx + 1}`}
                 title={cat.name}
                 description={categoryDescriptions[cat.slug] || ''}
-                tone={cat.slug === 'starches' ? 'harvest' : 'brand'}
+                tone={cat.slug === 'starches-thickeners' || cat.slug === 'starches' ? 'harvest' : 'brand'}
               />
             </div>
 
@@ -139,7 +139,7 @@ export default async function ProductsPage() {
               />
             ) : (
               <div
-                className={`grid grid-cols-1 gap-8 ${
+                className={`grid grid-cols-1 gap-6 sm:gap-8 ${
                   cat.items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'
                 }`}
               >
@@ -164,13 +164,13 @@ export default async function ProductsPage() {
         ))}
 
         {/* Inquiry Callout Card */}
-        <section className="pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-[#2563EB]/25 rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+        <section className="pt-6 sm:pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white border border-[#2563EB]/25 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-5 sm:gap-6 shadow-sm">
             <div className="space-y-2 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-[#D94E1B]">
                 Wholesale &amp; Distribution Inquiries
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[#0B2149]">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B2149]">
                 Need Bulk Carton Quantities or Wholesale Pricing?
               </h3>
               <p className="text-sm text-[#475569]">
@@ -179,7 +179,7 @@ export default async function ProductsPage() {
             </div>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0 shadow-xs"
+              className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shrink-0 shadow-xs"
             >
               <span>Submit Commercial Inquiry</span>
               <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />

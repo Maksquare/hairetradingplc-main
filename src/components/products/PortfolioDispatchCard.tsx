@@ -62,7 +62,7 @@ export function PortfolioDispatchCard({
       />
 
       {/* Top Bar — matched height to ProductCard */}
-      <div className="px-6 pt-5 pb-3 min-h-[52px] flex items-center justify-between gap-2 relative z-10">
+      <div className="px-5 pt-4 pb-2.5 sm:px-6 sm:pt-5 sm:pb-3 min-h-[46px] sm:min-h-[52px] flex items-center justify-between gap-2 relative z-10">
         <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#FBB040] truncate">
           Direct Supply Desk
         </span>
@@ -72,8 +72,8 @@ export function PortfolioDispatchCard({
         </span>
       </div>
 
-      {/* Middle Panel (h-60) — Brand Crest + Verified Pack Size Quick-Reference */}
-      <div className="relative h-60 w-full px-6 py-4 flex flex-col justify-between bg-[#071633]/45 border-y border-[#1E468A]/80 overflow-hidden shrink-0 z-10">
+      {/* Middle Panel — Brand Crest + Verified Pack Size Quick-Reference */}
+      <div className="relative min-h-[13.5rem] sm:h-60 w-full px-5 sm:px-6 py-4 flex flex-col justify-between gap-3 bg-[#071633]/45 border-y border-[#1E468A]/80 overflow-hidden shrink-0 z-10">
         <div className="flex items-center justify-between gap-2">
           <div className="bg-white rounded-lg px-2.5 py-1 shadow-xs">
             <div className="relative h-6 w-9">
@@ -93,12 +93,12 @@ export function PortfolioDispatchCard({
         </div>
 
         {/* 2x2 Interactive Pack Reference Grid */}
-        <div className="grid grid-cols-2 gap-2.5 my-auto pt-2">
+        <div className="grid grid-cols-2 gap-2.5 my-auto pt-1 sm:pt-2">
           {packTiles.map((item) => (
             <Link
               key={item.id}
               href={`/products/${item.slug}`}
-              className="group/tile rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] hover:-translate-y-0.5 active:scale-[0.985] p-2.5 transition-all"
+              className="group/tile min-h-[52px] rounded-xl bg-[#14356B]/75 border border-[#1E468A] hover:border-[#FBB040]/80 hover:bg-[#14356B] hover:-translate-y-0.5 active:scale-[0.985] p-2.5 transition-all flex flex-col justify-center"
             >
               <span className="block text-[11px] font-bold text-[#FBB040] group-hover/tile:text-white transition-colors truncate">
                 {getCompactPackLabel(item)}
@@ -112,29 +112,29 @@ export function PortfolioDispatchCard({
       </div>
 
       {/* Card Content & Direct Sales Action — matched vertical rhythm to ProductCard */}
-      <div className="p-6 flex-1 flex flex-col relative z-10">
-        <div className="space-y-2 mb-5">
-          <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#F8FAFC] min-h-[3.5rem]">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col relative z-10">
+        <div className="space-y-2 mb-4 sm:mb-5">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#F8FAFC] sm:min-h-[3.5rem]">
             Wholesale Cartons &amp; Bakery Supply
           </h3>
-          <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed min-h-[3.75rem]">
+          <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed sm:min-h-[3.75rem]">
             Direct pricing and nationwide dispatch support from Addis Ababa for bakeries, wholesalers, and retail stores.
           </p>
         </div>
 
         {/* Direct Phone Line Pills — matched height to ProductCard packaging block */}
-        <div className="mt-auto pt-4 border-t border-[#1E468A]/80 space-y-2 min-h-[84px]">
+        <div className="mt-auto pt-3.5 sm:pt-4 border-t border-[#1E468A]/80 space-y-2 sm:min-h-[84px]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
             <PhoneIcon className="w-3.5 h-3.5 text-[#FBB040]" />
             <span>Commercial Sales Lines:</span>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2 sm:gap-1.5">
             {phones.map((num) => (
               <a
                 key={num}
                 href={`tel:${num.replace(/\s+/g, '')}`}
-                className="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] transition-colors"
+                className="inline-flex items-center min-h-[36px] px-3 py-1.5 sm:px-2.5 sm:py-1 rounded text-[11px] font-semibold bg-[#14356B] border border-[#1E468A] text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] transition-colors"
               >
                 {num}
               </a>
@@ -145,7 +145,7 @@ export function PortfolioDispatchCard({
         {/* Action Link Footer */}
         <Link
           href="/contact"
-          className="group/cta pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-[#FBB040] hover:text-white border-t border-[#1E468A]/80 transition-colors"
+          className="group/cta pt-3.5 mt-3.5 sm:pt-4 sm:mt-4 min-h-[44px] flex items-center justify-between text-xs font-semibold text-[#FBB040] hover:text-white border-t border-[#1E468A]/80 transition-colors"
         >
           <span>Request Commercial Quotation</span>
           <span className="w-7 h-7 rounded-full bg-[#FBB040] text-[#0B2149] flex items-center justify-center group-hover/cta:bg-white group-hover/cta:scale-105 transition-all duration-200">

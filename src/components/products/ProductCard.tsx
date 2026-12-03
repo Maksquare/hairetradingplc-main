@@ -43,7 +43,7 @@ export function ProductCard({
       }`}
     >
       {/* Uniform Top Bar */}
-      <div className="px-6 pt-5 pb-3 min-h-[52px] flex items-center justify-between gap-2">
+      <div className="px-5 pt-4 pb-2.5 sm:px-6 sm:pt-5 sm:pb-3 min-h-[46px] sm:min-h-[52px] flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#D94E1B] truncate">
           {categoryName}
         </span>
@@ -56,34 +56,34 @@ export function ProductCard({
       </div>
 
       {/* Uniform Square Product Image Frame */}
-      <div className="relative h-60 w-full px-6 py-4 flex items-center justify-center bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF]/60 border-y border-[#E2E8F0]/60 overflow-hidden shrink-0">
-        <div className="relative w-48 h-48 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg">
+      <div className="relative h-52 sm:h-60 w-full px-5 sm:px-6 py-4 flex items-center justify-center bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF]/60 border-y border-[#E2E8F0]/60 overflow-hidden shrink-0">
+        <div className="relative w-40 h-40 sm:w-48 sm:h-48 transition-transform duration-500 group-hover:scale-105 drop-shadow-lg">
           <Image
             src={imageUrl}
             alt={imageAlt || `${name} packaging format from Haire Trading PLC`}
             fill
             className="object-contain"
-            sizes="192px"
+            sizes="(max-width: 640px) 160px, 192px"
           />
         </div>
       </div>
 
       {/* Card Content & Details */}
-      <div className="p-6 flex-1 flex flex-col">
-        <div className="space-y-2 mb-5">
-          <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#0B2149] group-hover:text-[#2563EB] transition-colors line-clamp-2 min-h-[3.5rem]">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col">
+        <div className="space-y-2 mb-4 sm:mb-5">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#0B2149] group-hover:text-[#2563EB] transition-colors line-clamp-2 sm:min-h-[3.5rem]">
             <Link href={`/products/${slug}`} className="focus:outline-hidden">
               <span className="absolute inset-0" aria-hidden="true" />
               {name}
             </Link>
           </h3>
-          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3 min-h-[3.75rem]">
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed line-clamp-3 sm:min-h-[3.75rem]">
             {shortDescription}
           </p>
         </div>
 
         {/* Packaging Highlights */}
-        <div className="mt-auto pt-4 border-t border-[#E2E8F0] space-y-2 min-h-[84px]">
+        <div className="mt-auto pt-3.5 sm:pt-4 border-t border-[#E2E8F0] space-y-2 sm:min-h-[84px]">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2149]">
             <PackageIcon className="w-3.5 h-3.5 text-[#D94E1B]" />
             <span>Packaging Formats:</span>
@@ -115,7 +115,7 @@ export function ProductCard({
         </div>
 
         {/* Action Link Footer */}
-        <div className="pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-[#0B2149] border-t border-[#E2E8F0]/70">
+        <div className="pt-3.5 mt-3.5 sm:pt-4 sm:mt-4 min-h-[44px] flex items-center justify-between text-xs font-semibold text-[#0B2149] border-t border-[#E2E8F0]/70">
           <span>View Specifications &amp; Inquire</span>
           <div className="w-7 h-7 rounded-full bg-[#EEF4FF] border border-[#CBD5E1] flex items-center justify-center text-[#0B2149] group-hover:bg-[#0B2149] group-hover:border-[#0B2149] group-hover:text-[#FBB040] group-hover:scale-105 transition-all duration-200">
             <ArrowUpRightIcon className="w-4 h-4" />

@@ -43,12 +43,12 @@ export function SectionHeading({
   const resolved = HEADING_TONES[tone];
 
   return (
-    <div className={`space-y-3 ${isCenter ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} ${className}`}>
+    <div className={`space-y-2.5 sm:space-y-3 ${isCenter ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'} ${className}`}>
       {eyebrow && (
         <div className={`flex items-center gap-2 ${isCenter ? 'justify-center' : ''}`}>
           {isCenter && <span className={`h-px w-6 ${light ? 'bg-[#FBB040]' : resolved.bar}`} />}
           <span
-            className={`text-xs font-bold uppercase tracking-[0.2em] ${
+            className={`text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] ${
               light ? 'text-[#FBB040]' : resolved.eyebrow
             }`}
           >
@@ -58,7 +58,7 @@ export function SectionHeading({
         </div>
       )}
       <h2
-        className={`font-serif text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15] ${
+        className={`font-serif text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.16] sm:leading-[1.15] ${
           light ? 'text-[#F8FAFC]' : resolved.title
         }`}
       >
@@ -66,7 +66,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`text-base md:text-lg leading-relaxed ${
+          className={`text-sm sm:text-base md:text-lg leading-relaxed ${
             light ? 'text-[#CBD5E1]' : resolved.description
           }`}
         >

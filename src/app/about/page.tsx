@@ -29,25 +29,25 @@ export default async function AboutPage() {
     <>
       <Navbar />
 
-      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
+      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-16 sm:pb-24">
         {/* Page Hero */}
-        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-16 pb-16 border-b border-[#E2E8F0]">
+        <section className="bg-gradient-to-b from-[#F8FAFC] to-[#EEF4FF] pt-10 pb-10 sm:pt-16 sm:pb-16 border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div
               className={
                 aboutHeroImage.imageUrl
-                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center'
                   : ''
               }
             >
-              <div className={aboutHeroImage.imageUrl ? 'lg:col-span-7 space-y-4' : 'max-w-3xl space-y-4'}>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
+              <div className={aboutHeroImage.imageUrl ? 'lg:col-span-7 space-y-3 sm:space-y-4' : 'max-w-3xl space-y-3 sm:space-y-4'}>
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#D94E1B]">
                   Corporate Profile
                 </span>
-                <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#0B2149]">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2149] leading-tight">
                   Supplying Consistent Food Ingredients to Ethiopia’s Baking Sector
                 </h1>
-                <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
                   Haire Trading PLC operates as a specialized supplier and manufacturer of food ingredients, focusing on leavening formulations and pure functional starches that commercial food businesses rely on every single day.
                 </p>
               </div>
@@ -70,8 +70,8 @@ export default async function AboutPage() {
         </section>
 
         {/* Company Overview & Operational Focus */}
-        <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section className="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <SectionHeading
                 eyebrow="Our Background"
@@ -146,13 +146,13 @@ export default async function AboutPage() {
         </section>
 
         {/* Quality & Sourcing Philosophy (Anchor ID #quality) */}
-        <section id="quality" className="py-16 bg-[#0B2149] text-[#F8FAFC] scroll-mt-24">
+        <section id="quality" className="py-12 sm:py-16 bg-[#0B2149] text-[#F8FAFC] scroll-mt-20 sm:scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-12 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
+            <div className="max-w-3xl mb-8 sm:mb-12 space-y-3">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
                 Quality Philosophy
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F8FAFC]">
                 Our Sourcing, Packaging &amp; Hygiene Standards
               </h2>
               <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
@@ -160,7 +160,7 @@ export default async function AboutPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8">
               <div className="group bg-[#14356B] border border-[#1E468A] hover:border-[#FBB040]/50 rounded-2xl p-6 space-y-3 transition-all duration-200 hover:-translate-y-0.5">
                 <div className="w-10 h-10 rounded-lg bg-[#071633] text-[#FBB040] flex items-center justify-center">
                   <ShieldCheckIcon className="w-5 h-5" />

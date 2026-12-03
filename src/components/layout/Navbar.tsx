@@ -58,28 +58,28 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16 md:h-20 gap-2">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-md py-1"
+            className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-2 focus-visible:outline-[#2563EB] rounded-md py-1 min-w-0"
             aria-label="Haire Trading PLC Homepage"
           >
-            <div className="relative h-12 w-[68px] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
+            <div className="relative h-9 w-12 sm:h-12 sm:w-[68px] shrink-0 flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]">
               <Image
                 src={logoUrl}
                 alt={logoAlt}
                 fill
-                sizes="68px"
+                sizes="(max-width: 640px) 48px, 68px"
                 priority
                 className="object-contain"
               />
             </div>
-            <div className="flex flex-col border-l border-[#E2E8F0] pl-3">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#0B2149] leading-none">
-                HAIRE <span className="font-sans font-semibold text-[#D94E1B] text-sm sm:text-base tracking-wider">TRADING</span>
+            <div className="flex flex-col border-l border-[#E2E8F0] pl-2.5 sm:pl-3 min-w-0">
+              <span className="font-serif text-base sm:text-xl font-bold tracking-tight text-[#0B2149] leading-none truncate">
+                HAIRE <span className="font-sans font-semibold text-[#D94E1B] text-xs sm:text-base tracking-wider">TRADING</span>
               </span>
-              <span className="text-[10px] uppercase tracking-[0.18em] font-semibold text-[#475569] mt-1">
+              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold text-[#475569] mt-0.5 sm:mt-1 truncate">
                 Food Ingredients PLC
               </span>
             </div>
@@ -128,11 +128,11 @@ export function Navbar() {
           </div>
 
           {/* Mobile Menu Hamburger */}
-          <div className="flex md:hidden">
+          <div className="flex md:hidden shrink-0">
             <button
               type="button"
               onClick={() => setOpenPath(isOpen ? null : pathname)}
-              className="p-2.5 rounded-md text-[#0B2149] hover:bg-[#EEF4FF] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+              className="min-w-[44px] min-h-[44px] p-2 rounded-md text-[#0B2149] hover:bg-[#EEF4FF] active:scale-95 inline-flex items-center justify-center transition-all focus-visible:outline-2 focus-visible:outline-[#2563EB] cursor-pointer"
               aria-label={isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={isOpen}
             >
@@ -175,7 +175,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpenPath(null)}
-              className="fixed inset-0 top-20 bg-[#071633]/40 backdrop-blur-xs z-40 md:hidden"
+              className="fixed inset-0 top-16 md:top-20 bg-[#071633]/40 backdrop-blur-xs z-40 md:hidden"
               aria-hidden="true"
             />
             <motion.div
@@ -183,9 +183,9 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-20 left-0 right-0 bg-white border-b border-[#E2E8F0] shadow-xl z-50 md:hidden px-6 py-6"
+              className="absolute top-16 md:top-20 left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white border-b border-[#E2E8F0] shadow-xl z-50 md:hidden px-4 sm:px-6 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
             >
-              <nav className="flex flex-col space-y-2" aria-label="Mobile Navigation">
+              <nav className="flex flex-col space-y-1.5" aria-label="Mobile Navigation">
                 {NAV_ITEMS.map((item) => {
                   const isActive =
                     item.href === '/'
@@ -197,7 +197,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenPath(null)}
-                      className={`px-3 py-2.5 text-base rounded-md font-medium transition-colors ${
+                      className={`min-h-[44px] flex items-center px-3.5 py-2.5 text-base rounded-md font-medium transition-colors ${
                         isActive
                           ? 'bg-[#EEF4FF] text-[#0B2149] font-semibold'
                           : 'text-[#475569] hover:text-[#0B2149] hover:bg-[#EEF4FF]/60'
@@ -207,11 +207,11 @@ export function Navbar() {
                     </Link>
                   );
                 })}
-                <div className="pt-4 border-t border-[#E2E8F0] flex flex-col gap-3">
+                <div className="pt-3 mt-1 border-t border-[#E2E8F0] flex flex-col gap-3">
                   <Link
                     href="/contact"
                     onClick={() => setOpenPath(null)}
-                    className="group flex items-center justify-center gap-2 w-full py-3 px-4 rounded-md bg-[#0B2149] text-[#F8FAFC] font-semibold text-center text-sm shadow-xs active:scale-[0.985] transition-transform"
+                    className="group min-h-[48px] flex items-center justify-center gap-2 w-full py-3 px-4 rounded-md bg-[#0B2149] text-[#F8FAFC] font-semibold text-center text-sm shadow-xs active:scale-[0.985] transition-transform"
                   >
                     <span>Submit Business Inquiry</span>
                     <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />

@@ -89,20 +89,20 @@ export default async function ProductDetailPage({
 
       <Navbar />
 
-      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-24">
+      <main id="main-content" className="flex-1 bg-[#F8FAFC] pb-16 sm:pb-24">
         {/* Breadcrumbs */}
-        <div className="bg-white border-b border-[#E2E8F0] py-3.5">
+        <div className="bg-white border-b border-[#E2E8F0] py-3 sm:py-3.5">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2 text-xs text-[#475569]" aria-label="Breadcrumb">
-              <Link href="/" className="hover:text-[#0B2149] transition-colors">
+            <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#475569]" aria-label="Breadcrumb">
+              <Link href="/" className="hover:text-[#0B2149] transition-colors py-0.5">
                 Home
               </Link>
-              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1]" />
-              <Link href="/products" className="hover:text-[#0B2149] transition-colors">
+              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
+              <Link href="/products" className="hover:text-[#0B2149] transition-colors py-0.5">
                 Products
               </Link>
-              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1]" />
-              <span className="font-semibold text-[#0B2149]" aria-current="page">
+              <CaretRightIcon className="w-3.5 h-3.5 text-[#CBD5E1] shrink-0" />
+              <span className="font-semibold text-[#0B2149] truncate max-w-[220px] sm:max-w-none" aria-current="page">
                 {product.name}
               </span>
             </nav>
@@ -110,9 +110,9 @@ export default async function ProductDetailPage({
         </div>
 
         {/* Product Hero & Specifications Section */}
-        <section className="pt-10 pb-16">
+        <section className="pt-6 pb-12 sm:pt-10 sm:pb-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14">
               {/* Left Column: Interactive Image & Packaging Gallery */}
               <div className="lg:col-span-5 space-y-4">
                 <ProductImageGallery
@@ -147,17 +147,17 @@ export default async function ProductDetailPage({
                     <span className="text-xs font-semibold text-[#475569]">Made / Packed in Ethiopia</span>
                   </div>
 
-                  <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2149]">
+                  <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B2149]">
                     {product.name}
                   </h1>
 
-                  <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+                  <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed">
                     {product.shortDescription}
                   </p>
                 </div>
 
                 {/* Confirmed Packaging Formats */}
-                <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-7 space-y-5 shadow-xs">
+                <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-7 space-y-4 sm:space-y-5 shadow-xs">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                     <div className="group flex items-center gap-2">
                       <PackageIcon className="w-4 h-4 text-[#D94E1B]" />
@@ -229,15 +229,15 @@ export default async function ProductDetailPage({
 
                 {/* Technical Specifications Grid */}
                 {Object.keys(product.specifications).length > 0 && (
-                  <div className="bg-white border border-[#E2E8F0] rounded-2xl p-6 space-y-4">
+                  <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 sm:p-6 space-y-4">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B2149]">
                       Packaging Specifications &amp; Composition
                     </h3>
-                    <div className="divide-y divide-[#E2E8F0] text-xs">
+                    <div className="divide-y divide-[#E2E8F0] text-xs sm:text-sm">
                       {Object.entries(product.specifications).map(([key, val]) => (
-                        <div key={key} className="py-2.5 flex items-center justify-between gap-4">
+                        <div key={key} className="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                           <span className="font-semibold text-[#0B2149] shrink-0">{key}</span>
-                          <span className="text-[#475569] text-right">{val}</span>
+                          <span className="text-[#475569] sm:text-right">{val}</span>
                         </div>
                       ))}
                     </div>
@@ -245,13 +245,13 @@ export default async function ProductDetailPage({
                 )}
 
                 {/* Direct Action Buttons */}
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                   <Link
                     href={`/contact?product=${product.slug}`}
-                    className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shadow-xs"
+                    className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all shadow-xs"
                   >
                     <span>Request Quotation for {product.name}</span>
-                    <ArrowRightIcon className="w-4 h-4 text-[#FBB040]" />
+                    <ArrowRightIcon className="w-4 h-4 text-[#FBB040] shrink-0" />
                   </Link>
 
                   {product.downloadSheetUrl && (
@@ -259,9 +259,9 @@ export default async function ProductDetailPage({
                       href={product.downloadSheetUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-[#EEF4FF] active:scale-[0.985] transition-all"
+                      className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-[#CBD5E1] text-[#0B2149] text-sm font-semibold hover:bg-[#EEF4FF] active:scale-[0.985] transition-all"
                     >
-                      <FileTextIcon className="w-4 h-4 text-[#D94E1B]" />
+                      <FileTextIcon className="w-4 h-4 text-[#D94E1B] shrink-0" />
                       <span>{product.downloadSheetTitle || 'Download Specification Sheet'}</span>
                     </a>
                   )}
@@ -270,8 +270,8 @@ export default async function ProductDetailPage({
             </div>
 
             {/* Full Editorial Description */}
-            <div className="mt-16 pt-12 border-t border-[#E2E8F0] max-w-4xl space-y-4">
-              <h3 className="font-serif text-2xl font-bold text-[#0B2149]">
+            <div className="mt-10 sm:mt-16 pt-8 sm:pt-12 border-t border-[#E2E8F0] max-w-4xl space-y-3 sm:space-y-4">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B2149]">
                 Product Overview &amp; Application Notes
               </h3>
               <div className="text-sm sm:text-base text-[#475569] leading-relaxed space-y-4 whitespace-pre-line">
@@ -281,15 +281,15 @@ export default async function ProductDetailPage({
 
             {/* Related Products Section */}
             {relatedProducts.length > 0 && (
-              <div className="mt-20 pt-12 border-t border-[#E2E8F0]">
-                <h3 className="font-serif text-2xl font-bold text-[#0B2149] mb-8">
+              <div className="mt-12 sm:mt-20 pt-8 sm:pt-12 border-t border-[#E2E8F0]">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B2149] mb-6 sm:mb-8">
                   More Products from Haire Trading PLC
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
                   {relatedProducts.map((p) => (
                     <div
                       key={p.id}
-                      className="bg-white border border-[#E2E8F0] rounded-xl p-6 flex items-center gap-4 hover:border-[#2563EB] transition-colors group"
+                      className="bg-white border border-[#E2E8F0] rounded-xl p-4 sm:p-6 flex items-center gap-4 hover:border-[#2563EB] transition-colors group"
                     >
                       <div className="relative w-20 h-20 shrink-0">
                         <Image

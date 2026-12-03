@@ -330,9 +330,39 @@ function formatSliderPackBadge(product: SliderSourceProduct): string {
   return single.size.toLowerCase().includes('confirm') ? single.formatName : single.size;
 }
 
+const UPLOAD_TIMESTAMP_HASH_REGEX = /-\d{8,14}(?:-[a-f0-9]{6,24})?$/i;
+
+function normalizeAssetPath(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  try {
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return new URL(trimmed).pathname.toLowerCase();
+    }
+  } catch {
+    // Keep normalized string fallback below
+  }
+  return trimmed
+    .split(/[?#]/)[0]
+    .toLowerCase()
+    .replace(/^assets\/uploads\//, '/assets/uploads/');
+}
+
+function getCanonicalAssetStem(rawUrl: string): string {
+  const pathname = normalizeAssetPath(rawUrl);
+  const fileName = pathname.split('/').pop() || '';
+  const withoutExt = fileName.replace(/\.[a-z0-9]+$/i, '');
+  return withoutExt.replace(UPLOAD_TIMESTAMP_HASH_REGEX, '').trim();
+}
+
+function extractPackWeightToken(text: string): string | null {
+  const m = text.toLowerCase().match(/\b(15|100|500|400|10)\s*g\b/);
+  return m ? `${m[1]}g` : null;
+}
+
 /**
- * Combines custom admin Hero Slider slides, every image of every published product,
- * and distinct packaging spotlight images into one deduplicated carousel feed.
+ * Combines custom admin Hero Slider slides, every unique image of every published
+ * product, and distinct spotlight packaging visuals without duplicate images.
  */
 export function buildHeroSliderItems(
   products: SliderSourceProduct[],
@@ -341,11 +371,41 @@ export function buildHeroSliderItems(
 ): HeroCarouselSlide[] {
   const slides: HeroCarouselSlide[] = [];
   const seenUrls = new Set<string>();
+  const seenPaths = new Set<string>();
+  const seenStems = new Set<string>();
+  const seenLinkPackKeys = new Set<string>();
 
-  const pushUnique = (item: HeroCarouselSlide) => {
+  const registerSlideMetadata = (item: HeroCarouselSlide) => {
+    const tokenSource = `${item.alt} ${item.subtitle || ''} ${item.title}`;
+    const packToken = extractPackWeightToken(tokenSource);
+    if (packToken && item.linkUrl) {
+      seenLinkPackKeys.add(`${item.linkUrl}::${packToken}`);
+    }
+  };
+
+  const pushUnique = (item: HeroCarouselSlide, options?: { checkLinkPack?: boolean }) => {
     const url = item.imageUrl.trim();
     if (!url || seenUrls.has(url)) return;
+
+    const normalizedPath = normalizeAssetPath(url);
+    const stem = getCanonicalAssetStem(url);
+
+    if (normalizedPath && seenPaths.has(normalizedPath)) return;
+    if (stem && seenStems.has(stem)) return;
+
+    if (options?.checkLinkPack) {
+      const tokenSource = `${item.alt} ${item.subtitle || ''} ${item.title}`;
+      const packToken = extractPackWeightToken(tokenSource);
+      if (packToken && seenLinkPackKeys.has(`${item.linkUrl}::${packToken}`)) {
+        return;
+      }
+    }
+
     seenUrls.add(url);
+    if (normalizedPath) seenPaths.add(normalizedPath);
+    if (stem) seenStems.add(stem);
+    registerSlideMetadata(item);
+
     slides.push({ ...item, imageUrl: url });
   };
 
@@ -363,7 +423,7 @@ export function buildHeroSliderItems(
     });
   }
 
-  // 2. Include EVERY uploaded image across EVERY published product (not just primaryImage)
+  // 2. Include every unique uploaded image across every published product
   for (const product of products) {
     const packBadge = formatSliderPackBadge(product);
     const productImages =
@@ -390,7 +450,7 @@ export function buildHeroSliderItems(
     }
   }
 
-  // 3. Include any distinct uploaded Spotlight Card images (15g / 100g / 500g showcase)
+  // 3. Only append spotlight visuals when they introduce a genuinely distinct photo/pack
   if (sectionMedia) {
     const spotlightKeys: SectionImageKey[] = [
       'packaging_spotlight_1',
@@ -400,17 +460,20 @@ export function buildHeroSliderItems(
     for (const k of spotlightKeys) {
       const slot = sectionMedia[k];
       if (!slot?.imageUrl) continue;
-      pushUnique({
-        key: `spot-${k}`,
-        title: slot.title || 'SUM Mandazy Packaging',
-        subtitle: slot.description,
-        badge: slot.badge || 'Packaging Spotlight',
-        categoryLabel: 'Packaging Range',
-        linkUrl: '/products/baking-powder',
-        imageUrl: slot.imageUrl,
-        alt: slot.alt || slot.title || 'Packaging Spotlight',
-        source: 'spotlight',
-      });
+      pushUnique(
+        {
+          key: `spot-${k}`,
+          title: slot.title || 'SUM Mandazy Packaging',
+          subtitle: slot.description,
+          badge: slot.badge || 'Packaging Spotlight',
+          categoryLabel: 'Packaging Range',
+          linkUrl: '/products/baking-powder',
+          imageUrl: slot.imageUrl,
+          alt: slot.alt || slot.title || 'Packaging Spotlight',
+          source: 'spotlight',
+        },
+        { checkLinkPack: true }
+      );
     }
   }
 

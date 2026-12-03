@@ -35,18 +35,18 @@ export default async function AdminDashboardLayout({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header className="bg-white border-b border-[#E2E8F0] h-16 px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D94E1B]">
+        <header className="bg-white border-b border-[#E2E8F0] h-16 px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-0 z-30 shadow-2xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#D94E1B] shrink-0">
               Management Platform
             </span>
-            <span className="text-xs text-[#64748B]">•</span>
-            <span className="text-xs font-semibold text-[#0B2149]">
+            <span className="hidden sm:inline text-xs text-[#64748B]">•</span>
+            <span className="hidden sm:inline text-xs font-semibold text-[#0B2149] truncate">
               cPanel Storage &amp; Supabase Database
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <div className="hidden sm:flex flex-col text-right">
               <span className="text-xs font-bold text-[#0B2149]">
                 {currentAdmin.fullName}
@@ -61,7 +61,7 @@ export default async function AdminDashboardLayout({
           </div>
         </header>
 
-        <main className="p-6 sm:p-8 flex-1 max-w-7xl w-full mx-auto">
+        <main className="p-4 sm:p-6 md:p-8 pb-20 lg:pb-8 flex-1 max-w-7xl w-full mx-auto">
           {children}
         </main>
       </div>

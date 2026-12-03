@@ -91,7 +91,7 @@ export function HeroSection({
   return (
     <section
       ref={containerRef}
-      className="relative overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] text-[#F8FAFC] pt-14 pb-20 lg:pt-20 lg:pb-24 border-b border-[#1E468A]"
+      className="relative overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] text-[#F8FAFC] pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24 border-b border-[#1E468A]"
     >
       {heroBannerImage && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -127,34 +127,34 @@ export function HeroSection({
       </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           {/* Left Column: High-Contrast Editorial Narrative */}
-          <div className="lg:col-span-6 space-y-6">
-            <div ref={originRef} className="flex items-center gap-3">
-              <span className="h-0.5 w-8 bg-gradient-to-r from-[#F25C2A] to-[#FBB040]" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#FBB040]">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
+            <div ref={originRef} className="flex items-center gap-2.5 sm:gap-3">
+              <span className="h-0.5 w-6 sm:w-8 bg-gradient-to-r from-[#F25C2A] to-[#FBB040] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#FBB040]">
                 Manufactured in Addis Ababa, Ethiopia
               </span>
             </div>
 
             <h1
               ref={headlineRef}
-              className="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.02em] text-[#F8FAFC] leading-[1.09] text-balance"
+              className="font-serif text-[1.95rem] leading-[1.12] sm:text-5xl lg:text-[3.35rem] font-bold tracking-[-0.02em] text-[#F8FAFC] sm:leading-[1.09] text-balance"
             >
               {headline}
             </h1>
 
             <p
               ref={textRef}
-              className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl font-normal"
+              className="text-sm sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl font-normal"
             >
               {subheadline}
             </p>
 
-            <div ref={ctaRef} className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div ref={ctaRef} className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5">
               <Link
                 href="/products"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] hover:-translate-y-0.5 active:scale-[0.985] active:bg-[#D97706] transition-all shadow-md hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+                className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] hover:-translate-y-0.5 active:scale-[0.985] active:bg-[#D97706] transition-all shadow-md hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#FBB040]"
               >
                 <span>Explore Full Catalog</span>
                 <ArrowUpRightIcon className="w-4 h-4" />
@@ -162,14 +162,14 @@ export function HeroSection({
 
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-[#75ABFF]/40 bg-[#14356B]/50 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] hover:border-[#FBB040]/70 hover:-translate-y-0.5 active:scale-[0.985] transition-all focus-visible:outline-2 focus-visible:outline-[#FBB040]"
+                className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 rounded-md border border-[#75ABFF]/40 bg-[#14356B]/50 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] hover:border-[#FBB040]/70 hover:-translate-y-0.5 active:scale-[0.985] transition-all focus-visible:outline-2 focus-visible:outline-[#FBB040]"
               >
                 <span>Request Wholesale Quote</span>
               </Link>
             </div>
 
             {/* Verified Lineup Trust Anchors */}
-            <div className="pt-6 border-t border-[#1E468A]/90 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#CBD5E1]">
+            <div className="pt-4 sm:pt-6 border-t border-[#1E468A]/90 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 text-xs text-[#CBD5E1]">
               <div className="group flex items-start gap-2 hover:text-[#F8FAFC] transition-colors">
                 <CheckCircleIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5 icon-emblem" />
                 <span>SUM Baking Powder in 15 g, 100 g &amp; 500 g packs</span>

@@ -267,11 +267,11 @@ export function HeroSliderAdminPanel({
             <span>Homepage Hero Slider (All Images + Custom Slides)</span>
           </h2>
           <p className="text-xs text-[#64748B] mt-0.5">
-            The Hero Slider automatically includes <strong>every image</strong> from every product plus Spotlight &amp; custom slider images below ({combinedFeed.length} active slides total).
+            The Hero Slider automatically pulls every unique product image plus distinct custom slider slides below ({combinedFeed.length} unique slides active, duplicates removed automatically).
           </p>
         </div>
         <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0B2149] text-[#FBB040] text-[11px] font-bold shrink-0">
-          {combinedFeed.length} Live Slider Images
+          {combinedFeed.length} Unique Slides
         </span>
       </div>
 
@@ -446,7 +446,7 @@ export function HeroSliderAdminPanel({
         {/* Active Combined Feed Preview Strip */}
         <div className="pt-3 border-t border-[#E2E8F0]">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#0B2149] mb-2.5">
-            Complete Slider Sequence Preview ({combinedFeed.length} Images)
+            Complete Slider Sequence Preview ({combinedFeed.length} Unique Images)
           </p>
           <div className="flex flex-wrap gap-2.5">
             {combinedFeed.map((item, idx) => (

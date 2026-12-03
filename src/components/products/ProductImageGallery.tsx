@@ -108,9 +108,9 @@ export function ProductImageGallery({
             {galleryImages.map((img, idx) => (
               <div
                 key={img.id || idx}
-                className="flex-[0_0_100%] min-w-0 p-8 flex items-center justify-center min-h-[420px]"
+                className="flex-[0_0_100%] min-w-0 p-5 sm:p-8 flex items-center justify-center min-h-[280px] sm:min-h-[380px] md:min-h-[420px]"
               >
-                <div className="relative w-80 h-80 drop-shadow-xl">
+                <div className="relative w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 drop-shadow-xl">
                   <Image
                     src={img.publicUrl}
                     alt={img.altText || `${productName} packaging`}
@@ -118,7 +118,7 @@ export function ProductImageGallery({
                     className="object-contain"
                     priority={idx === 0}
                     loading="eager"
-                    sizes="320px"
+                    sizes="(max-width: 640px) 208px, (max-width: 768px) 288px, 320px"
                     draggable={false}
                   />
                 </div>
@@ -133,7 +133,7 @@ export function ProductImageGallery({
             <button
               type="button"
               onClick={scrollPrev}
-              className="group absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
+              className="group absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
               aria-label="Previous packaging image"
             >
               <CaretLeftIcon className="w-4 h-4" />
@@ -141,7 +141,7 @@ export function ProductImageGallery({
             <button
               type="button"
               onClick={scrollNext}
-              className="group absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
+              className="group absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/95 border border-[#CBD5E1] text-[#0B2149] hover:border-[#2563EB] hover:bg-[#EEF4FF] active:scale-95 shadow-xs flex items-center justify-center transition-all cursor-pointer"
               aria-label="Next packaging image"
             >
               <CaretRightIcon className="w-4 h-4" />
@@ -151,7 +151,7 @@ export function ProductImageGallery({
 
         {/* Active Image Label Strip */}
         {hasMultiple && activeImage && (
-          <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] text-center">
+          <div className="px-4 sm:px-5 py-2.5 sm:py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] text-center">
             <span className="text-xs font-semibold text-[#0B2149]">
               {activeImage.altText.replace(' by Haire Trading PLC', '')}
             </span>
@@ -162,7 +162,7 @@ export function ProductImageGallery({
       {/* Interactive Packaging Thumbnail Rail */}
       {hasMultiple && (
         <div
-          className="grid grid-cols-3 gap-3"
+          className="grid grid-cols-3 gap-2 sm:gap-3"
           role="tablist"
           aria-label="Select packaging format photo"
         >
@@ -177,20 +177,20 @@ export function ProductImageGallery({
                 aria-selected={isActive}
                 aria-label={`View ${shortLabel}`}
                 onClick={() => scrollTo(idx)}
-                className={`rounded-xl p-3 flex flex-col items-center text-center space-y-2 border transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
+                className={`rounded-xl p-2 sm:p-3 flex flex-col items-center text-center space-y-1.5 sm:space-y-2 border transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer ${
                   isActive
                     ? 'bg-[#EEF4FF]/60 border-[#2563EB] ring-2 ring-[#2563EB]/20 shadow-xs'
                     : 'bg-white border-[#E2E8F0] hover:border-[#2563EB]/60 hover:bg-[#F8FAFC]'
                 }`}
               >
-                <div className="relative w-24 h-24">
+                <div className="relative w-16 h-16 sm:w-24 sm:h-24">
                   <Image
                     src={img.publicUrl}
                     alt={shortLabel}
                     fill
                     loading="eager"
                     className="object-contain"
-                    sizes="96px"
+                    sizes="(max-width: 640px) 64px, 96px"
                   />
                 </div>
                 <span

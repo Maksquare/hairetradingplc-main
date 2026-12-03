@@ -141,7 +141,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-[#E2E8F0] rounded-xl p-6 sm:p-8 md:p-10 shadow-sm space-y-6">
+    <form onSubmit={handleSubmit} className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-8 md:p-10 shadow-sm space-y-5 sm:space-y-6">
       {status === 'error' && (
         <div className="animate-modal-pop p-4 rounded-md bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
           <AlertCircleIcon className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
@@ -149,7 +149,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         {/* Full Name */}
         <div>
           <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-[#0B2149] mb-2">
@@ -163,7 +163,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             value={formData.fullName}
             onChange={handleChange}
             placeholder="e.g., Dawit Mengistu"
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           />
         </div>
 
@@ -179,7 +179,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             value={formData.company}
             onChange={handleChange}
             placeholder="e.g., Addis Commercial Bakery"
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           />
         </div>
 
@@ -196,7 +196,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             value={formData.email}
             onChange={handleChange}
             placeholder="name@company.com"
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           />
         </div>
 
@@ -212,7 +212,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             value={formData.phone}
             onChange={handleChange}
             placeholder="+251 91 123 4567"
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           />
         </div>
 
@@ -226,7 +226,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             name="inquiryType"
             value={formData.inquiryType}
             onChange={handleChange}
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           >
             <option value="PRODUCT_INFORMATION">Technical Product Information &amp; Specs</option>
             <option value="WHOLESALE_ORDER">Wholesale &amp; Volume Purchase Order</option>
@@ -245,7 +245,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
             name="productId"
             value={formData.productId}
             onChange={handleProductChange}
-            className="w-full px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
+            className="w-full min-h-[44px] px-4 py-2.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors"
           >
             <option value="">-- Select Ingredient (Optional) --</option>
             {products.map((p) => (
@@ -270,7 +270,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
           value={formData.message}
           onChange={handleChange}
           placeholder="Please describe your volume requirements, delivery frequency, or specific packaging formats (e.g., 15g sachets, 100g/500g boxes, 500g bread improver pouches)..."
-          className="w-full px-4 py-3 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors resize-y"
+          className="w-full px-4 py-3 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-base sm:text-sm text-[#0F172A] focus:bg-white focus:border-[#2563EB] transition-colors resize-y"
         />
       </div>
 
@@ -283,7 +283,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
           required
           checked={formData.privacyConsent}
           onChange={handleChange}
-          className="w-4 h-4 rounded-sm border-[#CBD5E1] text-[#0B2149] focus:ring-[#2563EB] mt-1 cursor-pointer"
+          className="w-5 h-5 sm:w-4 sm:h-4 rounded-sm border-[#CBD5E1] text-[#0B2149] focus:ring-[#2563EB] mt-0.5 sm:mt-1 shrink-0 cursor-pointer"
         />
         <label htmlFor="privacyConsent" className="text-xs text-[#475569] leading-relaxed cursor-pointer">
           I agree that Haire Trading PLC may process the details provided solely for responding to this business inquiry and providing official product quotations in accordance with commercial confidentiality standards.
@@ -295,7 +295,7 @@ export function ContactForm({ products = [], defaultProductSlug }: ContactFormPr
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="group w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all text-sm font-semibold shadow-xs hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="group min-h-[48px] w-full sm:w-auto min-w-[200px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#0B2149] text-[#F8FAFC] hover:bg-[#14356B] active:scale-[0.985] active:bg-[#071633] transition-all text-sm font-semibold shadow-xs hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {status === 'submitting' ? (
             <>

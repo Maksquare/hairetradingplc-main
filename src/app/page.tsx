@@ -49,9 +49,9 @@ export default async function HomePage() {
         />
 
         {/* 2. Core Products Range (Uniform Card Grid) */}
-        <section className="py-20 lg:py-28 bg-[#F8FAFC]">
+        <section className="py-12 sm:py-20 lg:py-28 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12 lg:mb-16">
               <SectionHeading
                 eyebrow="Authentic Product Catalog"
                 title="Haire Trading PLC Product Portfolio"
@@ -66,7 +66,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {products.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -93,10 +93,10 @@ export default async function HomePage() {
               )}
             </div>
 
-            <div className="mt-12 text-center md:hidden">
+            <div className="mt-8 sm:mt-12 text-center md:hidden">
               <Link
                 href="/products"
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold active:scale-[0.985] transition-all w-full"
+                className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#0B2149] text-[#F8FAFC] text-sm font-semibold active:scale-[0.985] transition-all w-full"
               >
                 <span>View Complete Product Catalog</span>
                 <ArrowRightIcon className="w-4 h-4" />
@@ -106,7 +106,7 @@ export default async function HomePage() {
         </section>
 
         {/* 3. Confirmed Packaging Spotlight: SUM Mandazy Baking Powder (15g, 100g & 500g) */}
-        <section className="py-20 bg-[#0B2149] text-[#F8FAFC] relative overflow-hidden">
+        <section className="py-12 sm:py-20 bg-[#0B2149] text-[#F8FAFC] relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.06] pointer-events-none"
             style={{
@@ -117,15 +117,15 @@ export default async function HomePage() {
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
               {/* Left Column: 3 Admin-Configurable Spotlight Packaging Photos */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
                 {spotlightCards.map((card, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-5 text-center space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between"
+                    className="bg-[#14356B] border border-[#1E468A] rounded-2xl p-4 sm:p-5 text-center space-y-3 sm:space-y-4 hover:border-[#FBB040] transition-colors flex flex-col justify-between"
                   >
-                    <div className="relative h-44 w-44 mx-auto flex items-center justify-center">
+                    <div className="relative h-36 w-36 sm:h-44 sm:w-44 mx-auto flex items-center justify-center">
                       {card.imageUrl ? (
                         <Image
                           src={card.imageUrl}
@@ -162,7 +162,7 @@ export default async function HomePage() {
                   <span>SUM Mandazy Packaging Range</span>
                 </div>
 
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC] leading-tight">
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F8FAFC] leading-tight">
                   Sized for Every Scale — From 15 g Sachets to 500 g Bakery Boxes
                 </h2>
 
@@ -194,7 +194,7 @@ export default async function HomePage() {
                 <div className="pt-2">
                   <Link
                     href="/products/baking-powder"
-                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
+                    className="group min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all"
                   >
                     <span>View Baking Powder Details</span>
                     <ArrowRightIcon className="w-4 h-4" />
@@ -206,9 +206,9 @@ export default async function HomePage() {
         </section>
 
         {/* 4. Company Overview & Ingredient Lineup Pillars */}
-        <section className="py-20 lg:py-28 bg-[#F8FAFC]">
+        <section className="py-12 sm:py-20 lg:py-28 bg-[#F8FAFC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
               <div className="lg:col-span-6 space-y-6">
                 <SectionHeading
                   eyebrow="Company Overview"
@@ -271,11 +271,11 @@ export default async function HomePage() {
                   </div>
                 )}
 
-                <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#D94E1B]">
                     01 • SUNMIX Bread Improver (500 g)
                   </span>
-                  <h4 className="font-serif text-xl font-bold text-[#0B2149]">
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-[#0B2149]">
                     Formulated for Local Bread Recipes at 0.5% Dosage
                   </h4>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -283,11 +283,11 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#2563EB]">
                     02 • Sun-Instant Baker’s Dry Yeast (10 g)
                   </span>
-                  <h4 className="font-serif text-xl font-bold text-[#0B2149]">
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-[#0B2149]">
                     Direct-Mix Instant Fermentation in Protective Atmosphere
                   </h4>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -295,11 +295,11 @@ export default async function HomePage() {
                   </p>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
+                <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E2E8F0] shadow-xs space-y-2">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#D94E1B]">
                     03 • SUM 100% Pure Corn Starch (400 g) &amp; Sum Bicarbonate
                   </span>
-                  <h4 className="font-serif text-xl font-bold text-[#0B2149]">
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-[#0B2149]">
                     Pure Thickening Power &amp; Baking Soda Essentials
                   </h4>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -312,31 +312,31 @@ export default async function HomePage() {
         </section>
 
         {/* 5. Wholesale Business Inquiry CTA Banner */}
-        <section className="py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+        <section className="py-12 sm:py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#0B2149] rounded-3xl p-8 sm:p-12 lg:p-16 text-[#F8FAFC] relative overflow-hidden shadow-2xl">
+            <div className="bg-[#0B2149] rounded-2xl sm:rounded-3xl p-6 sm:p-12 lg:p-16 text-[#F8FAFC] relative overflow-hidden shadow-2xl">
               <div
-                className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-[#F25C2A]/20 via-[#3B76F6]/15 to-transparent rounded-full blur-3xl pointer-events-none"
+                className="absolute right-0 top-0 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-bl from-[#F25C2A]/20 via-[#3B76F6]/15 to-transparent rounded-full blur-3xl pointer-events-none"
                 aria-hidden="true"
               />
 
               <div
                 className={`relative z-10 ${
                   sectionMedia.cta_banner_image.imageUrl
-                    ? 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center'
+                    ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center'
                     : ''
                 }`}
               >
                 <div
-                  className={`space-y-6 ${
+                  className={`space-y-4 sm:space-y-6 ${
                     sectionMedia.cta_banner_image.imageUrl ? 'lg:col-span-7' : 'max-w-2xl'
                   }`}
                 >
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#14356B] text-[#FBB040] border border-[#1E468A]">
+                  <span className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#14356B] text-[#FBB040] border border-[#1E468A]">
                     B2B Commercial Procurement
                   </span>
 
-                  <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
+                  <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F8FAFC]">
                     Partner with Haire Trading PLC for Wholesale Supply
                   </h2>
 
@@ -344,10 +344,10 @@ export default async function HomePage() {
                     Request wholesale pricing and dispatch availability for SUM Mandazy Baking Powder (15 g / 100 g / 500 g), Sum Bicarbonate Baking Soda, Sun-Instant Yeast (10 g), SUNMIX Bread Improver (500 g), or SUM Corn Starch (400 g).
                   </p>
 
-                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                  <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                     <Link
                       href="/contact"
-                      className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-md hover:shadow-lg"
+                      className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md bg-[#FBB040] text-[#0B2149] font-bold text-sm hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-md hover:shadow-lg"
                     >
                       <span>Submit Business Inquiry</span>
                       <ArrowRightIcon className="w-4 h-4" />
@@ -355,7 +355,7 @@ export default async function HomePage() {
 
                     <Link
                       href="/products"
-                      className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] transition-all"
+                      className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] font-semibold text-sm hover:bg-[#14356B] transition-all"
                     >
                       <span>Review Product Specs</span>
                     </Link>

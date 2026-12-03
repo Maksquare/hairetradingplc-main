@@ -24,11 +24,11 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-[#0B2149] text-[#F8FAFC] pt-16 pb-12 border-t border-[#1E468A]">
+    <footer className="bg-[#0B2149] text-[#F8FAFC] pt-12 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pt-16 sm:pb-12 border-t border-[#1E468A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-8 mb-10 sm:mb-16">
           {/* Col 1: Brand & Identity */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3.5">
               <div className="bg-white rounded-xl px-3 py-1.5 shadow-sm border border-[#E2E8F0] shrink-0">
                 <div className="relative h-10 w-[58px]">
@@ -170,15 +170,15 @@ export function Footer() {
                 <span>Addis Ababa, Ethiopia<br />[Street address pending confirmation]</span>
               </div>
               <div className="group flex items-start gap-2.5">
-                <PhoneIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
-                <span>
-                  <a href="tel:+251930126969" className="hover:text-white transition-colors block">+251 930 12 69 69</a>
-                  <a href="tel:+251930336969" className="hover:text-white transition-colors block">+251 930 33 69 69</a>
+                <PhoneIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-1" />
+                <span className="space-y-1">
+                  <a href="tel:+251930126969" className="hover:text-white transition-colors block py-0.5">+251 930 12 69 69</a>
+                  <a href="tel:+251930336969" className="hover:text-white transition-colors block py-0.5">+251 930 33 69 69</a>
                 </span>
               </div>
               <div className="group flex items-start gap-2.5">
                 <MailIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
-                <span>inquiries@hairetrading.com<br />[Company to confirm]</span>
+                <span className="break-words">inquiries@hairetrading.com<br />[Company to confirm]</span>
               </div>
               <div className="group flex items-start gap-2.5">
                 <ClockIcon className="w-4 h-4 text-[#FBB040] shrink-0 mt-0.5" />
@@ -189,9 +189,9 @@ export function Footer() {
         </div>
 
         {/* Bottom Sub-footer */}
-        <div className="pt-8 border-t border-[#1E468A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CBD5E1]/80">
+        <div className="pt-6 sm:pt-8 border-t border-[#1E468A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#CBD5E1]/80 text-center sm:text-left">
           <p>© {currentYear} Haire Trading PLC. All rights reserved. Made &amp; packed in Ethiopia.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>

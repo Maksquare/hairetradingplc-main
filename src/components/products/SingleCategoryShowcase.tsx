@@ -139,36 +139,36 @@ export function SingleCategoryShowcase({
     const primarySpecs = specEntries.slice(0, 4);
 
     return (
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] shadow-xl">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#071633] via-[#0B2149] to-[#12336B] border border-[#1E468A] text-[#F8FAFC] shadow-xl">
         {/* Subtle geometric arc echo */}
         <div
-          className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(59,118,246,0.18)_0%,rgba(251,176,64,0.08)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[radial-gradient(circle,rgba(59,118,246,0.18)_0%,rgba(251,176,64,0.08)_45%,transparent_72%)] blur-2xl"
           aria-hidden="true"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch relative z-10">
           {/* Left 5 Columns: Luminous Pedestal Product Stage */}
-          <div className="lg:col-span-5 relative p-8 sm:p-10 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#1E468A]/80 bg-[#071633]/35">
+          <div className="lg:col-span-5 relative p-6 sm:p-10 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#1E468A]/80 bg-[#071633]/35">
             <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(59,118,246,0.16)_48%,transparent_75%)] blur-xl"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-72 sm:h-72 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(59,118,246,0.16)_48%,transparent_75%)] blur-xl"
               aria-hidden="true"
             />
 
             <Link
               href={`/products/${product.slug}`}
-              className="group relative w-60 h-60 sm:w-72 sm:h-72 block focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-2xl"
+              className="group relative w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 block focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-2xl"
               aria-label={`Inspect ${product.name}`}
             >
               <Image
                 src={product.primaryImage}
                 alt={product.images[0]?.altText || `${product.name} packaging`}
                 fill
-                sizes="(max-width: 640px) 240px, 288px"
+                sizes="(max-width: 640px) 192px, 288px"
                 className="object-contain drop-shadow-[0_24px_30px_rgba(3,10,28,0.65)] transition-transform duration-500 group-hover:scale-[1.04]"
               />
             </Link>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 relative z-10">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2 relative z-10">
               {product.packagingOptions.map((opt) => (
                 <span
                   key={opt.id}
@@ -184,7 +184,7 @@ export function SingleCategoryShowcase({
           </div>
 
           {/* Right 7 Columns: Formulation Specs, Highlights & Commercial CTAs */}
-          <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBB040]">
@@ -245,17 +245,17 @@ export function SingleCategoryShowcase({
 
             {/* Action Bar */}
             <div className="pt-4 border-t border-[#1E468A]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href={`/products/${product.slug}`}
-                  className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#FBB040] text-[#0B2149] text-xs sm:text-sm font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-xs"
+                  className="group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-[#FBB040] text-[#0B2149] text-xs sm:text-sm font-bold hover:bg-[#F59E0B] active:scale-[0.985] transition-all shadow-xs"
                 >
                   <span>Full Specifications</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
                 <Link
                   href={`/contact?product=${product.slug}`}
-                  className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] text-xs sm:text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all"
+                  className="group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-[#75ABFF]/40 text-[#F8FAFC] text-xs sm:text-sm font-semibold hover:bg-[#14356B] active:scale-[0.985] transition-all"
                 >
                   <span>Request Bulk Quote</span>
                   <ArrowUpRightIcon className="w-4 h-4 text-[#FBB040]" />
@@ -281,13 +281,13 @@ export function SingleCategoryShowcase({
     product.slug === 'corn-starch' ? EDITORIAL_THEMES.harvest : EDITORIAL_THEMES.default;
 
   return (
-    <div className={`rounded-3xl overflow-hidden ${theme.container}`}>
+    <div className={`rounded-2xl sm:rounded-3xl overflow-hidden ${theme.container}`}>
       {theme.topAccentBar && <div className={theme.topAccentBar} aria-hidden="true" />}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left 7 Columns: Editorial Narrative & Technical Spec Sheet */}
-        <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6 order-2 lg:order-1">
-          <div className="space-y-4">
+        <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5 sm:space-y-6 order-2 lg:order-1">
+          <div className="space-y-3 sm:space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${theme.categoryLabel}`}>
                 {product.categoryName}
@@ -314,7 +314,7 @@ export function SingleCategoryShowcase({
 
           {/* Highlight Checklist */}
           {highlightFeatures.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               {highlightFeatures.map((feat, idx) => (
                 <div
                   key={idx}
@@ -329,7 +329,7 @@ export function SingleCategoryShowcase({
 
           {/* Label Specification Grid */}
           {specRows.length > 0 && (
-            <div className={`rounded-2xl border p-5 ${theme.specCard}`}>
+            <div className={`rounded-2xl border p-4 sm:p-5 ${theme.specCard}`}>
               <h4 className={`text-[10px] font-bold uppercase tracking-[0.16em] mb-3 ${theme.specHeading}`}>
                 Label &amp; Nutrition Specifications
               </h4>
@@ -337,10 +337,10 @@ export function SingleCategoryShowcase({
                 {specRows.map(([key, val]) => (
                   <div
                     key={key}
-                    className={`flex items-baseline justify-between gap-3 border-b pb-1.5 ${theme.specDivider}`}
+                    className={`flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3 border-b pb-1.5 ${theme.specDivider}`}
                   >
                     <span className={`font-semibold shrink-0 ${theme.specKey}`}>{key}</span>
-                    <span className={`text-right truncate ${theme.specValue}`} title={val}>
+                    <span className={`sm:text-right sm:truncate ${theme.specValue}`} title={val}>
                       {val}
                     </span>
                   </div>
@@ -351,10 +351,10 @@ export function SingleCategoryShowcase({
 
           {/* Action Footer */}
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href={`/products/${product.slug}`}
-                className={`group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold active:scale-[0.985] transition-all shadow-xs ${theme.primaryBtn}`}
+                className={`group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-xs sm:text-sm font-semibold active:scale-[0.985] transition-all shadow-xs ${theme.primaryBtn}`}
               >
                 <span>Inspect Packaging &amp; Specs</span>
                 <ArrowRightIcon className={`w-4 h-4 ${theme.primaryBtnIcon}`} />
@@ -362,7 +362,7 @@ export function SingleCategoryShowcase({
 
               <Link
                 href={`/contact?product=${product.slug}`}
-                className={`group inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border text-xs sm:text-sm font-semibold active:scale-[0.985] transition-all ${theme.secondaryBtn}`}
+                className={`group min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border text-xs sm:text-sm font-semibold active:scale-[0.985] transition-all ${theme.secondaryBtn}`}
               >
                 <span>Inquire for Supply</span>
                 <ArrowUpRightIcon className={`w-4 h-4 ${theme.secondaryBtnIcon}`} />
@@ -373,38 +373,38 @@ export function SingleCategoryShowcase({
 
         {/* Right 5 Columns: Packaging Display Stage */}
         <div
-          className={`lg:col-span-5 relative p-8 sm:p-10 flex flex-col items-center justify-center order-1 lg:order-2 overflow-hidden ${theme.stageBg}`}
+          className={`lg:col-span-5 relative p-6 sm:p-8 lg:p-10 flex flex-col items-center justify-center order-1 lg:order-2 overflow-hidden ${theme.stageBg}`}
         >
           {theme.stageGlow && (
             <div
-              className={`pointer-events-none absolute w-80 h-80 rounded-full blur-2xl ${theme.stageGlow}`}
+              className={`pointer-events-none absolute w-60 h-60 sm:w-80 sm:h-80 rounded-full blur-2xl ${theme.stageGlow}`}
               aria-hidden="true"
             />
           )}
 
           {theme.stageOuterOrbit && (
             <div
-              className={`pointer-events-none absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full ${theme.stageOuterOrbit}`}
+              className={`pointer-events-none absolute w-60 h-60 sm:w-80 sm:h-80 rounded-full ${theme.stageOuterOrbit}`}
               aria-hidden="true"
             />
           )}
 
           {/* Subtle geometric framing circle */}
           <div
-            className={`pointer-events-none absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full ${theme.stageRing}`}
+            className={`pointer-events-none absolute w-52 h-52 sm:w-72 sm:h-72 rounded-full ${theme.stageRing}`}
             aria-hidden="true"
           />
 
           <Link
             href={`/products/${product.slug}`}
-            className="group relative w-60 h-60 sm:w-72 sm:h-72 block focus-visible:outline-2 focus-visible:outline-[#15803D] rounded-2xl"
+            className="group relative w-44 h-44 sm:w-64 sm:h-64 lg:w-72 lg:h-72 block focus-visible:outline-2 focus-visible:outline-[#15803D] rounded-2xl"
             aria-label={`Inspect ${product.name}`}
           >
             <Image
               src={product.primaryImage}
               alt={product.images[0]?.altText || `${product.name} packaging`}
               fill
-              sizes="(max-width: 640px) 240px, 288px"
+              sizes="(max-width: 640px) 176px, (max-width: 1024px) 256px, 288px"
               className={`object-contain transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1 ${theme.stageImageShadow}`}
             />
           </Link>

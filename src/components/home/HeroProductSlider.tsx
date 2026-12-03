@@ -202,16 +202,16 @@ export function HeroProductSlider({
       >
         {/* Borderless Luminous Stage */}
         <div
-          className="relative py-4"
+          className="relative py-2 sm:py-4"
           style={{
-            maskImage: 'linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)',
+            maskImage: 'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
             WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, black 11%, black 89%, transparent 100%)',
+              'linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%)',
           }}
         >
           {/* Centered Soft Studio Light Halo behind Active Product (outside emblaRef!) */}
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-88 sm:h-88 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(59,118,246,0.18)_44%,rgba(251,176,64,0.08)_65%,transparent_76%)] blur-xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-88 sm:h-88 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,rgba(59,118,246,0.18)_44%,rgba(251,176,64,0.08)_65%,transparent_76%)] blur-xl"
             aria-hidden="true"
           />
 
@@ -226,13 +226,13 @@ export function HeroProductSlider({
                 return (
                   <div
                     key={slide.key}
-                    className="flex-[0_0_72%] sm:flex-[0_0_68%] min-w-0 px-2 flex items-center justify-center"
+                    className="flex-[0_0_78%] sm:flex-[0_0_68%] min-w-0 px-2 flex items-center justify-center"
                   >
                     <div
                       ref={(el) => {
                         slideContentRefs.current[idx] = el;
                       }}
-                      className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 will-change-transform"
+                      className="relative w-48 h-48 sm:w-72 sm:h-72 lg:w-80 lg:h-80 will-change-transform"
                     >
                       {isActive ? (
                         <Link
@@ -279,8 +279,8 @@ export function HeroProductSlider({
         </div>
 
         {/* Integrated Caption & Interactive Track */}
-        <div className="mt-2 pt-5 border-t border-[#1E468A]/80 space-y-4">
-          <div className="flex items-end justify-between gap-4">
+        <div className="mt-1 sm:mt-2 pt-4 sm:pt-5 border-t border-[#1E468A]/80 space-y-3 sm:space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide.key}
@@ -301,7 +301,7 @@ export function HeroProductSlider({
                 </div>
 
                 <div className="flex items-baseline gap-3 flex-wrap">
-                  <h2 className="font-serif text-2xl sm:text-[1.65rem] font-bold text-[#F8FAFC] leading-tight">
+                  <h2 className="font-serif text-xl sm:text-[1.65rem] font-bold text-[#F8FAFC] leading-tight">
                     <Link
                       href={activeSlide.linkUrl}
                       className="hover:text-[#FBB040] transition-colors"
@@ -311,7 +311,7 @@ export function HeroProductSlider({
                   </h2>
                   <Link
                     href={activeSlide.linkUrl}
-                    className="group inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0"
+                    className="group inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-[#FBB040] transition-colors shrink-0 py-1"
                   >
                     <span>Specs</span>
                     <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -326,39 +326,41 @@ export function HeroProductSlider({
               </motion.div>
             </AnimatePresence>
 
-            {/* Navigation Controls */}
-            <div className="flex items-center gap-1.5 shrink-0 pb-0.5">
-              <span className="text-xs font-semibold tabular-nums text-[#CBD5E1] mr-1.5">
+            {/* Navigation Controls (44x44 touch targets on mobile) */}
+            <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-1.5 shrink-0 pb-0.5">
+              <span className="text-xs font-semibold tabular-nums text-[#CBD5E1] sm:mr-1.5">
                 {slideCounter}
               </span>
 
-              <button
-                type="button"
-                onClick={toggleAutoplay}
-                className="w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-                aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                title={isPaused ? 'Play' : 'Pause'}
-              >
-                {isPaused ? <PlayIcon className="w-3.5 h-3.5" /> : <PauseIcon className="w-3.5 h-3.5" />}
-              </button>
+              <div className="flex items-center gap-2 sm:gap-1.5">
+                <button
+                  type="button"
+                  onClick={toggleAutoplay}
+                  className="w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  title={isPaused ? 'Play' : 'Pause'}
+                >
+                  {isPaused ? <PlayIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" /> : <PauseIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
+                </button>
 
-              <button
-                type="button"
-                onClick={scrollPrev}
-                className="group w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-                aria-label="Previous slide"
-              >
-                <CaretLeftIcon className="w-4 h-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={scrollPrev}
+                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  aria-label="Previous slide"
+                >
+                  <CaretLeftIcon className="w-4 h-4" />
+                </button>
 
-              <button
-                type="button"
-                onClick={scrollNext}
-                className="group w-8 h-8 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-                aria-label="Next slide"
-              >
-                <CaretRightIcon className="w-4 h-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={scrollNext}
+                  className="group w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#1E468A] bg-[#14356B]/80 text-[#F8FAFC] hover:border-[#FBB040] hover:text-[#FBB040] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+                  aria-label="Next slide"
+                >
+                  <CaretRightIcon className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -379,7 +381,7 @@ export function HeroProductSlider({
                   aria-label={`Show ${slide.alt}`}
                   title={slide.subtitle || slide.title}
                   onClick={() => scrollTo(idx)}
-                  className="group relative flex-1 min-h-[28px] py-2.5 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-sm"
+                  className="group relative flex-1 min-h-[44px] sm:min-h-[28px] py-4 sm:py-2.5 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FBB040] rounded-sm"
                 >
                   <span
                     className={`block w-full h-1.5 rounded-full overflow-hidden transition-all ${
